@@ -77,8 +77,19 @@
     const ns = v.t === 'svg' || v.inSvg ? 'http://www.w3.org/2000/svg' : null;
     const el = ns ? document.createElementNS(ns, v.t) : document.createElement(v.t);
     el.__a = {};
-    for (const k in v.a) { el.setAttribute(k, v.a[k]); el.__a[k] = v.a[k]; }
-    if (v.t === 'video' && 'muted' in v.a) { el.muted = true; el.defaultMuted = true; }
+    if (v.t === 'video') {
+      /* iOS: silenciar y marcar como inline ANTES de asignar la fuente */
+      if ('muted' in v.a) { el.muted = true; el.defaultMuted = true; el.setAttribute('muted', ''); }
+      if ('playsinline' in v.a) { el.playsInline = true; el.setAttribute('playsinline', ''); el.setAttribute('webkit-playsinline', ''); }
+    }
+    for (const k in v.a) { if (k !== 'src') el.setAttribute(k, v.a[k]); el.__a[k] = v.a[k]; }
+    if ('src' in v.a) el.setAttribute('src', v.a.src);
+    if (v.t === 'video' && 'autoplay' in v.a) {
+      const go = () => { try { el.muted = true; const p = el.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+      el.addEventListener('loadedmetadata', go);
+      el.addEventListener('canplay', go);
+      setTimeout(go, 0);
+    }
     bindEvents(el, v.on);
     v.c.forEach(c => { if (ns || v.t === 'svg') markSvg(c); el.appendChild(create(c)); });
     return el;
