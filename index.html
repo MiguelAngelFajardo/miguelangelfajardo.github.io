@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miguel Ángel Fajardo</title>
+<meta name="description" content="Miguel Ángel Fajardo — guionista, investigador y director de cine.">
+<style>
+body{margin:0}
+a,.lng{cursor:pointer}
+a,h1,.lang span{transition:color .25s ease}
+a{color:inherit;text-decoration:none}
+.menu a{transition:opacity .3s ease}
+
+
+
+.hdrwrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px 24px;padding:44px 0 26px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:400;letter-spacing:.08em;line-height:1.2;text-transform:uppercase}
+.hdr nav{display:flex;flex-wrap:wrap;gap:6px 12px}.hdr nav .it{display:inline-flex;gap:12px;align-items:baseline}.hdr nav .sep{opacity:.7}
+.hdr .nm{text-align:center;font-size:16px;font-weight:500;letter-spacing:.06em}
+.hdr .lang{display:flex;justify-content:flex-end;gap:14px}
+.hdr a,.hdr a:hover{text-decoration:none}
+.hdr a:hover{opacity:1;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.lng:hover{border-bottom-color:currentColor}
+.lng{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;border-bottom:1px solid transparent}
+@media (max-width:760px){.hdr{grid-template-columns:1fr;padding-top:28px}.hdr nav,.hdr .lang{justify-content:center}.hdr .nm{order:-1}}
+.hdr{text-shadow:0 1px 10px rgba(0,0,0,.55)}
+@media (min-width:761px){.mbtn,.mpanel{display:none!important}}
+@media (max-width:760px){.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:18px 0 14px}.hdr nav,.hdr .lang{display:none}.hdr .nm{order:0;text-align:left;font-size:14px}.mbtn{display:block;margin:0;padding:12px 0 12px 16px;min-height:44px;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.mpanel{display:flex;flex-direction:column;gap:4px;width:100%;padding:18px 0 8px;margin-top:10px;border-top:1px solid currentColor}.mpanel .mlink{display:block;padding:10px 0;font-size:22px;letter-spacing:.06em}.mpanel .mlang{display:flex;gap:18px;padding-top:14px}.mpanel .lng{min-height:44px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div onMouseMove="{{move}}" onMouseLeave="{{leave}}" onTouchMove="{{move}}" onTouchStart="{{move}}" style="--x:-9999px;--y:-9999px;cursor:default;position:relative;min-height:100vh;overflow:hidden;background:#0A0A09;color:{{ink}};font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">
+
+<video src="{{video}}" poster="{{poster}}" autoplay muted loop playsinline aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:contrast(1.05)"></video>
+<div class="bw" aria-hidden="true" style="position:absolute;inset:0;-webkit-backdrop-filter:grayscale(1) brightness(.72) contrast(1.1);backdrop-filter:grayscale(1) brightness(.72) contrast(1.1);-webkit-mask-image:radial-gradient(circle 115px at var(--x) var(--y),transparent 55%,#000 100%);mask-image:radial-gradient(circle 115px at var(--x) var(--y),transparent 55%,#000 100%)"></div>
+<canvas class="paint" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none"></canvas>
+<div aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:200px;background:linear-gradient(to bottom, rgba(10,10,9,.7) 0%, rgba(10,10,9,.35) 55%, rgba(10,10,9,0) 100%);pointer-events:none"></div>
+
+<div style="position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;padding:0;box-sizing:border-box">
+
+<div class="hdrwrap">
+<header class="hdr">
+<nav>
+<sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
+<span class="it"><span class="sep" aria-hidden="true" style="{{it.sep}}">•</span><a href="{{it.href}}">{{it.t}}</a></span>
+</sc-for>
+</nav>
+<a href="biografia.html" class="nm"><span style="{{H.s.bio}}">Miguel Ángel Fajardo</span></a>
+<div class="lang">
+<sc-for list="{{H.langs}}" as="l" hint-placeholder-count="4">
+<button type="button" class="lng" onClick="{{l.set}}" style="{{l.style}}">{{l.code}}</button>
+</sc-for>
+</div>
+<button type="button" class="mbtn" onClick="{{H.toggle}}" aria-expanded="{{H.mexp}}" aria-controls="mpanel">{{H.mlabel}}</button>
+<div class="mpanel" id="mpanel" style="{{H.pstyle}}">
+<sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
+<a href="{{it.href}}" class="mlink">{{it.t}}</a>
+</sc-for>
+<div class="mlang">
+<sc-for list="{{H.langs}}" as="l" hint-placeholder-count="4">
+<button type="button" class="lng" onClick="{{l.set}}" style="{{l.style}}">{{l.code}}</button>
+</sc-for>
+</div>
+</div>
+</header>
+</div>
+
+</div>
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; const clips = [['media/179434fd295bf0802f4178201c91a238.mp4','media/a1a6611050e820f3da5b0bc61c624dbf.jpg'], ['media/14812e40c542a3f5f50906d35d13bc9e.mp4','media/8a02cccb874b2318990a73d7904ba568.jpg'], ['media/174406a65d805f2aa57d8e4bf09473f3.mp4','media/95f09b6751a09b3982ab091fa275bd8b.jpg'], ['media/78e742a3da6e732c839f606c652ef3b6.mp4','media/e6e64d9aee1f95c4159d9a2c3be9d1f3.jpg'], ['media/0680df61f1d66eb5d3d042b81b334563.mp4','media/9c68884291cc1749f9e14ffe16a0f0a1.jpg'], ['media/1dad1e4d7ea6de589a65ad3703d9a80a.mp4','media/60588657a470f34bc00506752c3b0bb0.jpg'], ['media/d89401da84b0e80a402eed016ebff820.mp4','media/b869bbb453bce9c96c12e967654c26c1.jpg'], ['media/819019357a7c3a9501b32c213a1cdacc.mp4','media/d438a033923ef820cc4da7efc6fd00e6.jpg'], ['media/249879dc5b20ed4c117980e637dda94d.mp4','media/aac82754fb3274755bdec0bd61069eec.jpg'], ['media/bc0a607350551b38c8c0c0dc67014a6b.mp4','media/70206f1bac1f62f1e27cc3c4ff3aca5d.jpg'], ['media/a94d5507cbd271d910c91531c82003fb.mp4','media/3520f621483e9922c750d94d2ac3364d.jpg'], ['media/2c1ab767bb466bf56c8969894627671e.mp4','media/eac482ee0b9a01a3f4d70d1a429e7609.jpg'], ['media/d53d12f74577f48e412b07b1ab3a357c.mp4','media/7de03b9926af872831598007e7625a4a.jpg'], ['media/7f759444c006a13e1dd3a71c9bc53008.mp4','media/8311c4620bd6e5e8dc002e35b4fdc2f6.jpg'], ['media/b8db6447f23950e5b5bf43f4f2076b2d.mp4','media/40eb630311f1d716c469df75119663cf.jpg'], ['media/496b98866884e216c3a4351aac504228.mp4','media/9656f4e0846d99b2bbc3c444f6bd4159.jpg']]; this.clip = clips[Math.floor(Math.random() * clips.length)]; }
+  mode() { return this.props.modo ?? 'pintar'; }
+  move(e) {
+    const root = e.currentTarget;
+    const r = root.getBoundingClientRect();
+    const pt = e.touches && e.touches[0] ? e.touches[0] : e;
+    const x = pt.clientX - r.left, y = pt.clientY - r.top;
+    if (this.mode() === 'linterna') { root.style.setProperty('--x', x + 'px'); root.style.setProperty('--y', y + 'px'); return; }
+    if (!this.paint) this.startPaint(root);
+    if (!this.paint) return;
+    const P = this.paint, R = 115;
+    const dot = (px, py) => {
+      const g = P.mctx.createRadialGradient(px, py, R * 0.55, px, py, R);
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      P.mctx.fillStyle = g; P.mctx.beginPath(); P.mctx.arc(px, py, R, 0, Math.PI * 2); P.mctx.fill();
+    };
+    if (this.last) {
+      const dx = x - this.last[0], dy = y - this.last[1], d = Math.hypot(dx, dy), n = Math.max(1, Math.ceil(d / 20));
+      for (let k = 1; k <= n; k++) dot(this.last[0] + dx * k / n, this.last[1] + dy * k / n);
+    } else dot(x, y);
+    this.last = [x, y];
+  }
+  startPaint(root) {
+    const cv = root.querySelector('canvas.paint'), vid = root.querySelector('video'), bw = root.querySelector('.bw');
+    if (!cv || !vid) return;
+    const ctx = cv.getContext('2d'), mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+    const size = () => {
+      const w = root.clientWidth, h = root.clientHeight;
+      if (cv.width !== w || cv.height !== h) {
+        const old = document.createElement('canvas'); old.width = mask.width; old.height = mask.height;
+        if (mask.width) old.getContext('2d').drawImage(mask, 0, 0);
+        cv.width = mask.width = w; cv.height = mask.height = h;
+        if (old.width) mctx.drawImage(old, 0, 0);
+      }
+    };
+    size();
+    this.paint = { mctx };
+    cv.style.display = 'block'; if (bw) bw.style.display = 'none';
+    const frame = () => {
+      if (!cv.isConnected) return;
+      size();
+      const w = cv.width, h = cv.height, vw = vid.videoWidth, vh = vid.videoHeight;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, w, h);
+      if (vw && vh) {
+        const sc = Math.max(w / vw, h / vh), sw = w / sc, sh = h / sc;
+        ctx.drawImage(vid, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, w, h);
+      } else { ctx.fillStyle = '#0A0A09'; ctx.fillRect(0, 0, w, h); }
+      ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgb(184,184,184)'; ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'destination-out'; ctx.drawImage(mask, 0, 0);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+  readLang() {
+    const ok = v => (['ES', 'EN', 'PT', 'CA'].includes(v) ? v : null);
+    let v = null;
+    try { v = ok(localStorage.getItem('maf-lang')); } catch (e) {}
+    try { v = v || ok(sessionStorage.getItem('maf-lang')); } catch (e) {}
+    try { const m = /maf-lang=(ES|EN|PT|CA)/.exec(window.name || ''); v = v || (m && m[1]); } catch (e) {}
+    return v || ok(this.state && this.state.lang) || 'ES';
+  }
+  getLang() {
+    if (!this._lw) {
+      this._lw = true;
+      const r = () => { if (this.readLang() !== this._lastL) this.setState({ lang: this.readLang() }); };
+      try {
+        window.addEventListener('storage', r);
+        window.addEventListener('focus', r);
+        window.addEventListener('pageshow', r);
+        document.addEventListener('visibilitychange', r);
+        document.addEventListener('pointerover', r, { passive: true });
+        document.addEventListener('touchstart', r, { passive: true });
+      } catch (e) {}
+    }
+    this._lastL = this.readLang();
+    return this._lastL;
+  }
+  setLang(c) {
+    try { localStorage.setItem('maf-lang', c); } catch (e) {}
+    try { sessionStorage.setItem('maf-lang', c); } catch (e) {}
+    try { window.name = (window.name || '').replace(/maf-lang=\w*;?/g, '') + 'maf-lang=' + c + ';'; } catch (e) {}
+    this.setState({ lang: c });
+  }
+  hdr(active) {
+    const L = this.getLang();
+    const T = { ES: ['Inicio', 'Proyectos', 'Guionista', 'Contacto'], EN: ['Home', 'Projects', 'Screenwriter', 'Contact'], PT: ['Início', 'Projetos', 'Argumentista', 'Contacto'], CA: ['Inici', 'Projectes', 'Guionista', 'Contacte'] }[L] || [];
+    const U = 'border-bottom:1px solid currentColor;padding-bottom:1px';
+    const s = {}; ['ini', 'pro', 'gui', 'con', 'bio'].forEach(k => { s[k] = k === active ? (k === 'bio' ? U : 'display:none') : ''; });
+    const H = ['index.html', 'proyectos.html', 'guionista.html', 'contacto.html'];
+    const items = ['ini', 'pro', 'gui', 'con'].map((k, i) => ({ k, href: H[i], t: T[i] })).filter(x => x.k !== active).map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '' }));
+    const mopen = !!(this.state && this.state.mopen);
+    const ML = { ES: ['Menú', 'Cerrar'], EN: ['Menu', 'Close'], PT: ['Menu', 'Fechar'], CA: ['Menú', 'Tancar'] }[L] || ['Menú', 'Cerrar'];
+    return { items, mlabel: mopen ? ML[1] : ML[0], mexp: mopen ? 'true' : 'false', pstyle: mopen ? '' : 'display:none', toggle: () => this.setState({ mopen: !mopen }), t: { ini: T[0], pro: T[1], gui: T[2], con: T[3] }, s, langs: ['ES', 'EN', 'PT', 'CA'].map(code => ({ code, set: () => this.setLang(code), style: code === L ? 'border-bottom-color:currentColor' : '' })) };
+  }
+  kickVideo() {
+    if (this._kv) return;
+    this._kv = true;
+    try {
+      const go = () => {
+        document.querySelectorAll('video').forEach(v => {
+          try {
+            v.muted = true; v.defaultMuted = true; v.playsInline = true;
+            v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+            if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+          } catch (e) {}
+        });
+      };
+      [0, 150, 600, 1500].forEach(t => setTimeout(go, t));
+      ['touchstart', 'pointerdown', 'click', 'scroll'].forEach(ev => document.addEventListener(ev, go, { passive: true, capture: true }));
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
+      window.addEventListener('pageshow', go);
+    } catch (e) {}
+  }
+  renderVals() {
+    this.kickVideo();
+    return {
+      H: this.hdr('ini'),
+      bg: this.props.bg ?? '#F5C518',
+      // Videos de Hurgar las Grietas, Las Costras y La Mejor Virgen, sin audio; uno al azar por visita
+      video: this.clip[0],
+      poster: this.clip[1],
+      ink: '#F5C518',
+      lit: (e) => { const t = e.target && e.target.closest ? e.target.closest('a, h1, .lang span, .lng') : null; if (t) t.classList.add('lit'); },
+      move: (e) => this.move(e),
+      leave: (e) => { if (this.mode() === 'linterna') { e.currentTarget.style.setProperty('--x', '-9999px'); e.currentTarget.style.setProperty('--y', '-9999px'); } else { this.last = null; } }
+    };
+  }
+}
+mountDC(Component, {"bg": "#F5C518", "modo": "pintar"});
+</script>
+</body>
+</html>

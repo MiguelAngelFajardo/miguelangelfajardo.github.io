@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las Costras — Miguel Ángel Fajardo</title>
+<meta name="description" content="Miguel Ángel Fajardo — guionista, investigador y director de cine.">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+
+
+.hdrwrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px 24px;padding:44px 0 26px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:400;letter-spacing:.08em;line-height:1.2;text-transform:uppercase}
+.hdr nav{display:flex;flex-wrap:wrap;gap:6px 12px}.hdr nav .it{display:inline-flex;gap:12px;align-items:baseline}.hdr nav .sep{opacity:.7}
+.hdr .nm{text-align:center;font-size:16px;font-weight:500;letter-spacing:.06em}
+.hdr .lang{display:flex;justify-content:flex-end;gap:14px}
+.hdr a,.hdr a:hover{text-decoration:none}
+.hdr a:hover{opacity:.6}
+.lng{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;border-bottom:1px solid transparent}
+@media (max-width:760px){.hdr{grid-template-columns:1fr;padding-top:28px}.hdr nav,.hdr .lang{justify-content:center}.hdr .nm{order:-1}}
+@media (min-width:761px){.mbtn,.mpanel{display:none!important}}
+@media (max-width:760px){.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:18px 0 14px}.hdr nav,.hdr .lang{display:none}.hdr .nm{order:0;text-align:left;font-size:14px}.mbtn{display:block;margin:0;padding:12px 0 12px 16px;min-height:44px;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.mpanel{display:flex;flex-direction:column;gap:4px;width:100%;padding:18px 0 8px;margin-top:10px;border-top:1px solid currentColor}.mpanel .mlink{display:block;padding:10px 0;font-size:22px;letter-spacing:.06em}.mpanel .mlang{display:flex;gap:18px;padding-top:14px}.mpanel .lng{min-height:44px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div id="top" style="min-height:100vh;background:{{bg}};color:{{ink}};font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.35">
+
+<div style="max-width:1160px;margin:0 auto;padding:0 24px 48px">
+<header class="hdr">
+<nav>
+<sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
+<span class="it"><span class="sep" aria-hidden="true" style="{{it.sep}}">•</span><a href="{{it.href}}">{{it.t}}</a></span>
+</sc-for>
+</nav>
+<a href="biografia.html" class="nm"><span style="{{H.s.bio}}">Miguel Ángel Fajardo</span></a>
+<div class="lang">
+<sc-for list="{{H.langs}}" as="l" hint-placeholder-count="4">
+<button type="button" class="lng" onClick="{{l.set}}" style="{{l.style}}">{{l.code}}</button>
+</sc-for>
+</div>
+<button type="button" class="mbtn" onClick="{{H.toggle}}" aria-expanded="{{H.mexp}}" aria-controls="mpanel">{{H.mlabel}}</button>
+<div class="mpanel" id="mpanel" style="{{H.pstyle}}">
+<sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
+<a href="{{it.href}}" class="mlink">{{it.t}}</a>
+</sc-for>
+<div class="mlang">
+<sc-for list="{{H.langs}}" as="l" hint-placeholder-count="4">
+<button type="button" class="lng" onClick="{{l.set}}" style="{{l.style}}">{{l.code}}</button>
+</sc-for>
+</div>
+</div>
+</header>
+<h1 style="margin:0;padding:16px 0;border-top:1px solid currentColor;border-bottom:1px solid {{ink}};font-size:17px;font-weight:400"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">LAS COSTRAS</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">LAS COSTRAS <span style="font-style:italic;opacity:.8">(THE SCABS)</span></sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">LAS COSTRAS <span style="font-style:italic;opacity:.8">(AS CROSTAS)</span></sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">LAS COSTRAS <span style="font-style:italic;opacity:.8">(LES CROSTES)</span></sc-if></h1>
+<div style="display:flex;flex-wrap:wrap;gap:32px 40px;padding-top:24px">
+<aside style="flex:1 1 280px;max-width:340px;min-width:0;display:flex;flex-direction:column;gap:20px;font-size:13px;line-height:1.5">
+<button type="button" onClick="{{openPoster}}" aria-label="Ver el póster en grande" style="display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in"><img src="media/4a35d6574ab060f6298424430b79714e.jpg" alt="Póster de Las Costras: un torso cubierto de cera derretida, con una mecha encima, sobre fondo amarillo" style="display:block;width:100%;aspect-ratio:1200/1697;object-fit:cover"></button>
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Documental | Colombia<br><br>Cortometraje en producción<br>Duración estimada: 14 min.<br><br>Un documental <em>a pelo</em>.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Documentary | Colombia<br><br>Short film in production<br>Estimated running time: 14 min.<br><br>A <em>bareback</em> documentary.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Documentário | Colômbia<br><br>Curta-metragem em produção<br>Duração estimada: 14 min.<br><br>Um documentário <em>a pelo</em>.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Documental | Colòmbia<br><br>Curtmetratge en producció<br>Durada estimada: 14 min.<br><br>Un documental <em>a pèl</em>.</sc-if></p>
+<div style="border-top:1px solid {{ink}};padding-top:10px"><p style="margin:0 0 6px;font-weight:500"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">CRÉDITOS</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">CREDITS</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">CRÉDITOS</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">CRÈDITS</sc-if></p><p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Dirección: Miguel Ángel Fajardo<br>Guion e investigación: Lomaasbello, Miguel Ángel Fajardo<br>Producción y montaje: Natalia Romero Jaimes</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Director: Miguel Ángel Fajardo<br>Script and research: Lomaasbello, Miguel Ángel Fajardo<br>Production and editing: Natalia Romero Jaimes</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Realização: Miguel Ángel Fajardo<br>Argumento e investigação: Lomaasbello, Miguel Ángel Fajardo<br>Produção e montagem: Natalia Romero Jaimes</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Direcció: Miguel Ángel Fajardo<br>Guió i recerca: Lomaasbello, Miguel Ángel Fajardo<br>Producció i muntatge: Natalia Romero Jaimes</sc-if></p></div>
+<div style="border-top:1px solid {{ink}};padding-top:10px"><p style="margin:0 0 6px;font-weight:500"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">CON</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">WITH</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">COM</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">AMB</sc-if></p><p style="margin:0">Lomaasbello<br>Miguel Ángel Fajardo</p></div>
+</aside>
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.5">
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Lomaasbello y un grupo de artistas afro revisitan un cortometraje que Miguel Ángel Fajardo filmó sobre ella hace más de seis años. Lo que parecía un retrato inocente de una artista trans termina por evidenciar las decisiones del director sobre cómo filmar y utilizar el cuerpo de Lomaasbello, y cómo manipuló las herramientas del cine documental en favor de sus propios intereses y narrativas.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Lomaasbello and a group of Afro-Colombian artists revisit a short film that Miguel Ángel Fajardo shot about her more than six years ago. What seemed an innocent portrait of a trans artist ends up exposing the director’s decisions about how to film and use Lomaasbello’s body, and how he manipulated the tools of documentary cinema to serve his own interests and narratives.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Lomaasbello e um grupo de artistas afro revisitam uma curta-metragem que Miguel Ángel Fajardo filmou sobre ela há mais de seis anos. O que parecia um retrato inocente de uma artista trans acaba por evidenciar as decisões do realizador sobre como filmar e utilizar o corpo de Lomaasbello, e como manipulou as ferramentas do cinema documental em favor dos seus próprios interesses e narrativas.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Lomaasbello i un grup d’artistes afro revisiten un curtmetratge que Miguel Ángel Fajardo va filmar sobre ella fa més de sis anys. El que semblava un retrat innocent d’una artista trans acaba evidenciant les decisions del director sobre com filmar i utilitzar el cos de Lomaasbello, i com va manipular les eines del cinema documental a favor dels seus propis interessos i narratives.</sc-if></p>
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Esta es una película antimateria. Cruda. Desobediente. Altanera. Aquí la propuesta es hacer un documento-lúdico para pensar la imagen como campo de batalla, la pedagogía del encuadre, la performance del montaje, el artificio como verdad y, especialmente, es una película para agitar la mirada: cuestionar el cine documental y sus procesos. Dudar de todo. Absolutamente todo.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">This is an antimatter film. Raw. Disobedient. Haughty. The proposal here is to make a playful document to think about the image as a battlefield, the pedagogy of framing, the performance of editing, artifice as truth and, above all, it is a film to shake up the gaze: to question documentary cinema and its processes. To doubt everything. Absolutely everything.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Este é um filme antimatéria. Cru. Desobediente. Altivo. Aqui a proposta é fazer um documento lúdico para pensar a imagem como campo de batalha, a pedagogia do enquadramento, a performance da montagem, o artifício como verdade e, sobretudo, é um filme para agitar o olhar: questionar o cinema documental e os seus processos. Duvidar de tudo. Absolutamente tudo.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Aquesta és una pel·lícula antimatèria. Crua. Desobedient. Altiva. Aquí la proposta és fer un document lúdic per pensar la imatge com a camp de batalla, la pedagogia de l’enquadrament, la performance del muntatge, l’artifici com a veritat i, sobretot, és una pel·lícula per agitar la mirada: qüestionar el cinema documental i els seus processos. Dubtar de tot. Absolutament de tot.</sc-if></p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<sc-for list="{{stills}}" as="s" hint-placeholder-count="6">
+<button type="button" onClick="{{s.open}}" onMouseEnter="{{play}}" onMouseLeave="{{stop}}" onFocus="{{play}}" onBlur="{{stop}}" aria-label="Ver fragmento en grande" style="display:block;flex:{{s.flex}};min-width:0;padding:0;border:0;background:#141210;cursor:zoom-in"><video src="{{s.vid}}" poster="{{s.src}}" muted loop playsinline preload="metadata" aria-label="{{s.alt}}" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"></video></button>
+</sc-for>
+</div>
+<div style="border-top:1px solid {{ink}};padding-top:12px;display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.5"><p style="margin:0 0 -4px;font-weight:500"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">INTENCIONES</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">INTENTIONS</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">INTENÇÕES</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">INTENCIONS</sc-if></p>
+<p style="margin:0"><em>Las Costras</em><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}"> se construye como una película que no quiere cerrarse sobre sí misma. Es un filme atravesado por la interrupción, por la grieta, por el error como estilo. Su estructura no es lineal, sino coreográfica: avanza, se detiene, vuelve atrás, se resiste a resolverse. El dispositivo formal propuesto no es solo una estrategia estética: es una ética en acto. Se trata de desobedecer la linealidad con que muchas veces se narran las vidas trans y racializadas.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}"> is built as a film that refuses to close in on itself. It is a film traversed by interruption, by the crack, by error as style. Its structure is not linear but choreographic: it moves forward, stops, goes back, resists resolution. The proposed formal device is not just an aesthetic strategy: it is an ethics in action. It is about disobeying the linearity with which trans and racialised lives are so often narrated.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}"> constrói-se como um filme que não quer fechar-se sobre si mesmo. É um filme atravessado pela interrupção, pela fenda, pelo erro como estilo. A sua estrutura não é linear, mas coreográfica: avança, detém-se, volta atrás, resiste a resolver-se. O dispositivo formal proposto não é apenas uma estratégia estética: é uma ética em ato. Trata-se de desobedecer à linearidade com que muitas vezes se narram as vidas trans e racializadas.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}"> es construeix com una pel·lícula que no es vol tancar sobre si mateixa. És un film travessat per la interrupció, per l’esquerda, per l’error com a estil. La seva estructura no és lineal, sinó coreogràfica: avança, s’atura, torna enrere, es resisteix a resoldre’s. El dispositiu formal proposat no és només una estratègia estètica: és una ètica en acte. Es tracta de desobeir la linealitat amb què sovint s’expliquen les vides trans i racialitzades.</sc-if></p>
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">El eje del dispositivo es la interrupción. Lxs activistas, artistas e investigadorxs que participarán en la película no son invitadxs a dar su opinión, sino que asumen la autoridad del montaje. Ellxs deciden qué se muestra, qué se calla, qué se ralentiza, qué se borra. Detienen el flujo de la imagen como quien detiene una herida abierta. Se permite que la película se vuelva incompleta, que se resquebraje, que quede temblando. A lo largo del film, se desarrollan momentos de pausa y reinicio, donde el montaje simula estar en proceso, aún sin resolver. Se producen instancias de discusión, ensayo y error. La linealidad documental cede paso a un movimiento coral, en el que el grupo decide qué mirar y cómo hacerlo. Esta estrategia dialoga con prácticas del ensayo fílmico expandido, con películas que se piensan a sí mismas mientras se hacen, como <em>Santiago</em> de João Moreira Salles, <em>Filmmaker</em> de George Lucas, <em>Facsímil</em> de Bruno Jorge, o <em>Symbiopsychotaxiplasm</em> de William Greaves.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">The axis of the device is interruption. The activists, artists and researchers who will take part in the film are not invited to give their opinion; instead, they take on the authority of the edit. They decide what is shown, what is silenced, what is slowed down, what is erased. They stop the flow of the image the way one stanches an open wound. The film is allowed to become incomplete, to crack, to be left trembling. Throughout the film there are moments of pause and restart, where the edit pretends to be in progress, still unresolved. There are instances of discussion, trial and error. Documentary linearity gives way to a choral movement in which the group decides what to look at and how. This strategy is in dialogue with practices of the expanded film essay, with films that think about themselves as they are being made, such as <em>Santiago</em> by João Moreira Salles, <em>Filmmaker</em> by George Lucas, <em>Facsímil</em> by Bruno Jorge, or <em>Symbiopsychotaxiplasm</em> by William Greaves.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">O eixo do dispositivo é a interrupção. Xs ativistas, artistas e investigadorxs que participarão no filme não são convidadxs a dar a sua opinião, mas assumem a autoridade da montagem. Elxs decidem o que se mostra, o que se cala, o que se abranda, o que se apaga. Detêm o fluxo da imagem como quem estanca uma ferida aberta. Permite-se que o filme se torne incompleto, que estale, que fique a tremer. Ao longo do filme desenvolvem-se momentos de pausa e recomeço, em que a montagem simula estar em processo, ainda por resolver. Produzem-se instâncias de discussão, ensaio e erro. A linearidade documental dá lugar a um movimento coral, no qual o grupo decide o que olhar e como fazê-lo. Esta estratégia dialoga com práticas do ensaio fílmico expandido, com filmes que se pensam a si mesmos enquanto se fazem, como <em>Santiago</em> de João Moreira Salles, <em>Filmmaker</em> de George Lucas, <em>Facsímil</em> de Bruno Jorge, ou <em>Symbiopsychotaxiplasm</em> de William Greaves.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">L’eix del dispositiu és la interrupció. Lxs activistes, artistes i investigadorxs que participaran a la pel·lícula no són convidadxs a donar la seva opinió, sinó que assumeixen l’autoritat del muntatge. Ellxs decideixen què es mostra, què es calla, què s’alenteix, què s’esborra. Aturen el flux de la imatge com qui atura una ferida oberta. Es permet que la pel·lícula esdevingui incompleta, que s’esquerdi, que quedi tremolant. Al llarg del film hi ha moments de pausa i represa, on el muntatge simula estar en procés, encara per resoldre. Es produeixen instàncies de discussió, assaig i error. La linealitat documental cedeix el pas a un moviment coral, en el qual el grup decideix què mirar i com fer-ho. Aquesta estratègia dialoga amb pràctiques de l’assaig fílmic expandit, amb pel·lícules que es pensen a si mateixes mentre es fan, com <em>Santiago</em> de João Moreira Salles, <em>Filmmaker</em> de George Lucas, <em>Facsímil</em> de Bruno Jorge, o <em>Symbiopsychotaxiplasm</em> de William Greaves.</sc-if></p>
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Una parte central de este dispositivo es la manipulación performativa de la imagen mediante técnicas de chroma-key aplicado al cuerpo. En lugar de usar esta herramienta para insertar fondos espectaculares, se usa para borrar partes del cuerpo de Lomaasbello. Su rostro, su voz, su pecho, sus gestos: todo puede volverse inestable, fugarse de la imagen. Este gesto, propuesto por una artista cercana a Lomaasbello, no busca desaparecerla sino precisamente impedir que sea fijada, exotizada o devorada por el ojo cisnormado. El chroma no es un efecto: es una herida abierta en el archivo. Es una negación de la mirada como forma de posesión.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">A central part of this device is the performative manipulation of the image through chroma-key techniques applied to the body. Rather than using this tool to insert spectacular backgrounds, it is used to erase parts of Lomaasbello’s body. Her face, her voice, her chest, her gestures: everything can become unstable, slip out of the image. This gesture, proposed by an artist close to Lomaasbello, does not seek to make her disappear but precisely to prevent her from being fixed, exoticised or devoured by the cisnormative eye. Chroma is not an effect: it is an open wound in the archive. It is a refusal of the gaze as a form of possession.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Uma parte central deste dispositivo é a manipulação performativa da imagem através de técnicas de chroma-key aplicadas ao corpo. Em vez de usar esta ferramenta para inserir fundos espetaculares, usa-se para apagar partes do corpo de Lomaasbello. O seu rosto, a sua voz, o seu peito, os seus gestos: tudo pode tornar-se instável, fugir da imagem. Este gesto, proposto por uma artista próxima de Lomaasbello, não procura fazê-la desaparecer mas precisamente impedir que seja fixada, exotizada ou devorada pelo olhar cisnormativo. O chroma não é um efeito: é uma ferida aberta no arquivo. É uma negação do olhar como forma de posse.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Una part central d’aquest dispositiu és la manipulació performativa de la imatge mitjançant tècniques de croma aplicat al cos. En lloc de fer servir aquesta eina per inserir fons espectaculars, s’utilitza per esborrar parts del cos de Lomaasbello. El seu rostre, la seva veu, el seu pit, els seus gestos: tot pot tornar-se inestable, fugir de la imatge. Aquest gest, proposat per una artista propera a Lomaasbello, no vol fer-la desaparèixer sinó precisament impedir que sigui fixada, exotitzada o devorada per l’ull cisnormatiu. El croma no és un efecte: és una ferida oberta a l’arxiu. És una negació de la mirada com a forma de possessió.</sc-if></p>
+</div>
+</div>
+</div>
+<div style="height:32px;border-bottom:2px solid {{ink}}"></div>
+<footer style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:20px">
+<a href="#top"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">VOLVER ARRIBA</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">BACK TO TOP</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">VOLTAR AO TOPO</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">TORNAR A DALT</sc-if></a>
+<span style="display:flex;gap:32px"><a href="proyectos.html"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">PROYECTOS</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">PROJECTS</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">PROJETOS</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">PROJECTES</sc-if></a></span>
+</footer>
+</div>
+<sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:50;background:rgba(20,18,16,.95);color:#F2E9DA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:56px 72px;box-sizing:border-box">
+<button type="button" onClick="{{close}}" aria-label="Cerrar" style="position:absolute;top:16px;right:16px;width:48px;height:48px;border:0;background:none;color:#F2E9DA;cursor:pointer"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 3l16 16M19 3L3 19" stroke="currentColor" stroke-width="1.8"></path></svg></button>
+<button type="button" onClick="{{prev}}" aria-label="Imagen anterior" style="position:absolute;left:12px;top:50%;margin-top:-24px;width:48px;height:48px;border:0;background:none;color:#F2E9DA;cursor:pointer"><svg width="20" height="32" viewBox="0 0 20 32" aria-hidden="true"><path d="M16 2L3 16l13 14" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></button>
+<sc-if value="{{curIsVid}}" hint-placeholder-val="{{ false }}"><video src="{{cur.vid}}" poster="{{cur.src}}" autoplay muted loop playsinline aria-label="{{cur.alt}}" style="display:block;max-width:100%;max-height:calc(100vh - 140px);aspect-ratio:4/3;object-fit:contain"></video></sc-if>
+<sc-if value="{{curIsImg}}" hint-placeholder-val="{{ true }}"><img src="{{cur.src}}" alt="{{cur.alt}}" style="display:block;max-width:100%;max-height:calc(100vh - 140px);object-fit:contain"></sc-if>
+<p style="margin:0;font-size:13px;letter-spacing:.06em">{{counter}}</p>
+<button type="button" onClick="{{next}}" aria-label="Imagen siguiente" style="position:absolute;right:12px;top:50%;margin-top:-24px;width:48px;height:48px;border:0;background:none;color:#F2E9DA;cursor:pointer"><svg width="20" height="32" viewBox="0 0 20 32" aria-hidden="true"><path d="M4 2l13 14L4 30" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></button>
+</div>
+</sc-if>
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { lb: null }; }
+  readLang() {
+    const ok = v => (['ES', 'EN', 'PT', 'CA'].includes(v) ? v : null);
+    let v = null;
+    try { v = ok(localStorage.getItem('maf-lang')); } catch (e) {}
+    try { v = v || ok(sessionStorage.getItem('maf-lang')); } catch (e) {}
+    try { const m = /maf-lang=(ES|EN|PT|CA)/.exec(window.name || ''); v = v || (m && m[1]); } catch (e) {}
+    return v || ok(this.state && this.state.lang) || 'ES';
+  }
+  getLang() {
+    if (!this._lw) {
+      this._lw = true;
+      const r = () => { if (this.readLang() !== this._lastL) this.setState({ lang: this.readLang() }); };
+      try {
+        window.addEventListener('storage', r);
+        window.addEventListener('focus', r);
+        window.addEventListener('pageshow', r);
+        document.addEventListener('visibilitychange', r);
+        document.addEventListener('pointerover', r, { passive: true });
+        document.addEventListener('touchstart', r, { passive: true });
+      } catch (e) {}
+    }
+    this._lastL = this.readLang();
+    return this._lastL;
+  }
+  setLang(c) {
+    try { localStorage.setItem('maf-lang', c); } catch (e) {}
+    try { sessionStorage.setItem('maf-lang', c); } catch (e) {}
+    try { window.name = (window.name || '').replace(/maf-lang=\w*;?/g, '') + 'maf-lang=' + c + ';'; } catch (e) {}
+    this.setState({ lang: c });
+  }
+  hdr(active) {
+    const L = this.getLang();
+    const T = { ES: ['Inicio', 'Proyectos', 'Guionista', 'Contacto'], EN: ['Home', 'Projects', 'Screenwriter', 'Contact'], PT: ['Início', 'Projetos', 'Argumentista', 'Contacto'], CA: ['Inici', 'Projectes', 'Guionista', 'Contacte'] }[L] || [];
+    const U = 'border-bottom:1px solid currentColor;padding-bottom:1px';
+    const s = {}; ['ini', 'pro', 'gui', 'con', 'bio'].forEach(k => { s[k] = k === active ? (k === 'bio' ? U : 'display:none') : ''; });
+    const H = ['index.html', 'proyectos.html', 'guionista.html', 'contacto.html'];
+    const items = ['ini', 'pro', 'gui', 'con'].map((k, i) => ({ k, href: H[i], t: T[i] })).filter(x => x.k !== active).map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '' }));
+    const mopen = !!(this.state && this.state.mopen);
+    const ML = { ES: ['Menú', 'Cerrar'], EN: ['Menu', 'Close'], PT: ['Menu', 'Fechar'], CA: ['Menú', 'Tancar'] }[L] || ['Menú', 'Cerrar'];
+    return { items, mlabel: mopen ? ML[1] : ML[0], mexp: mopen ? 'true' : 'false', pstyle: mopen ? '' : 'display:none', toggle: () => this.setState({ mopen: !mopen }), t: { ini: T[0], pro: T[1], gui: T[2], con: T[3] }, s, langs: ['ES', 'EN', 'PT', 'CA'].map(code => ({ code, set: () => this.setLang(code), style: code === L ? 'border-bottom-color:currentColor' : '' })) };
+  }
+  lgFlags() { const L = this.getLang(); return { ES: L === 'ES', EN: L === 'EN', PT: L === 'PT', CA: L === 'CA' }; }
+  renderVals() {
+    const imgs = [
+      { src: 'media/4a35d6574ab060f6298424430b79714e.jpg', alt: 'Póster de Las Costras' },
+      { src: 'media/aac82754fb3274755bdec0bd61069eec.jpg', vid: 'media/249879dc5b20ed4c117980e637dda94d.mp4', alt: 'Fragmento 1 de Las Costras', flex: '1 1 320px' },
+      { src: 'media/c6ced3324fe04581ae728dcb3f51add3.jpg', vid: 'media/b69804050e9b050bc7ed854c518bbdd0.mp4', alt: 'Fragmento 2 de Las Costras', flex: '1 1 320px' },
+      { src: 'media/70206f1bac1f62f1e27cc3c4ff3aca5d.jpg', vid: 'media/bc0a607350551b38c8c0c0dc67014a6b.mp4', alt: 'Fragmento 3 de Las Costras', flex: '1 1 320px' },
+      { src: 'media/3520f621483e9922c750d94d2ac3364d.jpg', vid: 'media/a94d5507cbd271d910c91531c82003fb.mp4', alt: 'Fragmento 4 de Las Costras', flex: '1 1 320px' },
+      { src: 'media/70f3924bf1a2911cfb29fe3f7276e7c7.jpg', vid: 'media/85622ba4cf7009d3a94d29c60dbaf31e.mp4', alt: 'Fragmento 5 de Las Costras', flex: '1 1 320px' },
+      { src: 'media/9a7dd1ab6973977837e4ffeeb3d20f02.jpg', vid: 'media/7fe7ddb6014d465598a4017998982b27.mp4', alt: 'Fragmento 6 de Las Costras', flex: '1 1 320px' }
+    ];
+    const n = imgs.length;
+    const lb = this.state.lb;
+    const open = (i) => () => this.setState({ lb: i });
+    return {
+      lg: this.lgFlags(),
+      H: this.hdr('ficha'),
+      bg: this.props.bg ?? '#D4B407',
+      ink: this.props.ink ?? '#2A1A05',
+      openPoster: open(0),
+      stills: imgs.slice(1).map((im, i) => ({ ...im, open: open(i + 1) })),
+      lbOpen: lb !== null,
+      cur: lb !== null ? imgs[lb] : imgs[0],
+      play: (e) => { const v = e.currentTarget.querySelector('video'); if (v) { const r = v.play(); if (r && r.catch) r.catch(() => {}); } },
+      stop: (e) => { const v = e.currentTarget.querySelector('video'); if (v) v.pause(); },
+      curIsVid: lb !== null && !!imgs[lb].vid,
+      curIsImg: !(lb !== null && imgs[lb].vid),
+      counter: lb !== null ? (lb + 1) + ' / ' + n : '',
+      close: () => this.setState({ lb: null }),
+      prev: () => this.setState({ lb: (lb - 1 + n) % n }),
+      next: () => this.setState({ lb: (lb + 1) % n })
+    };
+  }
+}
+mountDC(Component, {"bg": "#D4B407", "ink": "#2A1A05"});
+</script>
+</body>
+</html>

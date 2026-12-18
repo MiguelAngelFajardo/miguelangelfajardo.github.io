@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyectos — Miguel Ángel Fajardo</title>
+<meta name="description" content="Miguel Ángel Fajardo — guionista, investigador y director de cine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.6}
+.still{filter:grayscale(1);transition:filter .5s ease}
+.still-link:hover{opacity:1 !important}
+.still-link:hover .still,.still-link:focus-visible .still{filter:none}
+.txt{transition:color .5s ease}
+.fx{position:absolute;inset:0;pointer-events:none;display:none}
+.fx-grano .fx{display:block;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:220px;mix-blend-mode:overlay;opacity:.55}
+.fx-vhs .fx{display:block;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.fx-vhs .still{filter:grayscale(1) contrast(1.15) blur(.6px)}
+.fx-contraste .still{filter:grayscale(1) contrast(1.9) brightness(.92)}
+.fx-trama .fx{display:block;background-image:radial-gradient(circle,rgba(0,0,0,.55) 0 1.1px,transparent 1.6px);background-size:5px 5px;mix-blend-mode:multiply}
+.fx-vineta .fx{display:block;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.7) 100%)}
+.fx-vhs .still-link:hover .still,.fx-contraste .still-link:hover .still{filter:none}
+.still-link:hover .txt,.still-link:focus-visible .txt{color:var(--hov)}
+
+
+.hdrwrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px 24px;padding:44px 0 26px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:400;letter-spacing:.08em;line-height:1.2;text-transform:uppercase}
+.hdr nav{display:flex;flex-wrap:wrap;gap:6px 12px}.hdr nav .it{display:inline-flex;gap:12px;align-items:baseline}.hdr nav .sep{opacity:.7}
+.hdr .nm{text-align:center;font-size:16px;font-weight:500;letter-spacing:.06em}
+.hdr .lang{display:flex;justify-content:flex-end;gap:14px}
+.hdr a,.hdr a:hover{text-decoration:none}
+.hdr a:hover{opacity:.6}
+.lng{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;border-bottom:1px solid transparent}
+@media (max-width:760px){.hdr{grid-template-columns:1fr;padding-top:28px}.hdr nav,.hdr .lang{justify-content:center}.hdr .nm{order:-1}}
+@media (min-width:761px){.mbtn,.mpanel{display:none!important}}
+@media (max-width:760px){.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:18px 0 14px}.hdr nav,.hdr .lang{display:none}.hdr .nm{order:0;text-align:left;font-size:14px}.mbtn{display:block;margin:0;padding:12px 0 12px 16px;min-height:44px;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.mpanel{display:flex;flex-direction:column;gap:4px;width:100%;padding:18px 0 8px;margin-top:10px;border-top:1px solid currentColor}.mpanel .mlink{display:block;padding:10px 0;font-size:22px;letter-spacing:.06em}.mpanel .mlang{display:flex;gap:18px;padding-top:14px}.mpanel .lng{min-height:44px}}
+.still-link[data-on="1"] .still{filter:none!important}
+.still-link[data-on="1"] .txt{color:var(--hov)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="fx-{{fx}}" style="position:relative;min-height:100vh;background:{{bg}};color:#141210;font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:300">
+
+<div style="position:absolute;top:0;left:0;right:0;z-index:2;background:linear-gradient(to bottom, rgba(10,10,9,.6), rgba(10,10,9,0));color:#F5C518"><div class="hdrwrap">
+<header class="hdr">
+<nav>
+<sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
+<span class="it"><span class="sep" aria-hidden="true" style="{{it.sep}}">•</span><a href="{{it.href}}">{{it.t}}</a></span>
+</sc-for>
+</nav>
+<a href="biografia.html" class="nm"><span style="{{H.s.bio}}">Miguel Ángel Fajardo</span></a>
+<div class="lang">
+<sc-for list="{{H.langs}}" as="l" hint-placeholder-count="4">
+<button type="button" class="lng" onClick="{{l.set}}" style="{{l.style}}">{{l.code}}</button>
+</sc-for>
+</div>
+<button type="button" class="mbtn" onClick="{{H.toggle}}" aria-expanded="{{H.mexp}}" aria-controls="mpanel">{{H.mlabel}}</button>
+<div class="mpanel" id="mpanel" style="{{H.pstyle}}">
+<sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
+<a href="{{it.href}}" class="mlink">{{it.t}}</a>
+</sc-for>
+<div class="mlang">
+<sc-for list="{{H.langs}}" as="l" hint-placeholder-count="4">
+<button type="button" class="lng" onClick="{{l.set}}" style="{{l.style}}">{{l.code}}</button>
+</sc-for>
+</div>
+</div>
+</header>
+</div></div>
+
+<sc-for list="{{films}}" as="f" hint-placeholder-count="5">
+<a href="{{f.href}}" class="still-link" data-k="{{f.k}}" data-on="{{f.on}}" aria-label="{{f.title}}" style="display:block;position:relative;width:100%;height:min(82vh,56vw);min-height:520px;overflow:hidden;border-top:1px solid #141210;color:#F4F1EA;--hov:{{f.hov}}">
+<img class="still" src="{{f.pick}}" alt="{{f.alt}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<span class="fx" aria-hidden="true"></span>
+<span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top, rgba(10,10,9,.78) 0%, rgba(10,10,9,.35) 45%, rgba(10,10,9,0) 75%)"></span>
+<span class="txt" style="position:absolute;left:max(28px, calc((100% - 1160px) / 2 + 24px));right:max(28px, calc((100% - 1160px) / 2 + 24px));bottom:40px;display:flex;flex-direction:column;gap:12px;max-width:600px">
+<span style="font-size:clamp(30px,3.6vw,48px);font-weight:300;line-height:1.05;white-space:pre-line">{{f.title}}</span>
+<span style="font-size:15px;line-height:1.5;white-space:pre-line">{{f.meta}}</span>
+<span style="font-size:15px;line-height:1.5">{{f.synopsis}}</span>
+<span style="align-self:flex-start;margin-top:8px;width:220px;text-align:center;padding:4px 0 6px;border-bottom:2px solid currentColor;font-size:15px;letter-spacing:.08em"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">VER MÁS</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">SEE MORE</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">VER MAIS</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">VEURE’N MÉS</sc-if></span>
+</span>
+</a>
+</sc-for>
+
+
+<footer style="padding:20px max(28px, calc((100% - 1160px) / 2 + 24px)) 28px;border-top:1px solid #141210;color:#F5C518;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+<span style="margin-left:auto;text-align:right;line-height:1.5">© 2026<br>Miguel Ángel Fajardo</span>
+</footer>
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; this.seed = [0, 1, 2, 3, 4].map(() => Math.random()); }
+  readLang() {
+    const ok = v => (['ES', 'EN', 'PT', 'CA'].includes(v) ? v : null);
+    let v = null;
+    try { v = ok(localStorage.getItem('maf-lang')); } catch (e) {}
+    try { v = v || ok(sessionStorage.getItem('maf-lang')); } catch (e) {}
+    try { const m = /maf-lang=(ES|EN|PT|CA)/.exec(window.name || ''); v = v || (m && m[1]); } catch (e) {}
+    return v || ok(this.state && this.state.lang) || 'ES';
+  }
+  getLang() {
+    if (!this._lw) {
+      this._lw = true;
+      const r = () => { if (this.readLang() !== this._lastL) this.setState({ lang: this.readLang() }); };
+      try {
+        window.addEventListener('storage', r);
+        window.addEventListener('focus', r);
+        window.addEventListener('pageshow', r);
+        document.addEventListener('visibilitychange', r);
+        document.addEventListener('pointerover', r, { passive: true });
+        document.addEventListener('touchstart', r, { passive: true });
+      } catch (e) {}
+    }
+    this._lastL = this.readLang();
+    return this._lastL;
+  }
+  setLang(c) {
+    try { localStorage.setItem('maf-lang', c); } catch (e) {}
+    try { sessionStorage.setItem('maf-lang', c); } catch (e) {}
+    try { window.name = (window.name || '').replace(/maf-lang=\w*;?/g, '') + 'maf-lang=' + c + ';'; } catch (e) {}
+    this.setState({ lang: c });
+  }
+  hdr(active) {
+    const L = this.getLang();
+    const T = { ES: ['Inicio', 'Proyectos', 'Guionista', 'Contacto'], EN: ['Home', 'Projects', 'Screenwriter', 'Contact'], PT: ['Início', 'Projetos', 'Argumentista', 'Contacto'], CA: ['Inici', 'Projectes', 'Guionista', 'Contacte'] }[L] || [];
+    const U = 'border-bottom:1px solid currentColor;padding-bottom:1px';
+    const s = {}; ['ini', 'pro', 'gui', 'con', 'bio'].forEach(k => { s[k] = k === active ? (k === 'bio' ? U : 'display:none') : ''; });
+    const H = ['index.html', 'proyectos.html', 'guionista.html', 'contacto.html'];
+    const items = ['ini', 'pro', 'gui', 'con'].map((k, i) => ({ k, href: H[i], t: T[i] })).filter(x => x.k !== active).map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '' }));
+    const mopen = !!(this.state && this.state.mopen);
+    const ML = { ES: ['Menú', 'Cerrar'], EN: ['Menu', 'Close'], PT: ['Menu', 'Fechar'], CA: ['Menú', 'Tancar'] }[L] || ['Menú', 'Cerrar'];
+    return { items, mlabel: mopen ? ML[1] : ML[0], mexp: mopen ? 'true' : 'false', pstyle: mopen ? '' : 'display:none', toggle: () => this.setState({ mopen: !mopen }), t: { ini: T[0], pro: T[1], gui: T[2], con: T[3] }, s, langs: ['ES', 'EN', 'PT', 'CA'].map(code => ({ code, set: () => this.setLang(code), style: code === L ? 'border-bottom-color:currentColor' : '' })) };
+  }
+  lgFlags() { const L = this.getLang(); return { ES: L === 'ES', EN: L === 'EN', PT: L === 'PT', CA: L === 'CA' }; }
+  scrollColor() {
+    if (this._sc) return;
+    this._sc = true;
+    try {
+      if (!window.matchMedia || !window.matchMedia('(hover: none)').matches) return;
+      let raf = 0;
+      const pick = () => {
+        raf = 0;
+        const mid = window.innerHeight / 2;
+        let best = null, bd = Infinity;
+        document.querySelectorAll('.still-link').forEach(el => {
+          const r = el.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > window.innerHeight) return;
+          const d = Math.abs((r.top + r.bottom) / 2 - mid);
+          if (d < bd) { bd = d; best = Number(el.getAttribute('data-k')); }
+        });
+        if (best !== (this.state && this.state.act)) this.setState({ act: best });
+      };
+      const on = () => { if (!raf) raf = requestAnimationFrame(pick); };
+      document.addEventListener('scroll', on, { passive: true, capture: true });
+      window.addEventListener('touchmove', on, { passive: true });
+      window.addEventListener('resize', on, { passive: true });
+      setTimeout(on, 300);
+    } catch (e) {}
+  }
+  renderVals() {
+    const films = [
+      { title: 'Los Altares', hov: '#F5C518', stills: ['media/ff22732c4a9ff759983b27f5249cef8b.jpg', 'media/26c3aaa279ab7dbc10914a3764184afb.jpg', 'media/4767dce1da98bd16b39a315382c4df20.jpg', 'media/443890d34595ac4e1e6fb62f5b5f53f3.jpg', 'media/c35cb2741eadb8b07b4e6f51eb07e73d.jpg', 'media/7657d55441ad71fce69e4e72ca853a06.jpg'], meta: '100 min. (estimado) | En producción | Documental | Colombia', synopsis: 'Un documental sencillo y conmovedor que se adentra en los testimonios de milagros en Colombia. Está compuesto por entrevistas en las que el director conversa con los protagonistas sobre sus experiencias místicas.', href: 'los-altares.html', img: 'media/ff22732c4a9ff759983b27f5249cef8b.jpg', alt: 'Los Altares: una mujer reza con las manos sobre la boca' },
+      { title: 'La Mejor Virgen', hov: '#F5C518', stills: ['media/2533d4a5a8fda7c0de67ee45be691dea.jpg', 'media/f7a5fd2d8a850603fd010b28581baf91.jpg', 'media/c7c8f0989611e5f12e630793df9e2ccf.jpg', 'media/17e6665a33ba04fb4c85495755a047f1.jpg', 'media/54ffd5389f785b6c3aa9e74ccaf9abf1.jpg', 'media/57e172726098e83dd41c60150a93ce7b.jpg', 'media/6f70b0ccb80ce8abaa96bda29258c96e.jpg'], meta: '40 min. (estimado) | En desarrollo | Documental | Colombia', synopsis: 'Cinco hermanas jubiladas se preparan durante una semana para descubrir quién de ellas sería la mejor actriz en el papel de la Virgen María.', href: 'la-mejor-virgen.html', img: 'media/2533d4a5a8fda7c0de67ee45be691dea.jpg', alt: 'La Mejor Virgen: las cinco hermanas con velos blancos frente a la laguna' },
+      { title: 'Las Costras', hov: '#F5C518', stills: ['media/efaabdedbbcc93d533e9aef64bc47052.jpg', 'media/ac155a71d3a8c784bfd982a6305856d1.jpg', 'media/baaf0a95b51a3a80523633f60fab077f.jpg', 'media/f44628019bbca212addb6cfa4b889c56.jpg', 'media/f07c59c0082c0c7704cc49a9958e6621.jpg', 'media/937a30c20a1c4d6eee2bfbe4e5316720.jpg'], meta: '14 min. (estimado) | En producción | Documental | Colombia', synopsis: 'Lomaasbello y un grupo de artistas afro revisitan un cortometraje que el director filmó sobre ella hace más de seis años y desmontan sus decisiones sobre cómo filmar su cuerpo. Una película antimateria. Cruda. Desobediente. Altanera.', href: 'las-costras.html', img: 'media/efaabdedbbcc93d533e9aef64bc47052.jpg', alt: 'Las Costras: una figura a la luz de una vela' },
+      { title: 'Hurgar las Grietas', hov: '#F5C518', stills: ['media/23fa00c51823fa292761a80d4038e14c.jpg', 'media/9253ff4a9c2da4b60e7a86c00fe9fc41.jpg', 'media/84f5f7cea7375053b0026f8c50f16bf3.jpg', 'media/5ce31d41808244a4e7870cd6d0b3e39f.jpg', 'media/340f2e5d0691af050b506dbaa416fb50.jpg', 'media/31d718ba37d36123ff5eae337f36828a.jpg', 'media/bf301f695014d0c694ecb421d045da90.jpg'], meta: '22 min. | 2026 | Digital, VHS 4:3 | Estéreo | Colombia\nEspañol | Subtítulos en inglés y español', synopsis: 'Germán pasa las vacaciones con su hijo, su hermana y su madre en un pueblo sofocante, hasta que empieza a oír un silbido que nadie más escucha: el Silbón ha elegido una nueva presa.', href: 'hurgar-las-grietas.html', img: 'media/23fa00c51823fa292761a80d4038e14c.jpg', alt: 'Hurgar las Grietas: la familia desayuna alrededor de una mesa' },
+      { title: 'Buscó a Satanás,\nencontró la familia', hov: '#F5C518', stills: ['media/6967bc563353e923d5c41016152074b7.jpg', 'media/eaf3874611bebab36109aabdfb274252.jpg', 'media/08cea6d894bb0c6c9ee77b2a72ee254c.jpg', 'media/3cddf0cd4e040db698e16414c165e482.jpg', 'media/23c57a853623b1cb958a2134af6157c5.jpg', 'media/07e8a55a2cbde06468c3ca0fa3bee430.jpg'], meta: '22 min. | 2021 | Archivo VHS 4:3 | Estéreo | Colombia', synopsis: 'Miguel examina junto a Fábio, un coqueto brasileño, los VHS de su infancia, y con ellos estructura un relato de su vivencia como niño colombiano y las primeras manifestaciones de Satanás en su vida.', href: 'busco-a-satanas.html', img: 'media/6967bc563353e923d5c41016152074b7.jpg', alt: 'Buscó a Satanás: cintas VHS rotuladas con el título' }
+    ].map((f, k) => ({ ...f, pick: f.stills[Math.floor(this.seed[k] * f.stills.length)] }));
+
+    const TRL = {
+      'los-altares.html': {
+        EN: ['100 min. (estimated) | In production | Documentary | Colombia', 'A simple, moving documentary that delves into testimonies of miracles in Colombia. It is made up of interviews in which the director talks with the protagonists about their mystical experiences.'],
+        PT: ['100 min. (estimado) | Em produção | Documentário | Colômbia', 'Um documentário simples e comovente que mergulha nos testemunhos de milagres na Colômbia. É composto por entrevistas em que o realizador conversa com os protagonistas sobre as suas experiências místicas.'],
+        CA: ['100 min. (estimat) | En producció | Documental | Colòmbia', 'Un documental senzill i commovedor que s’endinsa en els testimonis de miracles a Colòmbia. Està compost per entrevistes en què el director conversa amb els protagonistes sobre les seves experiències místiques.'] },
+      'la-mejor-virgen.html': {
+        EN: ['40 min. (estimated) | In development | Documentary | Colombia', 'Five retired sisters spend a week preparing to find out which of them would be the best actress in the role of the Virgin Mary.'],
+        PT: ['40 min. (estimado) | Em desenvolvimento | Documentário | Colômbia', 'Cinco irmãs reformadas preparam-se durante uma semana para descobrir qual delas seria a melhor atriz no papel da Virgem Maria.'],
+        CA: ['40 min. (estimat) | En desenvolupament | Documental | Colòmbia', 'Cinc germanes jubilades es preparen durant una setmana per descobrir quina d’elles seria la millor actriu en el paper de la Mare de Déu.'] },
+      'las-costras.html': {
+        EN: ['14 min. (estimated) | In production | Documentary | Colombia', 'Lomaasbello and a group of Afro-Colombian artists revisit a short film the director shot about her more than six years ago and dismantle his decisions about how to film her body. An antimatter film. Raw. Disobedient. Haughty.'],
+        PT: ['14 min. (estimado) | Em produção | Documentário | Colômbia', 'Lomaasbello e um grupo de artistas afro revisitam uma curta-metragem que o realizador filmou sobre ela há mais de seis anos e desmontam as suas decisões sobre como filmar o seu corpo. Um filme antimatéria. Cru. Desobediente. Altivo.'],
+        CA: ['14 min. (estimat) | En producció | Documental | Colòmbia', 'Lomaasbello i un grup d’artistes afro revisiten un curtmetratge que el director va filmar sobre ella fa més de sis anys i desmunten les seves decisions sobre com filmar el seu cos. Una pel·lícula antimatèria. Crua. Desobedient. Altiva.'] },
+      'hurgar-las-grietas.html': {
+        EN: ['22 min. | 2026 | Digital, VHS 4:3 | Stereo | Colombia\nSpanish | English and Spanish subtitles', 'Germán spends his holidays with his son, his sister and his mother in a sweltering town, until he begins to hear a whistle no one else can hear: El Silbón has chosen a new prey.'],
+        PT: ['22 min. | 2026 | Digital, VHS 4:3 | Estéreo | Colômbia\nEspanhol | Legendas em inglês e espanhol', 'Germán passa as férias com o filho, a irmã e a mãe numa vila sufocante, até começar a ouvir um assobio que mais ninguém ouve: o Silbón escolheu uma nova presa.'],
+        CA: ['22 min. | 2026 | Digital, VHS 4:3 | Estèreo | Colòmbia\nCastellà | Subtítols en anglès i castellà', 'En Germán passa les vacances amb el seu fill, la seva germana i la seva mare en un poble sufocant, fins que comença a sentir un xiulet que ningú més no sent: el Silbón ha triat una nova presa.'] },
+      'busco-a-satanas.html': {
+        EN: ['22 min. | 2021 | VHS archive 4:3 | Stereo | Colombia', 'Miguel goes through the VHS tapes of his childhood with Fábio, a flirtatious Brazilian, and with them builds an account of his experience as a Colombian child and of Satan’s first manifestations in his life.'],
+        PT: ['22 min. | 2021 | Arquivo VHS 4:3 | Estéreo | Colômbia', 'Miguel examina com Fábio, um brasileiro atiradiço, as cassetes VHS da sua infância e, com elas, estrutura um relato da sua vivência como criança colombiana e das primeiras manifestações de Satanás na sua vida.'],
+        CA: ['22 min. | 2021 | Arxiu VHS 4:3 | Estèreo | Colòmbia', 'En Miguel examina amb en Fábio, un brasiler coquet, els VHS de la seva infància i, amb ells, estructura un relat de la seva vivència com a nen colombià i de les primeres manifestacions de Satanàs a la seva vida.'] }
+    };
+    const LNG = this.getLang();
+    this.scrollColor();
+    const act = this.state && this.state.act;
+    const filmsT = films.map((f, k) => ({ ...f, k: String(k), on: act === k ? '1' : '0' })).map(f => { const t = (TRL[f.href] || {})[LNG]; return t ? { ...f, meta: t[0], synopsis: t[1] } : f; });
+    return {
+      lg: this.lgFlags(),
+      H: this.hdr('pro'),
+      bg: this.props.bg ?? '#141210', fx: this.props.fx ?? 'grano',
+      films: filmsT,
+      series: [
+        { title: 'El Secuestro del Vuelo 601', year: '2024', role: 'Investigación y guion' },
+        { title: 'Goles en contra', year: '2022', role: 'Investigación' },
+        { title: 'El Robo del Siglo', year: '2020', role: 'Investigación' },
+        { title: 'Historia de un crimen: Colmenares', year: '2018', role: 'Investigación' }
+      ]
+    };
+  }
+}
+mountDC(Component, {"bg": "#141210", "fx": "grano"});
+</script>
+</body>
+</html>

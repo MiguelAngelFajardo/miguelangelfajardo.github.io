@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Mejor Virgen — Miguel Ángel Fajardo</title>
+<meta name="description" content="Miguel Ángel Fajardo — guionista, investigador y director de cine.">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+
+
+.hdrwrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px 24px;padding:44px 0 26px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:400;letter-spacing:.08em;line-height:1.2;text-transform:uppercase}
+.hdr nav{display:flex;flex-wrap:wrap;gap:6px 12px}.hdr nav .it{display:inline-flex;gap:12px;align-items:baseline}.hdr nav .sep{opacity:.7}
+.hdr .nm{text-align:center;font-size:16px;font-weight:500;letter-spacing:.06em}
+.hdr .lang{display:flex;justify-content:flex-end;gap:14px}
+.hdr a,.hdr a:hover{text-decoration:none}
+.hdr a:hover{opacity:.6}
+.lng{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;border-bottom:1px solid transparent}
+@media (max-width:760px){.hdr{grid-template-columns:1fr;padding-top:28px}.hdr nav,.hdr .lang{justify-content:center}.hdr .nm{order:-1}}
+@media (min-width:761px){.mbtn,.mpanel{display:none!important}}
+@media (max-width:760px){.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:18px 0 14px}.hdr nav,.hdr .lang{display:none}.hdr .nm{order:0;text-align:left;font-size:14px}.mbtn{display:block;margin:0;padding:12px 0 12px 16px;min-height:44px;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.mpanel{display:flex;flex-direction:column;gap:4px;width:100%;padding:18px 0 8px;margin-top:10px;border-top:1px solid currentColor}.mpanel .mlink{display:block;padding:10px 0;font-size:22px;letter-spacing:.06em}.mpanel .mlang{display:flex;gap:18px;padding-top:14px}.mpanel .lng{min-height:44px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div id="top" style="min-height:100vh;background:{{bg}};color:{{ink}};font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.35">
+
+<div style="max-width:1160px;margin:0 auto;padding:0 24px 48px">
+<header class="hdr">
+<nav>
+<sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
+<span class="it"><span class="sep" aria-hidden="true" style="{{it.sep}}">•</span><a href="{{it.href}}">{{it.t}}</a></span>
+</sc-for>
+</nav>
+<a href="biografia.html" class="nm"><span style="{{H.s.bio}}">Miguel Ángel Fajardo</span></a>
+<div class="lang">
+<sc-for list="{{H.langs}}" as="l" hint-placeholder-count="4">
+<button type="button" class="lng" onClick="{{l.set}}" style="{{l.style}}">{{l.code}}</button>
+</sc-for>
+</div>
+<button type="button" class="mbtn" onClick="{{H.toggle}}" aria-expanded="{{H.mexp}}" aria-controls="mpanel">{{H.mlabel}}</button>
+<div class="mpanel" id="mpanel" style="{{H.pstyle}}">
+<sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
+<a href="{{it.href}}" class="mlink">{{it.t}}</a>
+</sc-for>
+<div class="mlang">
+<sc-for list="{{H.langs}}" as="l" hint-placeholder-count="4">
+<button type="button" class="lng" onClick="{{l.set}}" style="{{l.style}}">{{l.code}}</button>
+</sc-for>
+</div>
+</div>
+</header>
+<h1 style="margin:0;padding:16px 0;border-top:1px solid currentColor;border-bottom:1px solid {{ink}};font-size:17px;font-weight:400"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">LA MEJOR VIRGEN</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">LA MEJOR VIRGEN <span style="font-style:italic;opacity:.8">(THE BEST VIRGIN)</span></sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">LA MEJOR VIRGEN <span style="font-style:italic;opacity:.8">(A MELHOR VIRGEM)</span></sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">LA MEJOR VIRGEN <span style="font-style:italic;opacity:.8">(LA MILLOR VERGE)</span></sc-if></h1>
+<div style="display:flex;flex-wrap:wrap;gap:32px 40px;padding-top:24px">
+<aside style="flex:1 1 280px;max-width:340px;min-width:0;display:flex;flex-direction:column;gap:20px;font-size:13px;line-height:1.5">
+<button type="button" onClick="{{openPoster}}" onMouseEnter="{{play}}" onMouseLeave="{{stop}}" onFocus="{{play}}" onBlur="{{stop}}" aria-label="Ver el fragmento en grande" style="display:block;width:100%;padding:0;border:0;background:#141210;cursor:zoom-in"><video src="media/d53d12f74577f48e412b07b1ab3a357c.mp4" poster="media/7de03b9926af872831598007e7625a4a.jpg" muted loop playsinline preload="metadata" aria-label="Perfiles de las hermanas con velos contra el cielo azul" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"></video></button>
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Documental | Colombia<br><br>Cortometraje en desarrollo<br>Duración estimada: 40 min.<br>Boyacá, Colombia</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Documentary | Colombia<br><br>Short film in development<br>Estimated running time: 40 min.<br>Boyacá, Colombia</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Documentário | Colômbia<br><br>Curta-metragem em desenvolvimento<br>Duração estimada: 40 min.<br>Boyacá, Colômbia</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Documental | Colòmbia<br><br>Curtmetratge en desenvolupament<br>Durada estimada: 40 min.<br>Boyacá, Colòmbia</sc-if></p>
+<div style="border-top:1px solid {{ink}};padding-top:10px"><p style="margin:0 0 6px;font-weight:500"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">PREMIOS</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">AWARDS</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">PRÉMIOS</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">PREMIS</sc-if></p><p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">2026 — Premio Escola das Artes, Universidade Católica Portuguesa (premio de desarrollo), Arché · Doclisboa</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">2026 — Escola das Artes Award, Universidade Católica Portuguesa (development award), Arché · Doclisboa</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">2026 — Prémio Escola das Artes, Universidade Católica Portuguesa (prémio de desenvolvimento), Arché · Doclisboa</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">2026 — Premi Escola das Artes, Universidade Católica Portuguesa (premi de desenvolupament), Arché · Doclisboa</sc-if></p></div>
+<div style="border-top:1px solid {{ink}};padding-top:10px"><p style="margin:0 0 6px;font-weight:500"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">LABORATORIOS</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">LABS</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">LABORATÓRIOS</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">LABORATORIS</sc-if></p><p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">2026 — Arché, Doclisboa (Lisboa)</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">2026 — Arché, Doclisboa (Lisbon)</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">2026 — Arché, Doclisboa (Lisboa)</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">2026 — Arché, Doclisboa (Lisboa)</sc-if></p></div>
+<div style="border-top:1px solid {{ink}};padding-top:10px"><p style="margin:0 0 6px;font-weight:500"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">CRÉDITOS</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">CREDITS</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">CRÉDITOS</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">CRÈDITS</sc-if></p><p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Dirección y guion: Miguel Ángel Fajardo<br>Producción: Miguel Ángel Fajardo, Iván Felipe Rodríguez</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Director and screenwriter: Miguel Ángel Fajardo<br>Producers: Miguel Ángel Fajardo, Iván Felipe Rodríguez</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Realização e argumento: Miguel Ángel Fajardo<br>Produção: Miguel Ángel Fajardo, Iván Felipe Rodríguez</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Direcció i guió: Miguel Ángel Fajardo<br>Producció: Miguel Ángel Fajardo, Iván Felipe Rodríguez</sc-if></p></div>
+<div style="border-top:1px solid {{ink}};padding-top:10px"><p style="margin:0 0 6px;font-weight:500"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">CON</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">WITH</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">COM</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">AMB</sc-if></p><p style="margin:0">Julia Estela Garnica<br>Luz Amanda Garnica<br>Amira Inés Garnica<br>María Cristina Garnica<br>Sandra Liliana Garnica<br>Rocío Adriana Garnica</p></div>
+</aside>
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.5">
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Este es un cortometraje documental que escenifica una competencia insólita: mi madre Amira y mis cinco tías (Amanda, Rocío, Sandra, Julia y Cristina) se preparan por una semana para competir en un casting por el papel de la Virgen María. En este juego de actuación, que ocurre en los paisajes andinos de Boyacá, se cruzan la teatralidad, la fe y los vínculos familiares, desbordando cualquier intento de clasificación rígida entre lo documental y la ficción.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">This documentary short stages an unusual contest: my mother Amira and my five aunts (Amanda, Rocío, Sandra, Julia and Cristina) spend a week preparing to compete in a casting for the role of the Virgin Mary. In this acting game, set in the Andean landscapes of Boyacá, theatricality, faith and family bonds intersect, overflowing any attempt at a rigid classification between documentary and fiction.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Esta é uma curta-metragem documental que encena uma competição insólita: a minha mãe Amira e as minhas cinco tias (Amanda, Rocío, Sandra, Julia e Cristina) preparam-se durante uma semana para competir num casting para o papel da Virgem Maria. Neste jogo de representação, que decorre nas paisagens andinas de Boyacá, cruzam-se a teatralidade, a fé e os laços familiares, transbordando qualquer tentativa de classificação rígida entre o documental e a ficção.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Aquest és un curtmetratge documental que escenifica una competició insòlita: la meva mare Amira i les meves cinc ties (Amanda, Rocío, Sandra, Julia i Cristina) es preparen durant una setmana per competir en un càsting pel paper de la Mare de Déu. En aquest joc d’actuació, que passa als paisatges andins de Boyacá, s’hi creuen la teatralitat, la fe i els vincles familiars, desbordant qualsevol intent de classificació rígida entre el documental i la ficció.</sc-if></p>
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Mi familia materna será protagonista de este experimento cinematográfico para observar, entre el juego y la oración, cómo cada una encarna, en su cuerpo, su voz y su historia, los gestos de lo sagrado.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">My mother’s side of the family will star in this cinematic experiment to observe, between play and prayer, how each of them embodies, in her body, her voice and her history, the gestures of the sacred.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">A minha família materna será protagonista desta experiência cinematográfica para observar, entre o jogo e a oração, como cada uma encarna, no seu corpo, na sua voz e na sua história, os gestos do sagrado.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">La meva família materna serà la protagonista d’aquest experiment cinematogràfic per observar, entre el joc i l’oració, com cadascuna encarna, en el seu cos, la seva veu i la seva història, els gestos del sagrat.</sc-if></p>
+</div>
+<div style="width:100%;aspect-ratio:16/9;background:#141210"><iframe src="https://player.vimeo.com/video/1111762039?title=0&byline=0&portrait=0&dnt=1" title="Tráiler de La Mejor Virgen" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="display:block;width:100%;height:100%;border:0"></iframe></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<sc-for list="{{stills}}" as="s" hint-placeholder-count="6">
+<button type="button" onClick="{{s.open}}" onMouseEnter="{{play}}" onMouseLeave="{{stop}}" onFocus="{{play}}" onBlur="{{stop}}" aria-label="Ver fragmento en grande" style="display:block;flex:{{s.flex}};min-width:0;padding:0;border:0;background:#141210;cursor:zoom-in"><video src="{{s.vid}}" poster="{{s.src}}" muted loop playsinline preload="metadata" aria-label="{{s.alt}}" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"></video></button>
+</sc-for>
+</div>
+<div style="border-top:1px solid {{ink}};padding-top:12px;display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.5"><p style="margin:0 0 -4px;font-weight:500"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">INTENCIONES</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">INTENTIONS</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">INTENÇÕES</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">INTENCIONS</sc-if></p>
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Esta es una película sobre la unión y la hermandad. Sobre la apertura al mundo que ofrece mirar con cariño. Sobre el poder de la ternura, de lo colectivo y de las historias —de carencias, de abandonos, de alegrías— unidas en los terrenos de lo sanguíneo y de lo espiritual. Es una película sobre la edad. Sobre la consciencia de la distancia con la muerte. Sobre la hermandad como trance espiritual, como laguna de ternura y como un lugar idílico.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">This is a film about unity and sisterhood. About the openness to the world that comes from looking with affection. About the power of tenderness, of the collective and of stories —of want, of abandonment, of joy— bound together on the grounds of blood and of the spirit. It is a film about age. About the awareness of one’s distance from death. About sisterhood as a spiritual trance, as a lagoon of tenderness and as an idyllic place.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Este é um filme sobre a união e a irmandade. Sobre a abertura ao mundo que oferece olhar com carinho. Sobre o poder da ternura, do coletivo e das histórias —de carências, de abandonos, de alegrias— unidas nos terrenos do sangue e do espírito. É um filme sobre a idade. Sobre a consciência da distância em relação à morte. Sobre a irmandade como transe espiritual, como lagoa de ternura e como um lugar idílico.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Aquesta és una pel·lícula sobre la unió i la germanor. Sobre l’obertura al món que ofereix mirar amb afecte. Sobre el poder de la tendresa, d’allò col·lectiu i de les històries —de mancances, d’abandonaments, d’alegries— unides en els terrenys de la sang i de l’esperit. És una pel·lícula sobre l’edat. Sobre la consciència de la distància amb la mort. Sobre la germanor com a trànsit espiritual, com a llacuna de tendresa i com un lloc idíl·lic.</sc-if></p>
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Desde niño fui consciente de lo que se repetía de mi madre en mis tías: sus gestos, su preocupación por la comida, sus expresiones y sus refugios católicos. El escenario recurrente es una lluvia de discusiones y gritos que siempre se extinguen en un rezo y en un abrazo. Esta película nace de la posibilidad de insertarlas en los límites de la ficción y del documental.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Since I was a child I was aware of what repeated itself from my mother in my aunts: their gestures, their concern about food, their expressions and their Catholic refuges. The recurring scene is a shower of arguments and shouting that always dies out in a prayer and an embrace. This film is born from the possibility of placing them at the edges of fiction and documentary.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Desde criança tive consciência do que se repetia da minha mãe nas minhas tias: os seus gestos, a sua preocupação com a comida, as suas expressões e os seus refúgios católicos. O cenário recorrente é uma chuva de discussões e gritos que se extinguem sempre numa reza e num abraço. Este filme nasce da possibilidade de as inserir nos limites da ficção e do documental.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Des de petit vaig ser conscient del que es repetia de la meva mare en les meves ties: els seus gestos, la seva preocupació pel menjar, les seves expressions i els seus refugis catòlics. L’escenari recurrent és una pluja de discussions i crits que sempre s’extingeixen en un res i en una abraçada. Aquesta pel·lícula neix de la possibilitat d’inserir-les als límits de la ficció i del documental.</sc-if></p>
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">No me interesa una visión solemne ni condescendiente de mi familia: esta es una película de luz. Aquí mi madre y mis tías interpretarán episodios marianos con la búsqueda de ternura y apego.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">I am not interested in a solemn or condescending view of my family: this is a film of light. Here my mother and my aunts will perform Marian episodes in search of tenderness and attachment.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Não me interessa uma visão solene nem condescendente da minha família: este é um filme de luz. Aqui a minha mãe e as minhas tias interpretarão episódios marianos em busca de ternura e afeto.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">No m’interessa una visió solemne ni condescendent de la meva família: aquesta és una pel·lícula de llum. Aquí la meva mare i les meves ties interpretaran episodis marians amb la recerca de tendresa i afecte.</sc-if></p>
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Esta es (lo sé) una película extraña. Desde luego no es mera memoria ni menos una cabal biografía de mi familia; es mejor una mezcla de relato y oración, de diálogo abrupto y de mantra que repite y se obsesiona. Es una plegaria. Es una obsesión.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">This is (I know) a strange film. It is certainly not mere memory, much less a thorough biography of my family; it is rather a mix of story and prayer, of abrupt dialogue and of a mantra that repeats and obsesses. It is a prayer. It is an obsession.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Este é (eu sei) um filme estranho. Certamente não é mera memória, muito menos uma biografia completa da minha família; é antes uma mistura de relato e oração, de diálogo abrupto e de mantra que se repete e se obceca. É uma prece. É uma obsessão.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Aquesta és (ho sé) una pel·lícula estranya. És clar que no és mera memòria ni molt menys una biografia cabal de la meva família; és més aviat una barreja de relat i oració, de diàleg abrupte i de mantra que repeteix i s’obsessiona. És una pregària. És una obsessió.</sc-if></p>
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Susurro, beso, letanía, aullido.<br>Oración y hermandad, al fin.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Whisper, kiss, litany, howl.<br>Prayer and sisterhood, at last.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Sussurro, beijo, ladainha, uivo.<br>Oração e irmandade, por fim.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Murmuri, petó, lletania, udol.<br>Oració i germanor, al capdavall.</sc-if></p>
+</div>
+</div>
+</div>
+<div style="height:32px;border-bottom:2px solid {{ink}}"></div>
+<footer style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:20px">
+<a href="#top"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">VOLVER ARRIBA</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">BACK TO TOP</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">VOLTAR AO TOPO</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">TORNAR A DALT</sc-if></a>
+<span style="display:flex;gap:32px"><a href="proyectos.html"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">PROYECTOS</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">PROJECTS</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">PROJETOS</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">PROJECTES</sc-if></a></span>
+</footer>
+</div>
+<sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:50;background:rgba(20,18,16,.95);color:#F2E9DA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:56px 72px;box-sizing:border-box">
+<button type="button" onClick="{{close}}" aria-label="Cerrar" style="position:absolute;top:16px;right:16px;width:48px;height:48px;border:0;background:none;color:#F2E9DA;cursor:pointer"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 3l16 16M19 3L3 19" stroke="currentColor" stroke-width="1.8"></path></svg></button>
+<button type="button" onClick="{{prev}}" aria-label="Imagen anterior" style="position:absolute;left:12px;top:50%;margin-top:-24px;width:48px;height:48px;border:0;background:none;color:#F2E9DA;cursor:pointer"><svg width="20" height="32" viewBox="0 0 20 32" aria-hidden="true"><path d="M16 2L3 16l13 14" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></button>
+<sc-if value="{{curIsVid}}" hint-placeholder-val="{{ false }}"><video src="{{cur.vid}}" poster="{{cur.src}}" autoplay muted loop playsinline aria-label="{{cur.alt}}" style="display:block;max-width:100%;max-height:calc(100vh - 140px);aspect-ratio:4/3;object-fit:contain"></video></sc-if>
+<sc-if value="{{curIsImg}}" hint-placeholder-val="{{ true }}"><img src="{{cur.src}}" alt="{{cur.alt}}" style="display:block;max-width:100%;max-height:calc(100vh - 140px);object-fit:contain"></sc-if>
+<p style="margin:0;font-size:13px;letter-spacing:.06em">{{counter}}</p>
+<button type="button" onClick="{{next}}" aria-label="Imagen siguiente" style="position:absolute;right:12px;top:50%;margin-top:-24px;width:48px;height:48px;border:0;background:none;color:#F2E9DA;cursor:pointer"><svg width="20" height="32" viewBox="0 0 20 32" aria-hidden="true"><path d="M4 2l13 14L4 30" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></button>
+</div>
+</sc-if>
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { lb: null }; }
+  readLang() {
+    const ok = v => (['ES', 'EN', 'PT', 'CA'].includes(v) ? v : null);
+    let v = null;
+    try { v = ok(localStorage.getItem('maf-lang')); } catch (e) {}
+    try { v = v || ok(sessionStorage.getItem('maf-lang')); } catch (e) {}
+    try { const m = /maf-lang=(ES|EN|PT|CA)/.exec(window.name || ''); v = v || (m && m[1]); } catch (e) {}
+    return v || ok(this.state && this.state.lang) || 'ES';
+  }
+  getLang() {
+    if (!this._lw) {
+      this._lw = true;
+      const r = () => { if (this.readLang() !== this._lastL) this.setState({ lang: this.readLang() }); };
+      try {
+        window.addEventListener('storage', r);
+        window.addEventListener('focus', r);
+        window.addEventListener('pageshow', r);
+        document.addEventListener('visibilitychange', r);
+        document.addEventListener('pointerover', r, { passive: true });
+        document.addEventListener('touchstart', r, { passive: true });
+      } catch (e) {}
+    }
+    this._lastL = this.readLang();
+    return this._lastL;
+  }
+  setLang(c) {
+    try { localStorage.setItem('maf-lang', c); } catch (e) {}
+    try { sessionStorage.setItem('maf-lang', c); } catch (e) {}
+    try { window.name = (window.name || '').replace(/maf-lang=\w*;?/g, '') + 'maf-lang=' + c + ';'; } catch (e) {}
+    this.setState({ lang: c });
+  }
+  hdr(active) {
+    const L = this.getLang();
+    const T = { ES: ['Inicio', 'Proyectos', 'Guionista', 'Contacto'], EN: ['Home', 'Projects', 'Screenwriter', 'Contact'], PT: ['Início', 'Projetos', 'Argumentista', 'Contacto'], CA: ['Inici', 'Projectes', 'Guionista', 'Contacte'] }[L] || [];
+    const U = 'border-bottom:1px solid currentColor;padding-bottom:1px';
+    const s = {}; ['ini', 'pro', 'gui', 'con', 'bio'].forEach(k => { s[k] = k === active ? (k === 'bio' ? U : 'display:none') : ''; });
+    const H = ['index.html', 'proyectos.html', 'guionista.html', 'contacto.html'];
+    const items = ['ini', 'pro', 'gui', 'con'].map((k, i) => ({ k, href: H[i], t: T[i] })).filter(x => x.k !== active).map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '' }));
+    const mopen = !!(this.state && this.state.mopen);
+    const ML = { ES: ['Menú', 'Cerrar'], EN: ['Menu', 'Close'], PT: ['Menu', 'Fechar'], CA: ['Menú', 'Tancar'] }[L] || ['Menú', 'Cerrar'];
+    return { items, mlabel: mopen ? ML[1] : ML[0], mexp: mopen ? 'true' : 'false', pstyle: mopen ? '' : 'display:none', toggle: () => this.setState({ mopen: !mopen }), t: { ini: T[0], pro: T[1], gui: T[2], con: T[3] }, s, langs: ['ES', 'EN', 'PT', 'CA'].map(code => ({ code, set: () => this.setLang(code), style: code === L ? 'border-bottom-color:currentColor' : '' })) };
+  }
+  lgFlags() { const L = this.getLang(); return { ES: L === 'ES', EN: L === 'EN', PT: L === 'PT', CA: L === 'CA' }; }
+  renderVals() {
+    const imgs = [
+      { src: 'media/7de03b9926af872831598007e7625a4a.jpg', vid: 'media/d53d12f74577f48e412b07b1ab3a357c.mp4', alt: 'Perfiles de las hermanas con velos contra el cielo azul' },
+      { src: 'media/57bae9724714b117d09cf8bcd9a5c398.jpg', vid: 'media/82c7bf93124374b8380fc66b6604237c.mp4', alt: 'Las cinco hermanas con velos blancos frente a la laguna', flex: '1 1 320px' },
+      { src: 'media/0b15a9953b8e40139e5e396840061cb1.jpg', vid: 'media/f6a94b948d8f65153dcd8ca1fd01cd5c.mp4', alt: 'Una de las hermanas con velo blanco y gafas de sol frente a la laguna', flex: '1 1 320px' },
+      { src: 'media/060fc6e3c86dd8f20a9c770fbec0bad5.jpg', vid: 'media/51db5ccdaff0ac7dc2c2023e2d741282.mp4', alt: 'Una de las hermanas con velo de satén blanco', flex: '1 1 320px' },
+      { src: 'media/35ee9deb1d9158cd9170a544096e1ba9.jpg', vid: 'media/d83f13d3328d8aec846daf8e0be1a9d7.mp4', alt: 'Una de las hermanas con velo blanco frente a la laguna', flex: '1 1 320px' },
+      { src: 'media/55ad39c8069656e6214b26c2f66a7114.jpg', vid: 'media/eaa0f30b2a004bf80fc7da3f8d490c20.mp4', alt: 'Una de las hermanas con pañuelo turquesa y las manos juntas', flex: '1 1 320px' },
+      { src: 'media/dbe5a6746a6a7a35e9a276ba07729fad.jpg', vid: 'media/629d8a7fba86d86eec89c553aa8a9fea.mp4', alt: 'Una de las hermanas con velo de satén y gafas de sol', flex: '1 1 320px' }
+    ];
+    const n = imgs.length;
+    const lb = this.state.lb;
+    const open = (i) => () => this.setState({ lb: i });
+    return {
+      lg: this.lgFlags(),
+      H: this.hdr('ficha'),
+      bg: this.props.bg ?? '#E8E6E1',
+      ink: this.props.ink ?? '#1F2E78',
+      openPoster: open(0),
+      stills: imgs.slice(1).map((im, i) => ({ ...im, open: open(i + 1) })),
+      lbOpen: lb !== null,
+      cur: lb !== null ? imgs[lb] : imgs[0],
+      play: (e) => { const v = e.currentTarget.querySelector('video'); if (v) { const r = v.play(); if (r && r.catch) r.catch(() => {}); } },
+      stop: (e) => { const v = e.currentTarget.querySelector('video'); if (v) v.pause(); },
+      curIsVid: lb !== null && !!imgs[lb].vid,
+      curIsImg: !(lb !== null && imgs[lb].vid),
+      counter: lb !== null ? (lb + 1) + ' / ' + n : '',
+      close: () => this.setState({ lb: null }),
+      prev: () => this.setState({ lb: (lb - 1 + n) % n }),
+      next: () => this.setState({ lb: (lb + 1) % n })
+    };
+  }
+}
+mountDC(Component, {"bg": "#E8E6E1", "ink": "#1F2E78"});
+</script>
+</body>
+</html>

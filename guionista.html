@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guionista — Miguel Ángel Fajardo</title>
+<meta name="description" content="Miguel Ángel Fajardo — guionista, investigador y director de cine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.6}
+
+
+.hdrwrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px 24px;padding:44px 0 26px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:400;letter-spacing:.08em;line-height:1.2;text-transform:uppercase}
+.hdr nav{display:flex;flex-wrap:wrap;gap:6px 12px}.hdr nav .it{display:inline-flex;gap:12px;align-items:baseline}.hdr nav .sep{opacity:.7}
+.hdr .nm{text-align:center;font-size:16px;font-weight:500;letter-spacing:.06em}
+.hdr .lang{display:flex;justify-content:flex-end;gap:14px}
+.hdr a,.hdr a:hover{text-decoration:none}
+.hdr a:hover{opacity:.6}
+.lng{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;border-bottom:1px solid transparent}
+@media (max-width:760px){.hdr{grid-template-columns:1fr;padding-top:28px}.hdr nav,.hdr .lang{justify-content:center}.hdr .nm{order:-1}}
+@media (min-width:761px){.mbtn,.mpanel{display:none!important}}
+@media (max-width:760px){.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:18px 0 14px}.hdr nav,.hdr .lang{display:none}.hdr .nm{order:0;text-align:left;font-size:14px}.mbtn{display:block;margin:0;padding:12px 0 12px 16px;min-height:44px;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.mpanel{display:flex;flex-direction:column;gap:4px;width:100%;padding:18px 0 8px;margin-top:10px;border-top:1px solid currentColor}.mpanel .mlink{display:block;padding:10px 0;font-size:22px;letter-spacing:.06em}.mpanel .mlang{display:flex;gap:18px;padding-top:14px}.mpanel .lng{min-height:44px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="min-height:100vh;background:{{bg}};color:#FFFFFF;font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:300">
+
+<div class="hdrwrap">
+<header class="hdr">
+<nav>
+<sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
+<span class="it"><span class="sep" aria-hidden="true" style="{{it.sep}}">•</span><a href="{{it.href}}">{{it.t}}</a></span>
+</sc-for>
+</nav>
+<a href="biografia.html" class="nm"><span style="{{H.s.bio}}">Miguel Ángel Fajardo</span></a>
+<div class="lang">
+<sc-for list="{{H.langs}}" as="l" hint-placeholder-count="4">
+<button type="button" class="lng" onClick="{{l.set}}" style="{{l.style}}">{{l.code}}</button>
+</sc-for>
+</div>
+<button type="button" class="mbtn" onClick="{{H.toggle}}" aria-expanded="{{H.mexp}}" aria-controls="mpanel">{{H.mlabel}}</button>
+<div class="mpanel" id="mpanel" style="{{H.pstyle}}">
+<sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
+<a href="{{it.href}}" class="mlink">{{it.t}}</a>
+</sc-for>
+<div class="mlang">
+<sc-for list="{{H.langs}}" as="l" hint-placeholder-count="4">
+<button type="button" class="lng" onClick="{{l.set}}" style="{{l.style}}">{{l.code}}</button>
+</sc-for>
+</div>
+</div>
+</header>
+</div>
+
+<section style="padding:40px max(28px, calc((100% - 1160px) / 2 + 24px)) 72px;border-top:1px solid #FFFFFF;display:flex;flex-wrap:wrap;gap:20px 48px">
+<div style="flex:1 1 360px;min-width:0;max-width:560px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0 0 30px;font-size:28px;font-weight:300;line-height:1.15"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Series · Netflix Colombia</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Series · Netflix Colombia</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Séries · Netflix Colombia</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Sèries · Netflix Colombia</sc-if></h2>
+<p style="margin:0;font-size:15px;line-height:1.5"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Investigación histórica y guion para series de Netflix producidas por Dynamo, con la dupla de showrunners González-Prince.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Historical research and screenwriting for Netflix series produced by Dynamo, with the showrunner duo González-Prince.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Investigação histórica e argumento para séries da Netflix produzidas pela Dynamo, com a dupla de showrunners González-Prince.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Recerca històrica i guió per a sèries de Netflix produïdes per Dynamo, amb el duet de showrunners González-Prince.</sc-if></p>
+</div>
+<div style="flex:1 1 520px;min-width:0;font-size:15px;line-height:1.5">
+<sc-for list="{{series}}" as="s" hint-placeholder-count="4">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:14px 0;border-bottom:1px solid #FFFFFF"><span style="font-size:20px;text-transform:uppercase">{{s.title}}</span><span>{{s.year}} | {{s.role}}</span></div>
+</sc-for>
+</div>
+</section>
+<section style="padding:40px max(28px, calc((100% - 1160px) / 2 + 24px)) 72px;border-top:1px solid #FFFFFF;display:flex;flex-wrap:wrap;gap:20px 48px">
+<div style="flex:1 1 360px;min-width:0;max-width:560px">
+<h2 style="margin:0;font-size:28px;font-weight:300;line-height:1.15"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Cine</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Film</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Cinema</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Cinema</sc-if></h2>
+</div>
+<div style="flex:1 1 520px;min-width:0;font-size:15px;line-height:1.5">
+<div style="display:flex;flex-direction:column;gap:6px;padding:14px 0;border-bottom:1px solid #FFFFFF"><span style="font-size:20px;text-transform:uppercase">O Sorriso de Afonso</span><span style="align-self:flex-end;text-align:right"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Posproducción | Idea original y coguion</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Post-production | Original idea and co-writer</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Pós-produção | Ideia original e coargumento</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Postproducció | Idea original i coguió</sc-if><br><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Premio Film Fund Luxembourg</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Film Fund Luxembourg Award</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Prémio Film Fund Luxembourg</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Premi Film Fund Luxembourg</sc-if></span></div>
+<p style="margin:14px 0 0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Largometraje dirigido por João Pedro Rodrigues.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Feature film directed by João Pedro Rodrigues.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Longa-metragem realizada por João Pedro Rodrigues.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Llargmetratge dirigit per João Pedro Rodrigues.</sc-if></p>
+<p style="margin:8px 0 0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Tras pasar su infancia en Macao, Afonso regresa a Lisboa durante la Revolución de los Claveles del 25 de abril de 1974. En medio de la agitación del país, atraviesa una adolescencia convulsa y vive su propia revolución: el descubrimiento de sí mismo y de su sexualidad.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">After spending his childhood in Macau, Afonso returns to Lisbon during the Carnation Revolution of 25 April 1974. Amid the country’s upheaval, he navigates a turbulent adolescence and experiences a personal revolution: discovering himself and his sexuality.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Depois de passar a infância em Macau, Afonso regressa a Lisboa durante a Revolução dos Cravos, a 25 de Abril de 1974. Em plena agitação do país, atravessa uma adolescência conturbada e vive a sua própria revolução: a descoberta de si mesmo e da sua sexualidade.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Després de passar la infància a Macau, l’Afonso torna a Lisboa durant la Revolució dels Clavells del 25 d’abril de 1974. Enmig de l’agitació del país, travessa una adolescència convulsa i viu la seva pròpia revolució: el descobriment de si mateix i de la seva sexualitat.</sc-if></p>
+<div style="display:flex;flex-direction:column;gap:6px;padding:14px 0;margin-top:28px;border-bottom:1px solid #FFFFFF"><span style="font-size:20px;text-transform:uppercase">Rotos los labios</span><span style="align-self:flex-end;text-align:right"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">En desarrollo | Guionista</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">In development | Screenwriter</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Em desenvolvimento | Argumentista</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">En desenvolupament | Guionista</sc-if></span></div>
+<p style="margin:14px 0 0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Miguel (30) mide 1,60 m y suele tener muy mala suerte. Sale del país por primera vez para estudiar escritura de guion en Letonia. Allí, la noche en que muere su madre, se le aparece la Virgen María. El duelo lo lanza a una búsqueda obsesiva: recorre catedrales, museos y ruinas del norte de Europa en busca del sentido de esa aparición.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Miguel (30) is 1.60 m tall and tends to have very bad luck. He leaves his country for the first time to study screenwriting in Latvia. There, on the night his mother dies, the Virgin Mary appears to him. Grief sends him on an obsessive quest: he travels through the cathedrals, museums and ruins of northern Europe in search of the meaning of that apparition.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Miguel (30) mede 1,60 m e costuma ter muito azar. Sai do país pela primeira vez para estudar escrita de argumento na Letónia. Lá, na noite em que a mãe morre, a Virgem Maria aparece-lhe. O luto lança-o numa procura obsessiva: percorre catedrais, museus e ruínas do norte da Europa em busca do sentido dessa aparição.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">En Miguel (30) fa 1,60 m i sol tenir molt mala sort. Surt del país per primera vegada per estudiar escriptura de guió a Letònia. Allà, la nit que mor la seva mare, se li apareix la Mare de Déu. El dol el llança a una recerca obsessiva: recorre catedrals, museus i ruïnes del nord d’Europa a la recerca del sentit d’aquella aparició.</sc-if></p>
+<div style="display:flex;flex-direction:column;gap:6px;padding:14px 0;margin-top:28px;border-bottom:1px solid #FFFFFF"><span style="font-size:20px;text-transform:uppercase">La visita de la Virgen María a su otra prima Isabel</span><span style="align-self:flex-end;text-align:right"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">En desarrollo | Guionista</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">In development | Screenwriter</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Em desenvolvimento | Argumentista</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">En desenvolupament | Guionista</sc-if></span></div>
+<p style="margin:14px 0 0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Isabel comparte casa en Bogotá con su mejor amigo, José José. Ambos llevan una vida tranquila y hogareña entre el teletrabajo, la oración y un club de lectura de la Biblia. Una noche, la Virgen María aparece en su sala. Isabel y José José la reciben con devoción, pero la presencia de la divinidad desata el caos en el hogar: la Virgen se revela como una okupa y la convivencia se vuelve insostenible.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Isabel shares a house in Bogotá with her best friend, José José. They lead a quiet, homely life of remote work, prayer and a Bible reading club. One night, the Virgin Mary appears in their living room. Isabel and José José welcome her devoutly, but the divine presence unleashes chaos at home: the Virgin turns out to be a squatter, and living together becomes unbearable.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Isabel partilha casa em Bogotá com o seu melhor amigo, José José. Ambos levam uma vida tranquila e caseira entre o teletrabalho, a oração e um clube de leitura da Bíblia. Uma noite, a Virgem Maria aparece na sala. Isabel e José José recebem-na com devoção, mas a presença da divindade desencadeia o caos em casa: a Virgem revela-se uma okupa e a convivência torna-se insustentável.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">La Isabel comparteix casa a Bogotà amb el seu millor amic, en José José. Tots dos porten una vida tranquil·la i casolana entre el teletreball, l’oració i un club de lectura de la Bíblia. Una nit, la Mare de Déu apareix a la seva sala. La Isabel i en José José la reben amb devoció, però la presència de la divinitat desferma el caos a la llar: la Mare de Déu es revela com una okupa i la convivència esdevé insostenible.</sc-if></p>
+<div style="display:flex;flex-direction:column;gap:6px;padding:14px 0;margin-top:28px;border-bottom:1px solid #FFFFFF"><span style="font-size:20px;text-transform:uppercase">Cómo comer pan</span><span style="align-self:flex-end;text-align:right"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">En desarrollo | Guionista</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">In development | Screenwriter</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Em desenvolvimento | Argumentista</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">En desenvolupament | Guionista</sc-if></span></div>
+<p style="margin:14px 0 0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Luis Mario Mario Mario, un animador de cine, escucha dentro de sí una risita burlona que los médicos no se toman en serio. Desesperado, busca ayuda en Cecilia y su extraña medicina: moldear en masa de pan los órganos enfermos de sus pacientes para que se los coman como remedio.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Luis Mario Mario Mario, a film animator, hears inside himself a mocking little laugh that doctors don’t take seriously. Desperate, he seeks help from Cecilia and her strange medicine: moulding her patients’ ailing organs in bread dough for them to eat as a cure.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Luis Mario Mario Mario, um animador de cinema, ouve dentro de si um risinho trocista que os médicos não levam a sério. Desesperado, procura ajuda junto de Cecilia e da sua estranha medicina: moldar em massa de pão os órgãos doentes dos seus pacientes para que os comam como remédio.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">En Luis Mario Mario Mario, un animador de cinema, sent dins seu una rialleta burleta que els metges no es prenen seriosament. Desesperat, busca ajuda en la Cecilia i la seva estranya medicina: modelar en massa de pa els òrgans malalts dels seus pacients perquè se’ls mengin com a remei.</sc-if></p>
+<div style="display:flex;flex-direction:column;gap:6px;padding:14px 0;margin-top:28px;border-bottom:1px solid #FFFFFF"><span style="font-size:20px;text-transform:uppercase">Decamerón</span><span style="align-self:flex-end;text-align:right"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">En desarrollo | Guionista</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">In development | Screenwriter</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Em desenvolvimento | Argumentista</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">En desenvolupament | Guionista</sc-if></span></div>
+<p style="margin:14px 0 0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">En un bar del centro de Bogotá, un grupo de actores y actrices se reúne para leer por primera vez el guion de una adaptación de <em>El Decamerón</em>.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">In a bar in downtown Bogotá, a group of actors and actresses gathers to read for the first time the script of an adaptation of <em>The Decameron</em>.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Num bar do centro de Bogotá, um grupo de atores e atrizes reúne-se para ler pela primeira vez o argumento de uma adaptação de <em>Decameron</em>.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">En un bar del centre de Bogotà, un grup d’actors i actrius es reuneix per llegir per primera vegada el guió d’una adaptació del <em>Decameró</em>.</sc-if></p>
+<div style="display:flex;flex-direction:column;gap:6px;padding:14px 0;margin-top:28px;border-bottom:1px solid #FFFFFF"><span style="font-size:20px;text-transform:uppercase">Que tothom ens vegi plorar!</span><span style="align-self:flex-end;text-align:right"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">En desarrollo | Guionista</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">In development | Screenwriter</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Em desenvolvimento | Argumentista</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">En desenvolupament | Guionista</sc-if></span></div>
+<p style="margin:14px 0 0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Àngel es un adolescente de un colegio católico de Premià de Mar. Tras sentirse abandonado por la Virgen María, decide jugar a la ouija con sus amigos. Entran, presuntamente, en contacto con Satanás. Todo el grupo empieza a percibir la homosexualidad como un regalo del infierno. Quieren ser los seguidores más fieles del demonio: buscarán ser los mejores maricas de la ciudad.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Àngel is a teenager at a Catholic school in Premià de Mar. After feeling abandoned by the Virgin Mary, he decides to play with a Ouija board with his friends. They supposedly make contact with Satan. Everyone in the group begins to see homosexuality as a gift from hell. They want to be the devil’s most faithful followers: they will strive to be the best faggots in town.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Àngel é um adolescente de uma escola católica de Premià de Mar. Depois de se sentir abandonado pela Virgem Maria, decide jogar ao tabuleiro Ouija com os amigos. Entram, alegadamente, em contacto com Satanás. Todo o grupo começa a perceber a homossexualidade como uma prenda do inferno. Querem ser os seguidores mais fiéis do diabo: vão tentar ser as melhores bichas da cidade.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Àngel és un adolescent d’una escola catòlica de Premià de Mar. Després de sentir-se abandonat per la Verge Maria, decideix jugar a la taula ouija amb els seus amics. Entren, presumptament, en contacte amb Satanàs. Tots en el grup comencen a percebre l’homosexualitat com un regal de l’infern. Volen ser els seguidors més fidels del dimoni: buscaran ser els millors maricas de la ciutat.</sc-if></p>
+</div>
+</section>
+<footer style="padding:20px max(28px, calc((100% - 1160px) / 2 + 24px)) 28px;border-top:1px solid #FFFFFF;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+<span style="margin-left:auto;text-align:right;line-height:1.5">© 2026<br>Miguel Ángel Fajardo</span>
+</footer>
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; }
+  readLang() {
+    const ok = v => (['ES', 'EN', 'PT', 'CA'].includes(v) ? v : null);
+    let v = null;
+    try { v = ok(localStorage.getItem('maf-lang')); } catch (e) {}
+    try { v = v || ok(sessionStorage.getItem('maf-lang')); } catch (e) {}
+    try { const m = /maf-lang=(ES|EN|PT|CA)/.exec(window.name || ''); v = v || (m && m[1]); } catch (e) {}
+    return v || ok(this.state && this.state.lang) || 'ES';
+  }
+  getLang() {
+    if (!this._lw) {
+      this._lw = true;
+      const r = () => { if (this.readLang() !== this._lastL) this.setState({ lang: this.readLang() }); };
+      try {
+        window.addEventListener('storage', r);
+        window.addEventListener('focus', r);
+        window.addEventListener('pageshow', r);
+        document.addEventListener('visibilitychange', r);
+        document.addEventListener('pointerover', r, { passive: true });
+        document.addEventListener('touchstart', r, { passive: true });
+      } catch (e) {}
+    }
+    this._lastL = this.readLang();
+    return this._lastL;
+  }
+  setLang(c) {
+    try { localStorage.setItem('maf-lang', c); } catch (e) {}
+    try { sessionStorage.setItem('maf-lang', c); } catch (e) {}
+    try { window.name = (window.name || '').replace(/maf-lang=\w*;?/g, '') + 'maf-lang=' + c + ';'; } catch (e) {}
+    this.setState({ lang: c });
+  }
+  hdr(active) {
+    const L = this.getLang();
+    const T = { ES: ['Inicio', 'Proyectos', 'Guionista', 'Contacto'], EN: ['Home', 'Projects', 'Screenwriter', 'Contact'], PT: ['Início', 'Projetos', 'Argumentista', 'Contacto'], CA: ['Inici', 'Projectes', 'Guionista', 'Contacte'] }[L] || [];
+    const U = 'border-bottom:1px solid currentColor;padding-bottom:1px';
+    const s = {}; ['ini', 'pro', 'gui', 'con', 'bio'].forEach(k => { s[k] = k === active ? (k === 'bio' ? U : 'display:none') : ''; });
+    const H = ['index.html', 'proyectos.html', 'guionista.html', 'contacto.html'];
+    const items = ['ini', 'pro', 'gui', 'con'].map((k, i) => ({ k, href: H[i], t: T[i] })).filter(x => x.k !== active).map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '' }));
+    const mopen = !!(this.state && this.state.mopen);
+    const ML = { ES: ['Menú', 'Cerrar'], EN: ['Menu', 'Close'], PT: ['Menu', 'Fechar'], CA: ['Menú', 'Tancar'] }[L] || ['Menú', 'Cerrar'];
+    return { items, mlabel: mopen ? ML[1] : ML[0], mexp: mopen ? 'true' : 'false', pstyle: mopen ? '' : 'display:none', toggle: () => this.setState({ mopen: !mopen }), t: { ini: T[0], pro: T[1], gui: T[2], con: T[3] }, s, langs: ['ES', 'EN', 'PT', 'CA'].map(code => ({ code, set: () => this.setLang(code), style: code === L ? 'border-bottom-color:currentColor' : '' })) };
+  }
+  lgFlags() { const L = this.getLang(); return { ES: L === 'ES', EN: L === 'EN', PT: L === 'PT', CA: L === 'CA' }; }
+  renderVals() {
+    return {
+      lg: this.lgFlags(),
+      H: this.hdr('gui'),
+      bg: this.props.bg ?? '#E50914',
+      series: (() => { const R = { ES: ['Investigación y guion', 'Investigación'], EN: ['Research and screenwriting', 'Research'], PT: ['Investigação e argumento', 'Investigação'], CA: ['Recerca i guió', 'Recerca'] }[this.getLang()] || ['Investigación y guion', 'Investigación']; return [
+        { title: 'El Secuestro del Vuelo 601', year: '2024', role: R[0] },
+        { title: 'Goles en contra', year: '2022', role: R[1] },
+        { title: 'El Robo del Siglo', year: '2020', role: R[1] },
+        { title: 'Historia de un crimen: Colmenares', year: '2018', role: R[1] }
+      ]; })()
+    };
+  }
+}
+mountDC(Component, {"bg": "#E50914"});
+</script>
+</body>
+</html>

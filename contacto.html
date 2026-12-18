@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto — Miguel Ángel Fajardo</title>
+<meta name="description" content="Miguel Ángel Fajardo — guionista, investigador y director de cine.">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+
+.msg label{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.msg input,.msg textarea{font:inherit;font-size:15px;color:inherit;background:transparent;border:0;border-bottom:1px solid currentColor;padding:6px 0;border-radius:0;outline:none}
+.msg textarea{border:1px solid currentColor;padding:8px;resize:vertical}
+.msg input:focus,.msg textarea:focus{border-color:currentColor;box-shadow:0 1px 0 currentColor}
+.msg button{align-self:flex-start;font:inherit;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:inherit;background:none;border:1px solid currentColor;padding:8px 18px;cursor:pointer}
+.msg button:hover{background:#FFFFFF;color:#1C3FAA}
+.msg input::placeholder,.msg textarea::placeholder{color:inherit;opacity:.5}
+
+.hdrwrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px 24px;padding:44px 0 26px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:400;letter-spacing:.08em;line-height:1.2;text-transform:uppercase}
+.hdr nav{display:flex;flex-wrap:wrap;gap:6px 12px}.hdr nav .it{display:inline-flex;gap:12px;align-items:baseline}.hdr nav .sep{opacity:.7}
+.hdr .nm{text-align:center;font-size:16px;font-weight:500;letter-spacing:.06em}
+.hdr .lang{display:flex;justify-content:flex-end;gap:14px}
+.hdr a,.hdr a:hover{text-decoration:none}
+.hdr a:hover{opacity:.6}
+.lng{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;border-bottom:1px solid transparent}
+@media (max-width:760px){.hdr{grid-template-columns:1fr;padding-top:28px}.hdr nav,.hdr .lang{justify-content:center}.hdr .nm{order:-1}}
+@media (min-width:761px){.mbtn,.mpanel{display:none!important}}
+@media (max-width:760px){.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:18px 0 14px}.hdr nav,.hdr .lang{display:none}.hdr .nm{order:0;text-align:left;font-size:14px}.mbtn{display:block;margin:0;padding:12px 0 12px 16px;min-height:44px;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.mpanel{display:flex;flex-direction:column;gap:4px;width:100%;padding:18px 0 8px;margin-top:10px;border-top:1px solid currentColor}.mpanel .mlink{display:block;padding:10px 0;font-size:22px;letter-spacing:.06em}.mpanel .mlang{display:flex;gap:18px;padding-top:14px}.mpanel .lng{min-height:44px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div id="top" style="min-height:100vh;background:{{bg}};color:#FFFFFF;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.35">
+<div style="max-width:1160px;margin:0 auto;padding:0 24px 64px">
+<header class="hdr">
+<nav>
+<sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
+<span class="it"><span class="sep" aria-hidden="true" style="{{it.sep}}">•</span><a href="{{it.href}}">{{it.t}}</a></span>
+</sc-for>
+</nav>
+<a href="biografia.html" class="nm"><span style="{{H.s.bio}}">Miguel Ángel Fajardo</span></a>
+<div class="lang">
+<sc-for list="{{H.langs}}" as="l" hint-placeholder-count="4">
+<button type="button" class="lng" onClick="{{l.set}}" style="{{l.style}}">{{l.code}}</button>
+</sc-for>
+</div>
+<button type="button" class="mbtn" onClick="{{H.toggle}}" aria-expanded="{{H.mexp}}" aria-controls="mpanel">{{H.mlabel}}</button>
+<div class="mpanel" id="mpanel" style="{{H.pstyle}}">
+<sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
+<a href="{{it.href}}" class="mlink">{{it.t}}</a>
+</sc-for>
+<div class="mlang">
+<sc-for list="{{H.langs}}" as="l" hint-placeholder-count="4">
+<button type="button" class="lng" onClick="{{l.set}}" style="{{l.style}}">{{l.code}}</button>
+</sc-for>
+</div>
+</div>
+</header>
+<h1 style="margin:0;padding:16px 0;border-top:1px solid currentColor;border-bottom:1px solid currentColor;font-size:17px;font-weight:400"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">CONTACTO</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">CONTACT</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">CONTACTO</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">CONTACTE</sc-if></h1>
+<div style="display:flex;flex-wrap:wrap;gap:32px 40px;padding-top:24px">
+<aside style="flex:1 1 280px;max-width:340px;min-width:0;display:flex;flex-direction:column;gap:20px;font-size:13px;line-height:1.5">
+<div><p style="margin:0 0 6px;font-weight:500"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">ENLACES</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">LINKS</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">LIGAÇÕES</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">ENLLAÇOS</sc-if></p><p style="margin:0"><a href="https://vimeo.com/miguelangelfajardo" target="_blank" rel="noopener">Vimeo</a><br><a href="https://www.instagram.com/casiobsceno/" target="_blank" rel="noopener">Instagram</a><br><a href="media/miguel-angel-fajardo-cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></p></div>
+</aside>
+<div style="flex:999 1 520px;min-width:0">
+<p style="margin:0 0 14px;font-size:13px;font-weight:500"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">ESCRÍBEME</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">WRITE TO ME</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">ESCREVE-ME</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">ESCRIU-ME</sc-if></p>
+<form class="msg" action="https://formsubmit.co/miguelangel.fajardogarnica@gmail.com" method="POST" style="display:flex;flex-direction:column;gap:14px;max-width:640px">
+<input type="hidden" name="_subject" value="Mensaje desde la web">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<label><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Nombre</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Name</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Nome</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Nom</sc-if><input type="text" name="nombre" required autocomplete="name"></label>
+<label><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Correo</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Email</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Email</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Correu</sc-if><input type="email" name="email" required autocomplete="email"></label>
+<label><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Mensaje</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Message</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Mensagem</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Missatge</sc-if><textarea name="mensaje" rows="7" required></textarea></label>
+<button type="submit"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Enviar</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Send</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Enviar</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Envia</sc-if></button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; }
+  readLang() {
+    const ok = v => (['ES', 'EN', 'PT', 'CA'].includes(v) ? v : null);
+    let v = null;
+    try { v = ok(localStorage.getItem('maf-lang')); } catch (e) {}
+    try { v = v || ok(sessionStorage.getItem('maf-lang')); } catch (e) {}
+    try { const m = /maf-lang=(ES|EN|PT|CA)/.exec(window.name || ''); v = v || (m && m[1]); } catch (e) {}
+    return v || ok(this.state && this.state.lang) || 'ES';
+  }
+  getLang() {
+    if (!this._lw) {
+      this._lw = true;
+      const r = () => { if (this.readLang() !== this._lastL) this.setState({ lang: this.readLang() }); };
+      try {
+        window.addEventListener('storage', r);
+        window.addEventListener('focus', r);
+        window.addEventListener('pageshow', r);
+        document.addEventListener('visibilitychange', r);
+        document.addEventListener('pointerover', r, { passive: true });
+        document.addEventListener('touchstart', r, { passive: true });
+      } catch (e) {}
+    }
+    this._lastL = this.readLang();
+    return this._lastL;
+  }
+  setLang(c) {
+    try { localStorage.setItem('maf-lang', c); } catch (e) {}
+    try { sessionStorage.setItem('maf-lang', c); } catch (e) {}
+    try { window.name = (window.name || '').replace(/maf-lang=\w*;?/g, '') + 'maf-lang=' + c + ';'; } catch (e) {}
+    this.setState({ lang: c });
+  }
+  hdr(active) {
+    const L = this.getLang();
+    const T = { ES: ['Inicio', 'Proyectos', 'Guionista', 'Contacto'], EN: ['Home', 'Projects', 'Screenwriter', 'Contact'], PT: ['Início', 'Projetos', 'Argumentista', 'Contacto'], CA: ['Inici', 'Projectes', 'Guionista', 'Contacte'] }[L] || [];
+    const U = 'border-bottom:1px solid currentColor;padding-bottom:1px';
+    const s = {}; ['ini', 'pro', 'gui', 'con', 'bio'].forEach(k => { s[k] = k === active ? (k === 'bio' ? U : 'display:none') : ''; });
+    const H = ['index.html', 'proyectos.html', 'guionista.html', 'contacto.html'];
+    const items = ['ini', 'pro', 'gui', 'con'].map((k, i) => ({ k, href: H[i], t: T[i] })).filter(x => x.k !== active).map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '' }));
+    const mopen = !!(this.state && this.state.mopen);
+    const ML = { ES: ['Menú', 'Cerrar'], EN: ['Menu', 'Close'], PT: ['Menu', 'Fechar'], CA: ['Menú', 'Tancar'] }[L] || ['Menú', 'Cerrar'];
+    return { items, mlabel: mopen ? ML[1] : ML[0], mexp: mopen ? 'true' : 'false', pstyle: mopen ? '' : 'display:none', toggle: () => this.setState({ mopen: !mopen }), t: { ini: T[0], pro: T[1], gui: T[2], con: T[3] }, s, langs: ['ES', 'EN', 'PT', 'CA'].map(code => ({ code, set: () => this.setLang(code), style: code === L ? 'border-bottom-color:currentColor' : '' })) };
+  }
+  lgFlags() { const L = this.getLang(); return { ES: L === 'ES', EN: L === 'EN', PT: L === 'PT', CA: L === 'CA' }; }
+  renderVals() {
+    return { lg: this.lgFlags(), H: this.hdr('con'), bg: this.props.bg ?? '#1C3FAA' };
+  }
+}
+mountDC(Component, {"bg": "#1C3FAA"});
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los Altares — Miguel Ángel Fajardo</title>
+<meta name="description" content="Miguel Ángel Fajardo — guionista, investigador y director de cine.">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+
+
+.hdrwrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px 24px;padding:44px 0 26px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:400;letter-spacing:.08em;line-height:1.2;text-transform:uppercase}
+.hdr nav{display:flex;flex-wrap:wrap;gap:6px 12px}.hdr nav .it{display:inline-flex;gap:12px;align-items:baseline}.hdr nav .sep{opacity:.7}
+.hdr .nm{text-align:center;font-size:16px;font-weight:500;letter-spacing:.06em}
+.hdr .lang{display:flex;justify-content:flex-end;gap:14px}
+.hdr a,.hdr a:hover{text-decoration:none}
+.hdr a:hover{opacity:.6}
+.lng{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;border-bottom:1px solid transparent}
+@media (max-width:760px){.hdr{grid-template-columns:1fr;padding-top:28px}.hdr nav,.hdr .lang{justify-content:center}.hdr .nm{order:-1}}
+@media (min-width:761px){.mbtn,.mpanel{display:none!important}}
+@media (max-width:760px){.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:18px 0 14px}.hdr nav,.hdr .lang{display:none}.hdr .nm{order:0;text-align:left;font-size:14px}.mbtn{display:block;margin:0;padding:12px 0 12px 16px;min-height:44px;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.mpanel{display:flex;flex-direction:column;gap:4px;width:100%;padding:18px 0 8px;margin-top:10px;border-top:1px solid currentColor}.mpanel .mlink{display:block;padding:10px 0;font-size:22px;letter-spacing:.06em}.mpanel .mlang{display:flex;gap:18px;padding-top:14px}.mpanel .lng{min-height:44px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div id="top" style="min-height:100vh;background:{{bg}};color:{{ink}};font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.35">
+
+<div style="max-width:1160px;margin:0 auto;padding:0 24px 48px">
+<header class="hdr">
+<nav>
+<sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
+<span class="it"><span class="sep" aria-hidden="true" style="{{it.sep}}">•</span><a href="{{it.href}}">{{it.t}}</a></span>
+</sc-for>
+</nav>
+<a href="biografia.html" class="nm"><span style="{{H.s.bio}}">Miguel Ángel Fajardo</span></a>
+<div class="lang">
+<sc-for list="{{H.langs}}" as="l" hint-placeholder-count="4">
+<button type="button" class="lng" onClick="{{l.set}}" style="{{l.style}}">{{l.code}}</button>
+</sc-for>
+</div>
+<button type="button" class="mbtn" onClick="{{H.toggle}}" aria-expanded="{{H.mexp}}" aria-controls="mpanel">{{H.mlabel}}</button>
+<div class="mpanel" id="mpanel" style="{{H.pstyle}}">
+<sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
+<a href="{{it.href}}" class="mlink">{{it.t}}</a>
+</sc-for>
+<div class="mlang">
+<sc-for list="{{H.langs}}" as="l" hint-placeholder-count="4">
+<button type="button" class="lng" onClick="{{l.set}}" style="{{l.style}}">{{l.code}}</button>
+</sc-for>
+</div>
+</div>
+</header>
+<h1 style="margin:0;padding:16px 0;border-top:1px solid currentColor;border-bottom:1px solid {{ink}};font-size:17px;font-weight:400"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">LOS ALTARES</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">LOS ALTARES <span style="font-style:italic;opacity:.8">(THE ALTARS)</span></sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">LOS ALTARES <span style="font-style:italic;opacity:.8">(OS ALTARES)</span></sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">LOS ALTARES <span style="font-style:italic;opacity:.8">(ELS ALTARS)</span></sc-if></h1>
+<div style="display:flex;flex-wrap:wrap;gap:32px 40px;padding-top:24px">
+<aside style="flex:1 1 280px;max-width:340px;min-width:0;display:flex;flex-direction:column;gap:20px;font-size:13px;line-height:1.5">
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Documental | Colombia<br><br>Largometraje en producción<br>Duración estimada: 100 min.<br>Ópera prima</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Documentary | Colombia<br><br>Feature film in production<br>Estimated running time: 100 min.<br>First feature</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Documentário | Colômbia<br><br>Longa-metragem em produção<br>Duração estimada: 100 min.<br>Primeira obra</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Documental | Colòmbia<br><br>Llargmetratge en producció<br>Durada estimada: 100 min.<br>Òpera prima</sc-if></p>
+<div style="border-top:1px solid {{ink}};padding-top:10px"><p style="margin:0 0 6px;font-weight:500"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">LABORATORIOS Y PREMIOS</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">LABS AND AWARDS</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">LABORATÓRIOS E PRÉMIOS</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">LABORATORIS I PREMIS</sc-if></p><p style="margin:0">2025 — Ópera Prima LAB, FICCI (Cartagena)</p><ul style="margin:4px 0 10px;padding-left:16px"><li><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Pase directo a AcampaDoc</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Direct pass to AcampaDoc</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Passe direto para o AcampaDoc</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Passi directe a AcampaDoc</sc-if></li><li><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Alquiler de equipos, HD Cinema</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Equipment rental, HD Cinema</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Aluguer de equipamento, HD Cinema</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Lloguer d’equips, HD Cinema</sc-if></li><li><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Postproducción del teaser, Centro Ático (Pontificia Universidad Javeriana)</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Teaser post-production, Centro Ático (Pontificia Universidad Javeriana)</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Pós-produção do teaser, Centro Ático (Pontificia Universidad Javeriana)</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Postproducció del teaser, Centro Ático (Pontificia Universidad Javeriana)</sc-if></li></ul><p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">2024 — BAMMERS: pase directo a FIDBA, sección Linkeados</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">2024 — BAMMERS: direct pass to FIDBA, Linkeados section</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">2024 — BAMMERS: passe direto para o FIDBA, secção Linkeados</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">2024 — BAMMERS: passi directe a FIDBA, secció Linkeados</sc-if></p></div>
+<div style="border-top:1px solid {{ink}};padding-top:10px"><p style="margin:0 0 6px;font-weight:500"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">CRÉDITOS</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">CREDITS</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">CRÉDITOS</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">CRÈDITS</sc-if></p><p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Dirección e investigación: Miguel Ángel Fajardo<br>Producción: Iván F. Rodríguez<br>Producción: Círculo Espeletia (Colombia)<br>Coproducción: VENGA Films (Alemania)</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Director and researcher: Miguel Ángel Fajardo<br>Producer: Iván F. Rodríguez<br>Production: Círculo Espeletia (Colombia)<br>Co-production: VENGA Films (Germany)</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Realização e investigação: Miguel Ángel Fajardo<br>Produção: Iván F. Rodríguez<br>Produção: Círculo Espeletia (Colômbia)<br>Coprodução: VENGA Films (Alemanha)</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Direcció i recerca: Miguel Ángel Fajardo<br>Producció: Iván F. Rodríguez<br>Producció: Círculo Espeletia (Colòmbia)<br>Coproducció: VENGA Films (Alemanya)</sc-if></p></div>
+</aside>
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.5">
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Un documental sencillo y conmovedor que se adentra en los testimonios de milagros en Colombia. Está compuesto por entrevistas en las que converso con los y las protagonistas sobre sus experiencias místicas.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">A simple, moving documentary that delves into testimonies of miracles in Colombia. It is made up of interviews in which I talk with the protagonists about their mystical experiences.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Um documentário simples e comovente que mergulha nos testemunhos de milagres na Colômbia. É composto por entrevistas em que converso com os e as protagonistas sobre as suas experiências místicas.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Un documental senzill i commovedor que s’endinsa en els testimonis de miracles a Colòmbia. Està compost per entrevistes en què converso amb els i les protagonistes sobre les seves experiències místiques.</sc-if></p>
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Esta no es una película sobre la fe desde afuera, con la distancia del escéptico o la sospecha del académico. Es un estudio de fe desde la fe: creerle a cada testimonio y, desde ahí, construir un dispositivo de cámara y de escucha que respete esa creencia sin traicionarla ni con ironía ni con solemnidad.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">This is not a film about faith from the outside, with the sceptic’s distance or the academic’s suspicion. It is a study of faith from within faith: believing each testimony and, from there, building a device of camera and listening that respects that belief without betraying it through irony or solemnity.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Este não é um filme sobre a fé vista de fora, com a distância do cético ou a suspeita do académico. É um estudo da fé a partir da fé: acreditar em cada testemunho e, a partir daí, construir um dispositivo de câmara e de escuta que respeite essa crença sem a trair nem com ironia nem com solenidade.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Aquesta no és una pel·lícula sobre la fe des de fora, amb la distància de l’escèptic o la sospita de l’acadèmic. És un estudi de la fe des de la fe: creure cada testimoni i, des d’aquí, construir un dispositiu de càmera i d’escolta que respecti aquesta creença sense trair-la ni amb ironia ni amb solemnitat.</sc-if></p>
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">De la investigación surgió una tesis que no había anticipado: no hay milagro sin conflicto. Cada testimonio revela una misma estructura —el conflicto, la plegaria, la respuesta milagrosa— y, dentro de ella, un mapa sensible de las problemáticas colombianas: la salud, la vivienda, la violencia, el conflicto armado, la desigualdad, el hambre.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">The research gave rise to a thesis I had not anticipated: there is no miracle without conflict. Each testimony reveals the same structure —the conflict, the prayer, the miraculous answer— and, within it, a sensitive map of Colombia’s problems: health, housing, violence, the armed conflict, inequality, hunger.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Da investigação surgiu uma tese que não tinha antecipado: não há milagre sem conflito. Cada testemunho revela uma mesma estrutura —o conflito, a prece, a resposta milagrosa— e, dentro dela, um mapa sensível das problemáticas colombianas: a saúde, a habitação, a violência, o conflito armado, a desigualdade, a fome.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">De la recerca en va sorgir una tesi que no havia previst: no hi ha miracle sense conflicte. Cada testimoni revela una mateixa estructura —el conflicte, la pregària, la resposta miraculosa— i, dins seu, un mapa sensible de les problemàtiques colombianes: la salut, l’habitatge, la violència, el conflicte armat, la desigualtat, la fam.</sc-if></p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<sc-for list="{{stills}}" as="s" hint-placeholder-count="6">
+<button type="button" onClick="{{s.open}}" onMouseEnter="{{play}}" onMouseLeave="{{stop}}" onFocus="{{play}}" onBlur="{{stop}}" aria-label="Ver fragmento en grande" style="display:block;flex:{{s.flex}};min-width:0;padding:0;border:0;background:#141210;cursor:zoom-in"><video src="{{s.vid}}" poster="{{s.src}}" muted loop playsinline preload="metadata" aria-label="{{s.alt}}" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover"></video></button>
+</sc-for>
+</div>
+<div style="border-top:1px solid {{ink}};padding-top:12px;display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.5"><p style="margin:0 0 -4px;font-weight:500"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">INTENCIONES</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">INTENTIONS</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">INTENÇÕES</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">INTENCIONS</sc-if></p>
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">LOS ALTARES es un documental que nace de un profundo interés en la espiritualidad, las creencias populares y la devoción por lo místico. Es la continuación y aplicación de mi investigación académica, en la que he analizado el concepto de la distancia en el cine documental latinoamericano, el cine de la palabra y la ética de la entrevista como dispositivo narrativo. El objetivo principal es la búsqueda y la filmación de entrevistas con testimonios que aseguran haber vivido un milagro: personas que han tenido un encuentro con una figura espiritual, que han sobrevivido a una tragedia gracias a sus plegarias, que han sanado por la devoción espiritual o a quienes algo inexplicable les cambió la vida para siempre. Mi intención es entrar sin prejuicios en los discursos, la oralidad y las narrativas de uno de los países más creyentes del mundo y, paralelamente, estudiar las historias, los gestos y las relaciones que hay entre los milagros y sus protagonistas.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">LOS ALTARES is a documentary born of a deep interest in spirituality, popular belief and devotion to the mystical. It continues and applies my academic research, in which I have analysed the concept of distance in Latin American documentary cinema, the cinema of the spoken word and the ethics of the interview as a narrative device. Its main aim is to seek out and film interviews with people who say they have lived through a miracle: people who have encountered a spiritual figure, who survived a tragedy thanks to their prayers, who were healed through spiritual devotion, or whose lives were changed forever by something inexplicable. My intention is to enter, without prejudice, into the discourses, the orality and the narratives of one of the most devout countries in the world and, at the same time, to study the stories, the gestures and the relationships between miracles and their protagonists.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">OS ALTARES é um documentário que nasce de um profundo interesse pela espiritualidade, pelas crenças populares e pela devoção ao místico. É a continuação e aplicação da minha investigação académica, na qual analisei o conceito de distância no cinema documental latino-americano, o cinema da palavra e a ética da entrevista como dispositivo narrativo. O objetivo principal é procurar e filmar entrevistas com pessoas que garantem ter vivido um milagre: pessoas que tiveram um encontro com uma figura espiritual, que sobreviveram a uma tragédia graças às suas preces, que se curaram pela devoção espiritual ou a quem algo inexplicável mudou a vida para sempre. A minha intenção é entrar sem preconceitos nos discursos, na oralidade e nas narrativas de um dos países mais crentes do mundo e, paralelamente, estudar as histórias, os gestos e as relações entre os milagres e os seus protagonistas.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">ELS ALTARS és un documental que neix d’un profund interès per l’espiritualitat, les creences populars i la devoció pel místic. És la continuació i aplicació de la meva recerca acadèmica, en la qual he analitzat el concepte de distància en el cinema documental llatinoamericà, el cinema de la paraula i l’ètica de l’entrevista com a dispositiu narratiu. L’objectiu principal és la cerca i la filmació d’entrevistes amb testimonis que asseguren haver viscut un miracle: persones que han tingut una trobada amb una figura espiritual, que han sobreviscut a una tragèdia gràcies a les seves pregàries, que s’han guarit per la devoció espiritual o a qui alguna cosa inexplicable ha canviat la vida per sempre. La meva intenció és entrar sense prejudicis en els discursos, l’oralitat i les narratives d’un dels països més creients del món i, paral·lelament, estudiar les històries, els gestos i les relacions que hi ha entre els miracles i els seus protagonistes.</sc-if></p>
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Las necesidades de este documental no están centradas en la filmación, pues la ejecución es técnicamente sencilla. Lo fundamental es que la investigación pueda estar presente en gran parte de los territorios colombianos, que se descentralicen las locaciones de filmación y que el equipo de investigadoras e investigadores sea local. Por la misma naturaleza espiritual e íntima del proyecto, me parece conveniente que sea un proceso delicado, que se aleje de la presión de producciones más aceleradas. Para este proyecto es vital permitir que el gesto de fe también aparezca en el azar.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">This documentary's needs do not lie in the shoot, since its execution is technically simple. What matters is that the research can reach a large part of Colombia's territories, that the filming locations are decentralised and that the research team is local. Given the spiritual and intimate nature of the project, I believe it should be a delicate process, removed from the pressure of faster-paced productions. For this project it is vital to allow the gesture of faith to appear by chance as well.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">As necessidades deste documentário não estão centradas na rodagem, pois a execução é tecnicamente simples. O fundamental é que a investigação possa estar presente em grande parte dos territórios colombianos, que se descentralizem os locais de filmagem e que a equipa de investigadoras e investigadores seja local. Pela própria natureza espiritual e íntima do projeto, parece-me conveniente que seja um processo delicado, afastado da pressão de produções mais aceleradas. Para este projeto é vital permitir que o gesto de fé apareça também no acaso.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Les necessitats d’aquest documental no se centren en la filmació, ja que l’execució és tècnicament senzilla. El fonamental és que la recerca pugui ser present en bona part dels territoris colombians, que es descentralitzin les localitzacions de rodatge i que l’equip d’investigadores i investigadors sigui local. Per la mateixa naturalesa espiritual i íntima del projecte, em sembla convenient que sigui un procés delicat, allunyat de la pressió de produccions més accelerades. Per a aquest projecte és vital permetre que el gest de fe també aparegui en l’atzar.</sc-if></p>
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">De forma autónoma empecé la investigación en 2023, buscando testimonios en Bogotá, Cali y Sogamoso. Me sorprendió la respuesta tan abierta y solidaria de las personas: el dispositivo de hablar de la fe —lo más íntimo— las ponía en completa disposición para ser filmadas. Tomé una cámara Handycam y empecé a registrar los testimonios. Este ejercicio me ayudó a entender las dinámicas como entrevistador y, además, puso en evidencia una tesis que no había imaginado: no hay milagro sin conflicto. Cada testimonio contempla una narrativa y una lógica aparentemente simples: primero la persona relata una situación de conflicto y angustia, luego hay una plegaria al cielo y, por último, una solución milagrosa. Pero en esa narrativa ocurría algo más: la pureza, la ternura y la esperanza aparecían en el rostro de cada testimonio. El cielo les respondió. Fueron vistos por Dios.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">I began the research independently in 2023, looking for testimonies in Bogotá, Cali and Sogamoso. I was struck by how openly and generously people responded: talking about faith —the most intimate thing— made them completely willing to be filmed. I picked up a Handycam and began recording the testimonies. This exercise helped me understand the dynamics of being an interviewer and also revealed a thesis I had not imagined: there is no miracle without conflict. Each testimony follows a seemingly simple narrative logic: first the person describes a situation of conflict and anguish, then comes a prayer to heaven and, finally, a miraculous solution. But something else happened in that narrative: purity, tenderness and hope appeared on the face of each person. Heaven answered them. They were seen by God.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Comecei a investigação de forma autónoma em 2023, procurando testemunhos em Bogotá, Cali e Sogamoso. Surpreendeu-me a resposta tão aberta e solidária das pessoas: o dispositivo de falar da fé —o mais íntimo— punha-as em total disponibilidade para serem filmadas. Peguei numa câmara Handycam e comecei a registar os testemunhos. Este exercício ajudou-me a entender as dinâmicas como entrevistador e, além disso, pôs em evidência uma tese que não tinha imaginado: não há milagre sem conflito. Cada testemunho contempla uma narrativa e uma lógica aparentemente simples: primeiro a pessoa relata uma situação de conflito e angústia, depois há uma prece ao céu e, por fim, uma solução milagrosa. Mas nessa narrativa acontecia algo mais: a pureza, a ternura e a esperança apareciam no rosto de cada pessoa. O céu respondeu-lhes. Foram vistas por Deus.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Vaig començar la recerca de manera autònoma el 2023, buscant testimonis a Bogotà, Cali i Sogamoso. Em va sorprendre la resposta tan oberta i solidària de la gent: el dispositiu de parlar de la fe —el més íntim— els posava en plena disposició per ser filmats. Vaig agafar una càmera Handycam i vaig començar a enregistrar els testimonis. Aquest exercici em va ajudar a entendre les dinàmiques com a entrevistador i, a més, va posar en evidència una tesi que no havia imaginat: no hi ha miracle sense conflicte. Cada testimoni conté una narrativa i una lògica aparentment simples: primer la persona relata una situació de conflicte i angoixa, després hi ha una pregària al cel i, finalment, una solució miraculosa. Però en aquesta narrativa passava una cosa més: la puresa, la tendresa i l’esperança apareixien al rostre de cada testimoni. El cel els va respondre. Van ser vistos per Déu.</sc-if></p>
+<p style="margin:0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">A partir de esta breve e intensa investigación empecé a vincular los testimonios y a encontrar similitudes en las situaciones de conflicto que relatan: la muerte, la paternidad, el conflicto armado, la salud, la vivienda, la desigualdad, el hambre. En esas primeras conversaciones descubrí que no solo relataban la historia de su creencia, sino que revelaban la complejidad y las problemáticas del país. El objetivo del proyecto se enriqueció con la intención de descubrir —como unos rayos X— un mapa de las creencias espirituales en Colombia y analizar las historias en su estrecha relación con las realidades del país. Este documental es la búsqueda de un reflejo de la humanidad, un ejercicio para agudizar la comprensión, para entender la hermosura y la complejidad de las creencias de Colombia. El objetivo central es reflexionar sobre lo difícil, lo luminoso y lo revolucionario que representa en nuestros tiempos poder alzar la mirada y confiar en que el cielo sigue vivo.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">From this brief, intense research I began to link the testimonies and to find similarities in the conflicts they describe: death, parenthood, the armed conflict, health, housing, inequality, hunger. In those first conversations I discovered that people were not only telling the story of their belief, but revealing the country's complexity and its problems. The project's aim grew richer with the intention of uncovering —like an X-ray— a map of spiritual beliefs in Colombia and analysing the stories in their close relationship with the country's realities. This documentary is a search for a reflection of humanity, an exercise in sharpening understanding, in grasping the beauty and complexity of Colombia's beliefs. Its central aim is to reflect on how difficult, luminous and revolutionary it is, in our times, to be able to look up and trust that heaven is still alive.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">A partir desta breve e intensa investigação, comecei a ligar os testemunhos e a encontrar semelhanças nas situações de conflito que relatam: a morte, a paternidade, o conflito armado, a saúde, a habitação, a desigualdade, a fome. Nessas primeiras conversas descobri que não relatavam apenas a história da sua crença, mas revelavam a complexidade e as problemáticas do país. O objetivo do projeto enriqueceu-se com a intenção de descobrir —como uns raios X— um mapa das crenças espirituais na Colômbia e analisar as histórias na sua estreita relação com as realidades do país. Este documentário é a procura de um reflexo da humanidade, um exercício para aguçar a compreensão, para entender a beleza e a complexidade das crenças da Colômbia. O objetivo central é refletir sobre o difícil, o luminoso e o revolucionário que representa, nos nossos tempos, poder erguer o olhar e confiar que o céu continua vivo.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">A partir d’aquesta breu i intensa recerca vaig començar a vincular els testimonis i a trobar similituds en les situacions de conflicte que relaten: la mort, la paternitat, el conflicte armat, la salut, l’habitatge, la desigualtat, la fam. En aquelles primeres converses vaig descobrir que no només relataven la història de la seva creença, sinó que revelaven la complexitat i les problemàtiques del país. L’objectiu del projecte es va enriquir amb la intenció de descobrir —com uns raigs X— un mapa de les creences espirituals a Colòmbia i analitzar les històries en la seva estreta relació amb les realitats del país. Aquest documental és la recerca d’un reflex de la humanitat, un exercici per aguditzar la comprensió, per entendre la bellesa i la complexitat de les creences de Colòmbia. L’objectiu central és reflexionar sobre allò difícil, lluminós i revolucionari que representa en els nostres temps poder alçar la mirada i confiar que el cel continua viu.</sc-if></p>
+</div>
+</div>
+</div>
+<div style="height:32px;border-bottom:2px solid {{ink}}"></div>
+<footer style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:20px">
+<a href="#top"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">VOLVER ARRIBA</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">BACK TO TOP</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">VOLTAR AO TOPO</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">TORNAR A DALT</sc-if></a>
+<span style="display:flex;gap:32px"><a href="proyectos.html"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">PROYECTOS</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">PROJECTS</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">PROJETOS</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">PROJECTES</sc-if></a></span>
+</footer>
+</div>
+<sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:50;background:rgba(20,18,16,.95);color:#F2E9DA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:56px 72px;box-sizing:border-box">
+<button type="button" onClick="{{close}}" aria-label="Cerrar" style="position:absolute;top:16px;right:16px;width:48px;height:48px;border:0;background:none;color:#F2E9DA;cursor:pointer"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 3l16 16M19 3L3 19" stroke="currentColor" stroke-width="1.8"></path></svg></button>
+<button type="button" onClick="{{prev}}" aria-label="Imagen anterior" style="position:absolute;left:12px;top:50%;margin-top:-24px;width:48px;height:48px;border:0;background:none;color:#F2E9DA;cursor:pointer"><svg width="20" height="32" viewBox="0 0 20 32" aria-hidden="true"><path d="M16 2L3 16l13 14" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></button>
+<video src="{{cur.vid}}" poster="{{cur.src}}" autoplay muted loop playsinline aria-label="{{cur.alt}}" style="display:block;max-width:100%;max-height:calc(100vh - 140px);aspect-ratio:4/3;object-fit:contain"></video>
+<p style="margin:0;font-size:13px;letter-spacing:.06em">{{counter}}</p>
+<button type="button" onClick="{{next}}" aria-label="Imagen siguiente" style="position:absolute;right:12px;top:50%;margin-top:-24px;width:48px;height:48px;border:0;background:none;color:#F2E9DA;cursor:pointer"><svg width="20" height="32" viewBox="0 0 20 32" aria-hidden="true"><path d="M4 2l13 14L4 30" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></button>
+</div>
+</sc-if>
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { lb: null }; }
+  readLang() {
+    const ok = v => (['ES', 'EN', 'PT', 'CA'].includes(v) ? v : null);
+    let v = null;
+    try { v = ok(localStorage.getItem('maf-lang')); } catch (e) {}
+    try { v = v || ok(sessionStorage.getItem('maf-lang')); } catch (e) {}
+    try { const m = /maf-lang=(ES|EN|PT|CA)/.exec(window.name || ''); v = v || (m && m[1]); } catch (e) {}
+    return v || ok(this.state && this.state.lang) || 'ES';
+  }
+  getLang() {
+    if (!this._lw) {
+      this._lw = true;
+      const r = () => { if (this.readLang() !== this._lastL) this.setState({ lang: this.readLang() }); };
+      try {
+        window.addEventListener('storage', r);
+        window.addEventListener('focus', r);
+        window.addEventListener('pageshow', r);
+        document.addEventListener('visibilitychange', r);
+        document.addEventListener('pointerover', r, { passive: true });
+        document.addEventListener('touchstart', r, { passive: true });
+      } catch (e) {}
+    }
+    this._lastL = this.readLang();
+    return this._lastL;
+  }
+  setLang(c) {
+    try { localStorage.setItem('maf-lang', c); } catch (e) {}
+    try { sessionStorage.setItem('maf-lang', c); } catch (e) {}
+    try { window.name = (window.name || '').replace(/maf-lang=\w*;?/g, '') + 'maf-lang=' + c + ';'; } catch (e) {}
+    this.setState({ lang: c });
+  }
+  hdr(active) {
+    const L = this.getLang();
+    const T = { ES: ['Inicio', 'Proyectos', 'Guionista', 'Contacto'], EN: ['Home', 'Projects', 'Screenwriter', 'Contact'], PT: ['Início', 'Projetos', 'Argumentista', 'Contacto'], CA: ['Inici', 'Projectes', 'Guionista', 'Contacte'] }[L] || [];
+    const U = 'border-bottom:1px solid currentColor;padding-bottom:1px';
+    const s = {}; ['ini', 'pro', 'gui', 'con', 'bio'].forEach(k => { s[k] = k === active ? (k === 'bio' ? U : 'display:none') : ''; });
+    const H = ['index.html', 'proyectos.html', 'guionista.html', 'contacto.html'];
+    const items = ['ini', 'pro', 'gui', 'con'].map((k, i) => ({ k, href: H[i], t: T[i] })).filter(x => x.k !== active).map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '' }));
+    const mopen = !!(this.state && this.state.mopen);
+    const ML = { ES: ['Menú', 'Cerrar'], EN: ['Menu', 'Close'], PT: ['Menu', 'Fechar'], CA: ['Menú', 'Tancar'] }[L] || ['Menú', 'Cerrar'];
+    return { items, mlabel: mopen ? ML[1] : ML[0], mexp: mopen ? 'true' : 'false', pstyle: mopen ? '' : 'display:none', toggle: () => this.setState({ mopen: !mopen }), t: { ini: T[0], pro: T[1], gui: T[2], con: T[3] }, s, langs: ['ES', 'EN', 'PT', 'CA'].map(code => ({ code, set: () => this.setLang(code), style: code === L ? 'border-bottom-color:currentColor' : '' })) };
+  }
+  lgFlags() { const L = this.getLang(); return { ES: L === 'ES', EN: L === 'EN', PT: L === 'PT', CA: L === 'CA' }; }
+  renderVals() {
+    const imgs = [
+      { src: 'media/8311c4620bd6e5e8dc002e35b4fdc2f6.jpg', vid: 'media/7f759444c006a13e1dd3a71c9bc53008.mp4', alt: 'Testimonio: una mujer de pelo blanco reza con las manos juntas', flex: '1 1 320px' },
+      { src: 'media/40eb630311f1d716c469df75119663cf.jpg', vid: 'media/b8db6447f23950e5b5bf43f4f2076b2d.mp4', alt: 'Testimonio: una mujer con diadema fucsia tejida reza con los ojos cerrados', flex: '1 1 320px' },
+      { src: 'media/9656f4e0846d99b2bbc3c444f6bd4159.jpg', vid: 'media/496b98866884e216c3a4351aac504228.mp4', alt: 'Testimonio: un hombre mayor de mirada baja', flex: '1 1 320px' },
+      { src: 'media/51d27996bb2a3a4e571656c9f79e67b8.jpg', vid: 'media/78a051794a7f5715e26e4b3bc1a8f728.mp4', alt: 'Testimonio: una mujer con gafas mira hacia abajo', flex: '1 1 320px' },
+      { src: 'media/851ef5d51356308cab2e483a0ea0964f.jpg', vid: 'media/edc8c29a150ee0e31f978e0529fd18f8.mp4', alt: 'Testimonio: una mujer reza con las manos sobre la boca', flex: '1 1 320px' },
+      { src: 'media/b34596166a8b472cc4daefc8046ff171.jpg', vid: 'media/81507a09be67bfe4be60b300a60c40e0.mp4', alt: 'Testimonio: un hombre con los ojos cerrados frente a una biblioteca', flex: '1 1 320px' }
+    ];
+    const n = imgs.length;
+    const lb = this.state.lb;
+    const open = (i) => () => this.setState({ lb: i });
+    return {
+      lg: this.lgFlags(),
+      H: this.hdr('ficha'),
+      ...(() => {
+        const P = {
+          blanco: { bg: '#FFFFFF', ink: '#141210' },
+          negro:  { bg: '#0E0D0C', ink: '#FFFFFF' },
+          cera:   { bg: '#F2E4C9', ink: '#5A2A14' },
+          rubor:  { bg: '#EBCFC4', ink: '#6B1F2A' },
+          salvia: { bg: '#D9DDC8', ink: '#2F3A24' }
+        };
+        const k = this.props.paleta ?? 'blanco';
+        return P[k] ?? { bg: this.props.bg ?? '#F5EEE2', ink: this.props.ink ?? '#8A1C1C' };
+      })(),
+      stills: imgs.map((im, i) => ({ ...im, open: open(i) })),
+      lbOpen: lb !== null,
+      cur: lb !== null ? imgs[lb] : imgs[0],
+      play: (e) => { const v = e.currentTarget.querySelector('video'); if (v) { const r = v.play(); if (r && r.catch) r.catch(() => {}); } },
+      stop: (e) => { const v = e.currentTarget.querySelector('video'); if (v) v.pause(); },
+      counter: lb !== null ? (lb + 1) + ' / ' + n : '',
+      close: () => this.setState({ lb: null }),
+      prev: () => this.setState({ lb: (lb - 1 + n) % n }),
+      next: () => this.setState({ lb: (lb + 1) % n })
+    };
+  }
+}
+mountDC(Component, {"bg": "#F5EEE2", "ink": "#8A1C1C", "paleta": "blanco"});
+</script>
+</body>
+</html>
