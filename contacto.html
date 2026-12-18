@@ -67,9 +67,11 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-unde
 </aside>
 <div style="flex:999 1 520px;min-width:0">
 <p style="margin:0 0 14px;font-size:13px;font-weight:500"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">ESCRÍBEME</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">WRITE TO ME</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">ESCREVE-ME</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">ESCRIU-ME</sc-if></p>
-<form class="msg" action="https://formsubmit.co/miguelangel.fajardogarnica@gmail.com" method="POST" onSubmit="{{send}}" style="display:flex;flex-direction:column;gap:14px;max-width:640px">
-<input type="hidden" name="_subject" value="Mensaje desde la web">
-<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<form class="msg" action="https://api.web3forms.com/submit" method="POST" onSubmit="{{send}}" style="display:flex;flex-direction:column;gap:14px;max-width:640px">
+<input type="hidden" name="access_key" value="09462307c6a89f72e61f53bde5c855cf">
+<input type="hidden" name="subject" value="Mensaje desde la web">
+<input type="hidden" name="from_name" value="miguelangelfajardo.github.io">
+<input type="text" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 <label><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Nombre</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Name</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Nome</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Nom</sc-if><input type="text" name="nombre" required autocomplete="name"></label>
 <label><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Correo</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Email</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Email</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Correu</sc-if><input type="email" name="email" required autocomplete="email"></label>
 <label><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Mensaje</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Message</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Mensagem</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Missatge</sc-if><textarea name="mensaje" rows="7" required></textarea></label>
@@ -132,17 +134,16 @@ class Component extends DCLogic {
     const f = e.currentTarget;
     const data = {};
     new FormData(f).forEach((v, k) => { data[k] = v; });
-    if (data._honey) return;
-    delete data._honey;
-    data._template = 'table';
+    if (data.botcheck) return;
+    delete data.botcheck;
     this.setState({ st: 'sending' });
-    fetch('https://formsubmit.co/ajax/miguelangel.fajardogarnica@gmail.com', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(data)
     }).then(r => r.json()).then(j => {
       if (String(j.success) === 'true') { f.reset(); this.setState({ st: 'ok' }); }
-      else this.setState({ st: /activ/i.test(j.message || '') ? 'act' : 'err' });
+      else this.setState({ st: 'err' });
     }).catch(() => this.setState({ st: 'err' }));
   }
   renderVals() {
