@@ -27,20 +27,21 @@ a{color:inherit;text-decoration:none}
 .hdr{text-shadow:0 1px 10px rgba(0,0,0,.55)}
 @media (min-width:761px){.mbtn,.mpanel{display:none!important}}
 @media (max-width:760px){.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:18px 0 14px}.hdr nav,.hdr .lang{display:none}.hdr .nm{order:0;text-align:left;font-size:14px}.mbtn{display:block;margin:0;padding:12px 0 12px 16px;min-height:44px;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.hdrwrap{position:relative;z-index:60}.hdr{position:relative}.mpanel{display:flex;flex-direction:column;gap:4px;position:absolute;top:100%;left:-24px;right:-24px;padding:18px 24px 22px;margin:0;background:#0A0A09;border-top:1px solid currentColor;box-shadow:0 14px 28px rgba(0,0,0,.28);text-shadow:none;z-index:60}.mpanel .mlink{display:block;padding:10px 0;font-size:22px;letter-spacing:.06em}.mpanel .mlang{display:flex;gap:18px;padding-top:14px}.mpanel .lng{min-height:44px}}
+@media (hover:none){html,body{height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <template id="tpl">
 
-<div onMouseMove="{{move}}" onMouseLeave="{{leave}}" onTouchMove="{{move}}" onTouchStart="{{move}}" style="--x:-9999px;--y:-9999px;cursor:default;position:relative;min-height:100vh;overflow:hidden;background:#0A0A09;color:{{ink}};font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">
+<div onMouseMove="{{move}}" onMouseLeave="{{leave}}" onTouchMove="{{move}}" onTouchStart="{{move}}" style="--x:-9999px;--y:-9999px;cursor:default;position:relative;min-height:100vh;min-height:100dvh;height:100dvh;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#0A0A09;color:{{ink}};font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">
 
 <video src="{{video}}" poster="{{poster}}" autoplay muted loop playsinline aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:contrast(1.05)"></video>
 <div class="bw" aria-hidden="true" style="position:absolute;inset:0;-webkit-backdrop-filter:grayscale(1) brightness(.72) contrast(1.1);backdrop-filter:grayscale(1) brightness(.72) contrast(1.1);-webkit-mask-image:radial-gradient(circle 115px at var(--x) var(--y),transparent 55%,#000 100%);mask-image:radial-gradient(circle 115px at var(--x) var(--y),transparent 55%,#000 100%)"></div>
 <canvas class="paint" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none"></canvas>
 <div aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:200px;background:linear-gradient(to bottom, rgba(10,10,9,.7) 0%, rgba(10,10,9,.35) 55%, rgba(10,10,9,0) 100%);pointer-events:none"></div>
 
-<div style="position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;padding:0;box-sizing:border-box">
+<div style="position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-start;padding:0;box-sizing:border-box">
 
 <div class="hdrwrap">
 <header class="hdr">
