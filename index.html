@@ -6,6 +6,7 @@
 <title>Miguel Ángel Fajardo</title>
 <meta name="description" content="Miguel Ángel Fajardo — guionista, investigador y director de cine.">
 <style>
+.hint{position:absolute;left:0;right:0;bottom:40px;text-align:center;z-index:30;pointer-events:none;color:#F5C518;font-size:15px;font-weight:500;line-height:1;letter-spacing:.22em;text-shadow:0 0 2px rgba(0,0,0,.7),0 1px 10px rgba(0,0,0,.75),0 0 22px rgba(0,0,0,.5);animation:hintp 2.4s ease-in-out infinite alternate;transition:opacity .6s ease}@keyframes hintp{from{opacity:1}to{opacity:.7}}html.touched .hint{animation:none;opacity:0}
 html:not(.vplay) video{opacity:0}video{transition:opacity .4s ease}
 video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
 .armed{border-bottom:1px solid currentColor;animation:armp .9s ease-in-out infinite alternate}@keyframes armp{from{opacity:1}to{opacity:.45}}
@@ -43,6 +44,7 @@ a{color:inherit;text-decoration:none}
 <video src="{{video}}" poster="{{poster}}" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{pos}};transform:scale({{zoom}});filter:contrast(1.05)"></video>
 <div class="bw" aria-hidden="true" style="position:absolute;inset:0;-webkit-backdrop-filter:grayscale(1) brightness(.72) contrast(1.1);backdrop-filter:grayscale(1) brightness(.72) contrast(1.1);-webkit-mask-image:radial-gradient(circle 115px at var(--x) var(--y),transparent 55%,#000 100%);mask-image:radial-gradient(circle 115px at var(--x) var(--y),transparent 55%,#000 100%)"></div>
 <canvas class="paint" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none"></canvas>
+<sc-if value="{{hint}}" hint-placeholder-val="{{ true }}"><div class="hint" aria-hidden="true">{{hint}}</div></sc-if>
 <div aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:200px;background:linear-gradient(to bottom, rgba(10,10,9,.7) 0%, rgba(10,10,9,.35) 55%, rgba(10,10,9,0) 100%);pointer-events:none"></div>
 
 <div style="position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-start;padding:0;box-sizing:border-box">
@@ -83,6 +85,7 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = {}; const clips = [['media/14812e40c542a3f5f50906d35d13bc9e.mp4','media/8a02cccb874b2318990a73d7904ba568.jpg','40% 50%','','','1'], ['media/174406a65d805f2aa57d8e4bf09473f3.mp4','media/95f09b6751a09b3982ab091fa275bd8b.jpg','50% 50%','','','1.2'], ['media/78e742a3da6e732c839f606c652ef3b6.mp4','media/e6e64d9aee1f95c4159d9a2c3be9d1f3.jpg','50% 50%','','','1'], ['media/0680df61f1d66eb5d3d042b81b334563.mp4','media/9c68884291cc1749f9e14ffe16a0f0a1.jpg','40% 50%','','','1'], ['media/1dad1e4d7ea6de589a65ad3703d9a80a.mp4','media/60588657a470f34bc00506752c3b0bb0.jpg','55% 50%','','','1'], ['media/d89401da84b0e80a402eed016ebff820.mp4','media/b869bbb453bce9c96c12e967654c26c1.jpg','50% 50%','','','1'], ['media/819019357a7c3a9501b32c213a1cdacc.mp4','media/d438a033923ef820cc4da7efc6fd00e6.jpg','50% 50%','','','1'], ['media/249879dc5b20ed4c117980e637dda94d.mp4','media/aac82754fb3274755bdec0bd61069eec.jpg','50% 50%','','','1'], ['media/bc0a607350551b38c8c0c0dc67014a6b.mp4','media/70206f1bac1f62f1e27cc3c4ff3aca5d.jpg','60% 50%','','','1'], ['media/a94d5507cbd271d910c91531c82003fb.mp4','media/3520f621483e9922c750d94d2ac3364d.jpg','50% 50%','','','1'], ['media/2c1ab767bb466bf56c8969894627671e.mp4','media/eac482ee0b9a01a3f4d70d1a429e7609.jpg','50% 50%','','','1'], ['media/d53d12f74577f48e412b07b1ab3a357c.mp4','media/7de03b9926af872831598007e7625a4a.jpg','70% 50%','','','1']]; let n = 0; try { if (/imgmode=1/.test(location.search)) this.imgMode = true; } catch (e) {} try { n = parseInt(new URLSearchParams(location.search).get('clip'), 10) || 0; } catch (e) {} this.clip = n >= 1 && n <= clips.length ? clips[n - 1] : clips[Math.floor(Math.random() * clips.length)]; let mob = false; try { mob = window.matchMedia('(max-width: 760px)').matches; } catch (e) {} if (mob && this.clip[3]) this.clip = [this.clip[3], this.clip[4], '65% 50%', '', '', this.clip[5]]; }
   mode() { return this.props.modo ?? 'pintar'; }
   move(e) {
+    try { document.documentElement.classList.add('touched'); } catch (err) {}
     const root = e.currentTarget;
     const r = root.getBoundingClientRect();
     const pt = e.touches && e.touches[0] ? e.touches[0] : e;
@@ -271,6 +274,8 @@ class Component extends DCLogic {
       pos: this.clip[2] || '50% 50%',
       zoom: this.clip[5] || '1',
       ink: '#F5C518',
+      // Palabra de invitación; no se muestra sobre los clips con niños
+      hint: (['d89401da84b0e80a402eed016ebff820', '819019357a7c3a9501b32c213a1cdacc'].some(id => this.clip[0].includes(id))) ? '' : ({ ES: 'RÓZAME', EN: 'BRUSH ME', PT: 'ROÇA-ME', CA: 'ACARONA\u2019M' }[this.getLang()] || 'RÓZAME'),
       lit: (e) => { const t = e.target && e.target.closest ? e.target.closest('a, h1, .lang span, .lng') : null; if (t) t.classList.add('lit'); },
       move: (e) => this.move(e),
       leave: (e) => { if (this.mode() === 'linterna') { e.currentTarget.style.setProperty('--x', '-9999px'); e.currentTarget.style.setProperty('--y', '-9999px'); } else { this.last = null; } }
