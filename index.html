@@ -6,6 +6,7 @@
 <title>Miguel Ángel Fajardo</title>
 <meta name="description" content="Miguel Ángel Fajardo — guionista, investigador y director de cine.">
 <style>
+html:not(.vplay) video{opacity:0}video{transition:opacity .4s ease}
 video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
 .armed{border-bottom:1px solid currentColor;animation:armp .9s ease-in-out infinite alternate}@keyframes armp{from{opacity:1}to{opacity:.45}}
 body{margin:0}
@@ -38,6 +39,7 @@ a{color:inherit;text-decoration:none}
 
 <div onMouseMove="{{move}}" onMouseLeave="{{leave}}" onTouchMove="{{move}}" onTouchStart="{{move}}" style="--x:-9999px;--y:-9999px;cursor:default;position:relative;min-height:100vh;min-height:100dvh;height:100dvh;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#0A0A09;color:{{ink}};font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">
 
+<img class="pimg" src="{{poster}}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{pos}};transform:scale({{zoom}});filter:contrast(1.05)">
 <video src="{{video}}" poster="{{poster}}" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{pos}};transform:scale({{zoom}});filter:contrast(1.05)"></video>
 <div class="bw" aria-hidden="true" style="position:absolute;inset:0;-webkit-backdrop-filter:grayscale(1) brightness(.72) contrast(1.1);backdrop-filter:grayscale(1) brightness(.72) contrast(1.1);-webkit-mask-image:radial-gradient(circle 115px at var(--x) var(--y),transparent 55%,#000 100%);mask-image:radial-gradient(circle 115px at var(--x) var(--y),transparent 55%,#000 100%)"></div>
 <canvas class="paint" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none"></canvas>
@@ -119,14 +121,14 @@ class Component extends DCLogic {
     const frame = () => {
       if (!cv.isConnected) return;
       size();
-      const w = cv.width, h = cv.height, vw = vid.videoWidth, vh = vid.videoHeight;
+      const w = cv.width, h = cv.height, pim = root.querySelector('img.pimg'), live = !vid.paused && vid.readyState > 2, src = live ? vid : pim, vw = live ? vid.videoWidth : (pim && pim.naturalWidth), vh = live ? vid.videoHeight : (pim && pim.naturalHeight);
       ctx.globalCompositeOperation = 'source-over';
       ctx.clearRect(0, 0, w, h);
       if (vw && vh) {
         const sc = Math.max(w / vw, h / vh), sw = w / sc, sh = h / sc;
         const fp = (this.clip[2] || '50% 50%').split(' ').map(v => parseFloat(v) / 100);
         const z = parseFloat(this.clip[5]) || 1, zw = sw / z, zh = sh / z;
-        ctx.drawImage(vid, (vw - sw) * fp[0] + (sw - zw) / 2, (vh - sh) * fp[1] + (sh - zh) / 2, zw, zh, 0, 0, w, h);
+        ctx.drawImage(src, (vw - sw) * fp[0] + (sw - zw) / 2, (vh - sh) * fp[1] + (sh - zh) / 2, zw, zh, 0, 0, w, h);
       } else { ctx.fillStyle = '#0A0A09'; ctx.fillRect(0, 0, w, h); }
       ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgb(184,184,184)'; ctx.fillRect(0, 0, w, h);
@@ -190,6 +192,9 @@ class Component extends DCLogic {
         });
       };
       [0, 150, 600, 1500].forEach(t => setTimeout(go, t));
+      const mark = v => { const on = () => { if (!v.paused && v.readyState > 2) document.documentElement.classList.add('vplay'); }; ['playing', 'timeupdate'].forEach(ev => v.addEventListener(ev, on)); };
+      const hook = () => document.querySelectorAll('video').forEach(v => { if (!v.__mk) { v.__mk = 1; mark(v); } });
+      [0, 300, 1000].forEach(t => setTimeout(hook, t));
       let armed = null, tmr = 0;
       document.addEventListener('click', e => {
         try {
