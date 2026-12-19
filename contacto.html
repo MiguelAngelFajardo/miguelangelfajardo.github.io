@@ -28,13 +28,15 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-unde
 @media (max-width:760px){.hdr{grid-template-columns:1fr;padding-top:28px}.hdr nav,.hdr .lang{justify-content:center}.hdr .nm{order:-1}}
 @media (min-width:761px){.mbtn,.mpanel{display:none!important}}
 @media (max-width:760px){.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:18px 0 14px}.hdr nav,.hdr .lang{display:none}.hdr .nm{order:0;text-align:left;font-size:14px}.mbtn{display:block;margin:0;padding:12px 0 12px 16px;min-height:44px;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.hdrwrap{position:relative;z-index:60}.hdr{position:relative}.mpanel{display:flex;flex-direction:column;gap:4px;position:absolute;top:100%;left:-24px;right:-24px;padding:18px 24px 22px;margin:0;background:#1C3FAA;border-top:1px solid currentColor;box-shadow:0 14px 28px rgba(0,0,0,.28);text-shadow:none;z-index:60}.mpanel .mlink{display:block;padding:10px 0;font-size:22px;letter-spacing:.06em}.mpanel .mlang{display:flex;gap:18px;padding-top:14px}.mpanel .lng{min-height:44px}}
+html,body{overscroll-behavior:none}
+@media (max-width:760px){.croot{min-height:100vh;min-height:100dvh!important}.croot>div{padding-bottom:20px!important}.msg textarea.mta{height:96px;resize:none}.msg{gap:14px!important}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <template id="tpl">
 
-<div id="top" style="min-height:100vh;background:{{bg}};color:#FFFFFF;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.35">
+<div id="top" class="croot" style="min-height:100vh;background:{{bg}};color:#FFFFFF;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.35">
 <div style="max-width:1160px;margin:0 auto;padding:0 24px 64px">
 <header class="hdr">
 <nav>
@@ -72,7 +74,7 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-unde
 <input type="text" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 <label><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Nombre</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Name</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Nome</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Nom</sc-if><input type="text" name="nombre" required autocomplete="name"></label>
 <label><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Correo</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Email</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Email</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Correu</sc-if><input type="email" name="email" required autocomplete="email"></label>
-<label><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Mensaje</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Message</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Mensagem</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Missatge</sc-if><textarea name="mensaje" rows="7" required></textarea></label>
+<label><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Mensaje</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Message</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Mensagem</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Missatge</sc-if><textarea name="mensaje" rows="7" required class="mta"></textarea></label>
 <button type="submit"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Enviar</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Send</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Enviar</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Envia</sc-if></button>
 <p role="status" aria-live="polite" style="margin:0;min-height:1.4em;font-size:14px;line-height:1.4">{{stmsg}}</p>
 </form>
