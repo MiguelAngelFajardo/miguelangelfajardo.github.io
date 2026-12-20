@@ -36,7 +36,7 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-unde
 <span class="it"><span class="sep" aria-hidden="true" style="{{it.sep}}">•</span><a href="{{it.href}}">{{it.t}}</a></span>
 </sc-for>
 </nav>
-<a href="biografia.html" class="nm"><span style="{{H.s.bio}}">Miguel Ángel Fajardo</span></a>
+<a href="biografia" class="nm"><span style="{{H.s.bio}}">Miguel Ángel Fajardo</span></a>
 <div class="lang">
 <sc-for list="{{H.langs}}" as="l" hint-placeholder-count="4">
 <button type="button" class="lng" onClick="{{l.set}}" style="{{l.style}}">{{l.code}}</button>
@@ -83,7 +83,7 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-unde
 <div style="height:32px;border-bottom:2px solid {{ink}}"></div>
 <footer style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:20px">
 <a href="#top"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">VOLVER ARRIBA</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">BACK TO TOP</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">VOLTAR AO TOPO</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">TORNAR A DALT</sc-if></a>
-<span style="display:flex;gap:32px"><a href="proyectos.html"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">PROYECTOS</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">PROJECTS</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">PROJETOS</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">PROJECTES</sc-if></a></span>
+<span style="display:flex;gap:32px"><a href="proyectos"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">PROYECTOS</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">PROJECTS</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">PROJETOS</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">PROJECTES</sc-if></a></span>
 </footer>
 </div>
 <sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}">
@@ -137,7 +137,7 @@ class Component extends DCLogic {
     const T = { ES: ['Inicio', 'Proyectos', 'Guionista', 'Contacto'], EN: ['Home', 'Projects', 'Screenwriter', 'Contact'], PT: ['Início', 'Projetos', 'Argumentista', 'Contacto'], CA: ['Inici', 'Projectes', 'Guionista', 'Contacte'] }[L] || [];
     const U = 'border-bottom:1px solid currentColor;padding-bottom:1px';
     const s = {}; ['ini', 'pro', 'gui', 'con', 'bio'].forEach(k => { s[k] = k === active ? (k === 'bio' ? U : 'display:none') : ''; });
-    const H = ['index.html', 'proyectos.html', 'guionista.html', 'contacto.html'];
+    const H = ['./', 'proyectos', 'guionista', 'contacto'];
     const items = ['ini', 'pro', 'gui', 'con'].map((k, i) => ({ k, href: H[i], t: T[i] })).filter(x => x.k !== active).map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '' }));
     const mopen = !!(this.state && this.state.mopen);
     const ML = { ES: ['Menú', 'Cerrar'], EN: ['Menu', 'Close'], PT: ['Menu', 'Fechar'], CA: ['Menú', 'Tancar'] }[L] || ['Menú', 'Cerrar'];
