@@ -104,6 +104,7 @@ class Component extends DCLogic {
     try { v = ok(localStorage.getItem('maf-lang')); } catch (e) {}
     try { v = v || ok(sessionStorage.getItem('maf-lang')); } catch (e) {}
     try { const m = /maf-lang=(ES|EN|PT|CA)/.exec(window.name || ''); v = v || (m && m[1]); } catch (e) {}
+    if (!v) { try { const L = [].concat(navigator.languages || [], navigator.language || []).map(x => String(x).toLowerCase()); for (const l of L) { if (l.startsWith('es')) { v = 'ES'; break; } if (l.startsWith('pt')) { v = 'PT'; break; } if (l.startsWith('ca')) { v = 'CA'; break; } if (l.startsWith('en')) { v = 'EN'; break; } } if (!v && L.length) v = 'EN'; } catch (e) {} }
     return v || ok(this.state && this.state.lang) || 'ES';
   }
   getLang() {

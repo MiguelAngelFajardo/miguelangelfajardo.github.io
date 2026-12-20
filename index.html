@@ -192,6 +192,7 @@ class Component extends DCLogic {
     try { v = ok(localStorage.getItem('maf-lang')); } catch (e) {}
     try { v = v || ok(sessionStorage.getItem('maf-lang')); } catch (e) {}
     try { const m = /maf-lang=(ES|EN|PT|CA)/.exec(window.name || ''); v = v || (m && m[1]); } catch (e) {}
+    if (!v) { try { const L = [].concat(navigator.languages || [], navigator.language || []).map(x => String(x).toLowerCase()); for (const l of L) { if (l.startsWith('es')) { v = 'ES'; break; } if (l.startsWith('pt')) { v = 'PT'; break; } if (l.startsWith('ca')) { v = 'CA'; break; } if (l.startsWith('en')) { v = 'EN'; break; } } if (!v && L.length) v = 'EN'; } catch (e) {} }
     return v || ok(this.state && this.state.lang) || 'ES';
   }
   getLang() {
@@ -237,7 +238,7 @@ class Component extends DCLogic {
             v.muted = true; v.defaultMuted = true; v.playsInline = true;
             v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
             if (this.imgMode) return;
-            if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(err => { if (err && err.name === 'NotAllowedError') this.imgFallback(v); }); }
+            if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(err => { this._err = (err && (err.name + ': ' + err.message)) || 'error'; if (err && err.name === 'NotAllowedError') this.imgFallback(v); }); }
           } catch (e) {}
         });
       };
@@ -245,6 +246,15 @@ class Component extends DCLogic {
       const mark = v => { const on = () => { if (!v.paused && v.readyState > 2) document.documentElement.classList.add('vplay'); }; ['playing', 'timeupdate'].forEach(ev => v.addEventListener(ev, on)); };
       const hook = () => document.querySelectorAll('video').forEach(v => { if (!v.__mk) { v.__mk = 1; mark(v); } });
       [0, 300, 1000].forEach(t => setTimeout(hook, t));
+      if (/debug=1/.test(location.search)) {
+        const box = document.createElement('pre');
+        box.style.cssText = 'position:fixed;left:8px;right:8px;top:70px;z-index:99;margin:0;padding:10px;background:rgba(0,0,0,.85);color:#0f0;font:11px/1.4 monospace;white-space:pre-wrap;pointer-events:none';
+        document.body.appendChild(box);
+        setInterval(() => {
+          const v = document.querySelector('video'), im = document.querySelector('img.vimg');
+          box.textContent = ['version: rozame-2', navigator.userAgent, 'video: ' + (v ? (v.paused ? 'PAUSADO' : 'REPRODUCIENDO') + ' ready=' + v.readyState + ' net=' + v.networkState + ' t=' + v.currentTime.toFixed(1) + (v.error ? ' err=' + v.error.code : '') : 'no hay'), 'vplay=' + document.documentElement.classList.contains('vplay'), 'plan B (img)=' + !!im + (im ? ' ' + im.naturalWidth + 'x' + im.naturalHeight : ''), 'play() error: ' + (this._err || 'ninguno')].join('\n');
+        }, 500);
+      }
       let armed = null, tmr = 0;
       document.addEventListener('click', e => {
         try {
