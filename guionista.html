@@ -61,17 +61,6 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.6}
 </div>
 
 <section style="padding:40px max(28px, calc((100% - 1160px) / 2 + 24px)) 72px;border-top:1px solid currentColor;display:flex;flex-wrap:wrap;gap:20px 48px">
-<div style="flex:1 1 360px;min-width:0;max-width:560px;display:flex;flex-direction:column;gap:14px">
-<h2 style="margin:0 0 30px;font-size:28px;font-weight:300;line-height:1.15"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Series · Netflix Colombia</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Series · Netflix Colombia</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Séries · Netflix Colombia</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Sèries · Netflix Colombia</sc-if></h2>
-<p style="margin:0;font-size:15px;line-height:1.5"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Investigación histórica y guion para series de Netflix producidas por Dynamo, con la dupla de showrunners González-Prince.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Historical research and screenwriting for Netflix series produced by Dynamo, with the showrunner duo González-Prince.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Investigação histórica e argumento para séries da Netflix produzidas pela Dynamo, com a dupla de showrunners González-Prince.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Recerca històrica i guió per a sèries de Netflix produïdes per Dynamo, amb el duet de showrunners González-Prince.</sc-if></p>
-</div>
-<div style="flex:1 1 520px;min-width:0;font-size:15px;line-height:1.5">
-<sc-for list="{{series}}" as="s" hint-placeholder-count="4">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:14px 0;border-bottom:1px solid currentColor"><span style="font-size:20px;text-transform:uppercase">{{s.title}}</span><span>{{s.year}} | {{s.role}}</span></div>
-</sc-for>
-</div>
-</section>
-<section style="padding:40px max(28px, calc((100% - 1160px) / 2 + 24px)) 72px;border-top:1px solid currentColor;display:flex;flex-wrap:wrap;gap:20px 48px">
 <div style="flex:1 1 360px;min-width:0;max-width:560px">
 <h2 style="margin:0;font-size:28px;font-weight:300;line-height:1.15"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Cine</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Film</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Cinema</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Cinema</sc-if></h2>
 </div>
@@ -120,6 +109,17 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.6}
 <p style="margin:14px 0 0"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Àngel es un adolescente de un colegio católico de Premià de Mar. Tras sentirse abandonado por la Virgen María, decide jugar a la ouija con sus amigos. Entran, presuntamente, en contacto con Satanás. Todo el grupo empieza a percibir la homosexualidad como un regalo del infierno. Quieren ser los seguidores más fieles del demonio: buscarán ser los mejores maricas de la ciudad.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Àngel is a teenager at a Catholic school in Premià de Mar. After feeling abandoned by the Virgin Mary, he decides to play with a Ouija board with his friends. They supposedly make contact with Satan. Everyone in the group begins to see homosexuality as a gift from hell. They want to be the devil’s most faithful followers: they will strive to be the best faggots in town.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Àngel é um adolescente de uma escola católica de Premià de Mar. Depois de se sentir abandonado pela Virgem Maria, decide jogar ao tabuleiro Ouija com os amigos. Entram, alegadamente, em contacto com Satanás. Todo o grupo começa a perceber a homossexualidade como uma prenda do inferno. Querem ser os seguidores mais fiéis do diabo: vão tentar ser as melhores bichas da cidade.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Àngel és un adolescent d’una escola catòlica de Premià de Mar. Després de sentir-se abandonat per la Verge Maria, decideix jugar a la taula ouija amb els seus amics. Entren, presumptament, en contacte amb Satanàs. Tots en el grup comencen a percebre l’homosexualitat com un regal de l’infern. Volen ser els seguidors més fidels del dimoni: buscaran ser els millors maricas de la ciutat.</sc-if></p>
 </div>
 <div style="border-top:1px solid currentColor"></div>
+</div>
+</section>
+<section style="padding:40px max(28px, calc((100% - 1160px) / 2 + 24px)) 72px;border-top:1px solid currentColor;display:flex;flex-wrap:wrap;gap:20px 48px">
+<div style="flex:1 1 360px;min-width:0;max-width:560px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0 0 30px;font-size:28px;font-weight:300;line-height:1.15"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Series · Netflix Colombia</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Series · Netflix Colombia</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Séries · Netflix Colombia</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Sèries · Netflix Colombia</sc-if></h2>
+<p style="margin:0;font-size:15px;line-height:1.5"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Investigación histórica y guion para series de Netflix producidas por Dynamo, con la dupla de showrunners González-Prince.</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Historical research and screenwriting for Netflix series produced by Dynamo, with the showrunner duo González-Prince.</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">Investigação histórica e argumento para séries da Netflix produzidas pela Dynamo, com a dupla de showrunners González-Prince.</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Recerca històrica i guió per a sèries de Netflix produïdes per Dynamo, amb el duet de showrunners González-Prince.</sc-if></p>
+</div>
+<div style="flex:1 1 520px;min-width:0;font-size:15px;line-height:1.5">
+<sc-for list="{{series}}" as="s" hint-placeholder-count="4">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:14px 0;border-bottom:1px solid currentColor"><span style="font-size:20px;text-transform:uppercase">{{s.title}}</span><span>{{s.year}} | {{s.role}}</span></div>
+</sc-for>
 </div>
 </section>
 <footer style="padding:20px max(28px, calc((100% - 1160px) / 2 + 24px)) 28px;border-top:1px solid currentColor;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
