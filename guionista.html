@@ -128,7 +128,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.6}
 </div>
 <div style="flex:1 1 520px;min-width:0;font-size:15px;line-height:1.5">
 <sc-for list="{{series}}" as="s" hint-placeholder-count="4">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:14px 0;border-bottom:1px solid currentColor"><span style="font-size:20px;text-transform:uppercase">{{s.title}}</span><span>{{s.year}} | {{s.role}}</span></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 0;border-bottom:1px solid currentColor"><span style="font-size:20px;text-transform:uppercase">{{s.title}}</span><span>{{s.year}} | {{s.role}}</span></div>
 </sc-for>
 </div>
 </section>
