@@ -40,7 +40,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.6}
 @media (min-width:761px){.mbtn,.mpanel{display:none!important}}
 @media (max-width:760px){.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:18px 0 14px}.hdr nav,.hdr .lang{display:none}.hdr .nm{order:0;text-align:left;font-size:14px}.mbtn{display:block;margin:0;padding:12px 0 12px 16px;min-height:44px;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.hdrwrap{position:relative;z-index:60}.hdr{position:relative}.mpanel{display:flex;flex-direction:column;gap:4px;position:absolute;top:100%;left:-24px;right:-24px;padding:18px 24px 22px;margin:0;background:#141210;border-top:1px solid currentColor;box-shadow:0 14px 28px rgba(0,0,0,.28);text-shadow:none;z-index:60}.mpanel .mlink{display:block;padding:10px 0;font-size:22px;letter-spacing:.06em}.mpanel .mlang{display:flex;gap:18px;padding-top:14px}.mpanel .lng{min-height:44px}}
 .still-link[data-on="1"] .still{filter:none!important}
-@media (max-width:760px){.still{object-position:var(--op,50% 50%);transform:var(--tf,none)}}
+@media (max-width:760px){.still{object-position:var(--op,50% 50%);transform:var(--tf,none)}}@media (hover:none){.still{transition:filter .9s ease}}
 @media (min-width:761px){.still{object-position:var(--opd,50% 50%)}}
 .still-link[data-on="1"] .txt{color:#F4F1EA}
 .ttl{color:var(--tc,#F4F1EA);transition:color .5s ease}.still-link .txt,.still-link .txt *{color:var(--tc,#F4F1EA)!important;border-color:var(--tc,#F4F1EA)!important;transition:color .5s ease,border-color .5s ease}.still-link:hover .txt,.still-link:hover .txt *,.still-link:focus-visible .txt,.still-link:focus-visible .txt *,.still-link[data-on="1"] .txt,.still-link[data-on="1"] .txt *{color:#F4F1EA!important;border-color:#F4F1EA!important}.still-link:hover .ttl,.still-link:focus-visible .ttl,.still-link[data-on="1"] .ttl{color:#F4F1EA}
@@ -162,7 +162,7 @@ class Component extends DCLogic {
           const d = Math.abs((r.top + r.bottom) / 2 - mid);
           if (d < bd) { bd = d; best = Number(el.getAttribute('data-k')); }
         });
-        if (best !== (this.state && this.state.act)) this.setState({ act: best });
+        if (best !== this._cand) { this._cand = best; clearTimeout(this._ct); if (this.state && this.state.act != null) this.setState({ act: null }); this._ct = setTimeout(() => { if (this._cand === best) this.setState({ act: best }); }, 1200); }
       };
       const on = () => { if (!raf) raf = requestAnimationFrame(pick); };
       document.addEventListener('scroll', on, { passive: true, capture: true });
