@@ -281,7 +281,7 @@ class Component extends DCLogic {
       H: this.hdr('ini'),
       bg: this.props.bg ?? '#F5C518',
       // Videos de Hurgar las Grietas, Las Costras y La Mejor Virgen, sin audio; uno al azar por visita
-      video: this.clip[0],
+      video: (() => { const v = this.clip[0]; try { if (/^media\/[^/]+\.mp4$/.test(v) && window.matchMedia('(max-width: 760px), (hover: none)').matches) return v.replace('media/', 'media/m/'); } catch (e) {} return v; })(),
       poster: this.clip[1],
       pos: this.clip[2] || '50% 50%',
       zoom: this.clip[5] || '1',
