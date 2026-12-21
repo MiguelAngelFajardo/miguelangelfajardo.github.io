@@ -41,8 +41,8 @@ a{color:inherit;text-decoration:none}
 
 <div onMouseMove="{{move}}" onMouseLeave="{{leave}}" onTouchMove="{{move}}" onTouchStart="{{move}}" style="--x:-9999px;--y:-9999px;cursor:default;position:relative;min-height:100vh;min-height:100dvh;height:100dvh;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#0A0A09;color:{{ink}};font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">
 
-<img class="pimg" src="{{poster}}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{pos}};transform:scale({{zoom}});filter:contrast(1.05)">
-<video src="{{video}}" poster="{{poster}}" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{pos}};transform:scale({{zoom}});filter:contrast(1.05)"></video>
+<img class="pimg" src="{{poster}}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:{{fit}};object-position:{{pos}};transform:scale({{zoom}});filter:contrast(1.05)">
+<video src="{{video}}" poster="{{poster}}" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:{{fit}};object-position:{{pos}};transform:scale({{zoom}});filter:contrast(1.05)"></video>
 <div class="bw" aria-hidden="true" style="position:absolute;inset:0;-webkit-backdrop-filter:grayscale(1) brightness(.72) contrast(1.1);backdrop-filter:grayscale(1) brightness(.72) contrast(1.1);-webkit-mask-image:radial-gradient(circle 115px at var(--x) var(--y),transparent 55%,#000 100%);mask-image:radial-gradient(circle 115px at var(--x) var(--y),transparent 55%,#000 100%)"></div>
 <canvas class="paint" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none"></canvas>
 <sc-if value="{{hint}}" hint-placeholder-val="{{ true }}"><div class="hint" aria-hidden="true">{{hint}}</div></sc-if>
@@ -83,7 +83,7 @@ a{color:inherit;text-decoration:none}
 <script src="js/dc-lite.js"></script>
 <script>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = {}; const clips = [['media/14812e40c542a3f5f50906d35d13bc9e.mp4','media/8a02cccb874b2318990a73d7904ba568.jpg','40% 50%','','','1'], ['media/174406a65d805f2aa57d8e4bf09473f3.mp4','media/95f09b6751a09b3982ab091fa275bd8b.jpg','50% 50%','','','1.2'], ['media/78e742a3da6e732c839f606c652ef3b6.mp4','media/e6e64d9aee1f95c4159d9a2c3be9d1f3.jpg','50% 50%','','','1'], ['media/0680df61f1d66eb5d3d042b81b334563.mp4','media/9c68884291cc1749f9e14ffe16a0f0a1.jpg','40% 50%','','','1'], ['media/1dad1e4d7ea6de589a65ad3703d9a80a.mp4','media/60588657a470f34bc00506752c3b0bb0.jpg','55% 50%','','','1'], ['media/d89401da84b0e80a402eed016ebff820.mp4','media/b869bbb453bce9c96c12e967654c26c1.jpg','50% 50%','','','1'], ['media/819019357a7c3a9501b32c213a1cdacc.mp4','media/d438a033923ef820cc4da7efc6fd00e6.jpg','50% 50%','','','1'], ['media/249879dc5b20ed4c117980e637dda94d.mp4','media/aac82754fb3274755bdec0bd61069eec.jpg','50% 50%','','','1'], ['media/bc0a607350551b38c8c0c0dc67014a6b.mp4','media/70206f1bac1f62f1e27cc3c4ff3aca5d.jpg','60% 50%','','','1'], ['media/a94d5507cbd271d910c91531c82003fb.mp4','media/3520f621483e9922c750d94d2ac3364d.jpg','50% 50%','','','1'], ['media/2c1ab767bb466bf56c8969894627671e.mp4','media/eac482ee0b9a01a3f4d70d1a429e7609.jpg','50% 50%','','','1'], ['media/d53d12f74577f48e412b07b1ab3a357c.mp4','media/7de03b9926af872831598007e7625a4a.jpg','70% 50%','media/m/v12rot.mp4','media/m/v12rot.jpg','1','60% 50%']]; let n = 0; try { if (/imgmode=1/.test(location.search)) this.imgMode = true; } catch (e) {} try { n = parseInt(new URLSearchParams(location.search).get('clip'), 10) || 0; } catch (e) {} this.clip = n >= 1 && n <= clips.length ? clips[n - 1] : clips[Math.floor(Math.random() * clips.length)]; let mob = false; try { mob = window.matchMedia('(max-width: 760px)').matches; } catch (e) {} if (mob && this.clip[3]) this.clip = [this.clip[3], this.clip[4], this.clip[6] || '65% 50%', '', '', this.clip[5]]; }
+  constructor(props) { super(props); this.state = {}; const clips = [['media/14812e40c542a3f5f50906d35d13bc9e.mp4','media/8a02cccb874b2318990a73d7904ba568.jpg','40% 50%','','','1'], ['media/78e742a3da6e732c839f606c652ef3b6.mp4','media/e6e64d9aee1f95c4159d9a2c3be9d1f3.jpg','50% 50%','','','1'], ['media/0680df61f1d66eb5d3d042b81b334563.mp4','media/9c68884291cc1749f9e14ffe16a0f0a1.jpg','40% 50%','','','1','','contain'], ['media/1dad1e4d7ea6de589a65ad3703d9a80a.mp4','media/60588657a470f34bc00506752c3b0bb0.jpg','55% 50%','','','1'], ['media/d89401da84b0e80a402eed016ebff820.mp4','media/b869bbb453bce9c96c12e967654c26c1.jpg','50% 100%','','','1'], ['media/819019357a7c3a9501b32c213a1cdacc.mp4','media/d438a033923ef820cc4da7efc6fd00e6.jpg','50% 50%','','','1'], ['media/249879dc5b20ed4c117980e637dda94d.mp4','media/aac82754fb3274755bdec0bd61069eec.jpg','50% 50%','','','1'], ['media/bc0a607350551b38c8c0c0dc67014a6b.mp4','media/70206f1bac1f62f1e27cc3c4ff3aca5d.jpg','60% 50%','','','1'], ['media/a94d5507cbd271d910c91531c82003fb.mp4','media/3520f621483e9922c750d94d2ac3364d.jpg','50% 50%','','','1'], ['media/2c1ab767bb466bf56c8969894627671e.mp4','media/eac482ee0b9a01a3f4d70d1a429e7609.jpg','50% 50%','','','1']]; let n = 0; try { if (/imgmode=1/.test(location.search)) this.imgMode = true; } catch (e) {} try { n = parseInt(new URLSearchParams(location.search).get('clip'), 10) || 0; } catch (e) {} this.clip = n >= 1 && n <= clips.length ? clips[n - 1] : clips[Math.floor(Math.random() * clips.length)]; let mob = false; try { mob = window.matchMedia('(max-width: 760px)').matches; } catch (e) {} if (mob && this.clip[3]) this.clip = [this.clip[3], this.clip[4], this.clip[6] || '65% 50%', '', '', this.clip[5]]; }
   mode() { return this.props.modo ?? 'pintar'; }
   move(e) {
     try { document.documentElement.classList.add('touched'); } catch (err) {}
@@ -131,10 +131,14 @@ class Component extends DCLogic {
       ctx.globalCompositeOperation = 'source-over';
       ctx.clearRect(0, 0, w, h);
       if (vw && vh) {
+        let contain = false; try { contain = this.clip[7] === 'contain' && !window.matchMedia('(max-width: 760px), (hover: none)').matches; } catch (e) {}
+        if (contain) { const c = Math.min(w / vw, h / vh), dw = vw * c, dh = vh * c; ctx.drawImage(src, 0, 0, vw, vh, (w - dw) / 2, (h - dh) / 2, dw, dh); }
+        else {
         const sc = Math.max(w / vw, h / vh), sw = w / sc, sh = h / sc;
         const fp = (this.clip[2] || '50% 50%').split(' ').map(v => parseFloat(v) / 100);
         const z = parseFloat(this.clip[5]) || 1, zw = sw / z, zh = sh / z;
         ctx.drawImage(src, (vw - sw) * fp[0] + (sw - zw) / 2, (vh - sh) * fp[1] + (sh - zh) / 2, zw, zh, 0, 0, w, h);
+        }
       } else { ctx.fillStyle = '#0A0A09'; ctx.fillRect(0, 0, w, h); }
       ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgb(184,184,184)'; ctx.fillRect(0, 0, w, h);
@@ -285,6 +289,7 @@ class Component extends DCLogic {
       poster: this.clip[1],
       pos: this.clip[2] || '50% 50%',
       zoom: this.clip[5] || '1',
+      fit: (() => { try { return (this.clip[7] === 'contain' && !window.matchMedia('(max-width: 760px), (hover: none)').matches) ? 'contain' : 'cover'; } catch (e) { return 'cover'; } })(),
       ink: '#F5C518',
       // Palabra de invitación; no se muestra sobre los clips con niños
       hint: '',
