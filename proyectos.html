@@ -68,7 +68,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.6}
 .arr:hover{opacity:.65}
 .al{left:max(6px,calc((100% - 1020px)/2 - 94px))}.ar{right:max(6px,calc((100% - 1020px)/2 - 94px))}
 .still-link .txt .vm{display:none!important}
-.vm2{display:flex;align-items:center;gap:16px;position:absolute;z-index:4;right:max(24px,calc((100% - 1020px)/2));bottom:38px;padding:13px 20px;border:1px solid currentColor;color:var(--tc,#F4F1EA);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:400;letter-spacing:.08em;transition:color .5s ease,background-color .3s ease}
+.vm2{cursor:pointer;display:flex;align-items:center;gap:16px;position:absolute;z-index:4;right:max(24px,calc((100% - 1020px)/2));bottom:38px;padding:13px 20px;border:1px solid currentColor;color:var(--tc,#F4F1EA);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:400;letter-spacing:.08em;transition:color .5s ease,background-color .3s ease}
 .vm2 .vt{transition:color .3s ease}.vm2 .va{display:block;width:80px;height:1px;background:currentColor;position:relative}.vm2 .va::after{content:'';position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
 .vm2:hover{background:currentColor}.vm2:hover .vt,.vm2:hover .va{color:#141210}.vm2:hover .va{background:#141210}
 .still-link:hover .arr,.still-link:hover .vm2{color:#F4F1EA;transition-delay:1s}
@@ -194,11 +194,15 @@ class Component extends DCLogic {
         clearTimeout(st._dw); st._dw = setTimeout(() => { let j = Math.round(st.scrollLeft / W(st)); if (j < N) st.scrollLeft = (j + N) * W(st); else if (j >= 2 * N) st.scrollLeft = (j - N) * W(st); }, 650);
       };
       document.addEventListener('click', e => {
-        const a = e.target && e.target.closest && e.target.closest('.arr');
-        if (!a) return;
+        if (!window.matchMedia('(min-width: 761px) and (hover: hover)').matches) return;
+        const card = e.target && e.target.closest && e.target.closest('.still-link');
+        if (!card || e.target.closest('.vm2')) return;
         e.preventDefault(); e.stopPropagation();
-        const card = a.closest('.still-link'); const st = card && card.querySelector('.strip');
-        if (st) go(st, Number(a.getAttribute('data-d')) || 1);
+        const st = card.querySelector('.strip'); if (!st) return;
+        const a = e.target.closest('.arr');
+        const r = card.getBoundingClientRect();
+        const d = a ? (Number(a.getAttribute('data-d')) || 1) : (e.clientX < r.left + r.width / 2 ? -1 : 1);
+        go(st, d);
       }, true);
       const init = () => document.querySelectorAll('.strip').forEach(st => { const n = st.children.length; if (n >= 6 && st.scrollLeft < 1) st.scrollLeft = (n / 3) * W(st); });
       setTimeout(init, 80); setTimeout(init, 500);
