@@ -48,7 +48,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.6}
 @media (min-width:761px){.mbtn,.mpanel{display:none!important}}
 @media (max-width:760px){.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:18px 0 14px}.hdr nav,.hdr .lang{display:none}.hdr .nm{order:0;text-align:left;font-size:14px}.mbtn{display:block;margin:0;padding:12px 0 12px 16px;min-height:44px;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.hdrwrap{position:relative;z-index:60}.hdr{position:relative}.mpanel{display:flex;flex-direction:column;gap:4px;position:absolute;top:100%;left:-24px;right:-24px;padding:18px 24px 22px;margin:0;background:#141210;border-top:1px solid currentColor;box-shadow:0 14px 28px rgba(0,0,0,.28);text-shadow:none;z-index:60}.mpanel .mlink{display:block;padding:10px 0;font-size:22px;letter-spacing:.06em}.mpanel .mlang{display:flex;gap:18px;padding-top:14px}.mpanel .lng{min-height:44px}}
 .still-link[data-on="1"] .still{filter:none!important}
-@media (max-width:760px){.still{object-position:var(--op,50% 50%);transform:var(--tf,none)}}@media (hover:none){.still{transition:filter .9s ease}}
+@media (max-width:760px){.still{object-position:var(--op,50% 50%);transform:var(--tf,none)}}@media (hover:none){.still{transition:filter 1.5s ease}}
 @media (min-width:761px){.still{object-position:var(--opd,50% 50%)}}
 .still-link[data-on="1"] .txt{color:#F4F1EA}
 .ttl{color:var(--tc,#F4F1EA);transition:color .5s ease}.still-link .txt,.still-link .txt *{color:var(--tc,#F4F1EA)!important;border-color:var(--tc,#F4F1EA)!important;transition:color .5s ease,border-color .5s ease}.still-link:hover .txt,.still-link:hover .txt *,.still-link:focus-visible .txt,.still-link:focus-visible .txt *,.still-link[data-on="1"] .txt,.still-link[data-on="1"] .txt *{color:#F4F1EA!important;border-color:#F4F1EA!important}.still-link:hover .ttl,.still-link:focus-visible .ttl,.still-link[data-on="1"] .ttl{color:#F4F1EA}
@@ -60,6 +60,22 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.6}
 .dots{display:flex;gap:6px;position:absolute;top:calc(env(safe-area-inset-top,0px) + 76px);left:0;right:0;justify-content:center;z-index:3;pointer-events:none}.dots i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.35;transition:opacity .3s}.dots i.on{opacity:1}
 .still-link .txt,.still-link .fx,.still-link > span[aria-hidden]{pointer-events:none}.strip{touch-action:pan-x pan-y}.still-link .txt .vm{pointer-events:auto}}
 
+@media (min-width:761px){.hdr nav,.hdr .lang{font-size:11px!important;letter-spacing:.08em!important}}
+
+.arr,.vm2{display:none}
+@media (min-width:761px) and (hover:hover){
+.arr{display:block;position:absolute;top:50%;transform:translateY(-50%);z-index:4;padding:24px 14px;font:200 64px/1 'Helvetica Neue',Helvetica,Arial,sans-serif;color:var(--tc,#F4F1EA);text-shadow:0 1px 10px rgba(0,0,0,.45);transition:color .5s ease 0s;user-select:none}
+.arr:hover{opacity:.65}
+.al{left:max(6px,calc((100% - 1020px)/2 - 94px))}.ar{right:max(6px,calc((100% - 1020px)/2 - 94px))}
+.still-link .txt .vm{display:none!important}
+.vm2{display:flex;align-items:center;gap:16px;position:absolute;z-index:4;right:max(24px,calc((100% - 1020px)/2));bottom:38px;padding:13px 20px;border:1px solid currentColor;color:var(--tc,#F4F1EA);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:400;letter-spacing:.08em;transition:color .5s ease,background-color .3s ease}
+.vm2 .vt{transition:color .3s ease}.vm2 .va{display:block;width:80px;height:1px;background:currentColor;position:relative}.vm2 .va::after{content:'';position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.vm2:hover{background:currentColor}.vm2:hover .vt,.vm2:hover .va{color:#141210}.vm2:hover .va{background:#141210}
+.still-link:hover .arr,.still-link:hover .vm2{color:#F4F1EA;transition-delay:1s}
+.still-link:hover .still{transition:filter 1.2s ease 1s}
+.still-link:hover .txt,.still-link:hover .txt *,.still-link:hover .ttl{transition-delay:1s!important}
+.still-link:hover .vm2:hover{transition-delay:0s}
+}
 </style>
 </head>
 <body>
@@ -68,7 +84,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.6}
 
 <div class="fx-{{fx}}" style="position:relative;min-height:100vh;background:{{bg}};color:#141210;font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:300">
 
-<div style="position:absolute;top:0;left:0;right:0;z-index:2;background:linear-gradient(to bottom, rgba(10,10,9,.6), rgba(10,10,9,0));color:#F5C518"><div class="hdrwrap">
+<div class="topbar" style="position:fixed;top:0;left:0;right:0;z-index:20;background:linear-gradient(to bottom, rgba(10,10,9,.85) 0%, rgba(10,10,9,.6) 60%, rgba(10,10,9,0) 100%);padding-bottom:28px;color:#F5C518"><div class="hdrwrap">
 <header class="hdr">
 <nav>
 <sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
@@ -99,6 +115,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.6}
 <a href="{{f.href}}" class="still-link" data-k="{{f.k}}" data-on="{{f.on}}" aria-label="{{f.title}}" style="display:block;position:relative;width:100%;height:100vh;height:100dvh;min-height:0;overflow:hidden;border-top:1px solid #141210;scroll-snap-align:start;color:#F4F1EA;--hov:{{f.hov}};--tc:{{f.tc}}">
 <span class="strip" data-k="{{f.k}}"><sc-for list="{{f.slides}}" as="sl" hint-placeholder-count="3"><img class="still" src="{{sl.src}}" alt="{{f.alt}}" loading="{{sl.ld}}" style="{{sl.pst}}"></sc-for></span>
 <span class="fx" aria-hidden="true"></span>
+<span class="arr al" data-d="-1" role="button" aria-label="Anterior">‹</span><span class="arr ar" data-d="1" role="button" aria-label="Siguiente">›</span>
 <span class="dots" aria-hidden="true"><sc-for list="{{f.dl}}" as="sl" hint-placeholder-count="3"><i data-i="{{sl.i}}"></i></sc-for></span>
 <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top, rgba(10,10,9,.78) 0%, rgba(10,10,9,.35) 45%, rgba(10,10,9,0) 75%)"></span>
 <span class="txt" style="position:absolute;left:max(24px, calc((100% - 1020px) / 2));right:max(24px, calc((100% - 1020px) / 2));bottom:40px;display:flex;flex-direction:column;gap:12px;max-width:600px">
@@ -107,6 +124,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.6}
 <span style="font-size:15px;line-height:1.5">{{f.synopsis}}</span>
 <span class="vm" style="align-self:flex-start;margin-top:8px;width:220px;text-align:center;padding:4px 0 6px;border-bottom:2px solid currentColor;font-size:15px;letter-spacing:.08em"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">VER MÁS</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">SEE MORE</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">VER MAIS</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">VEURE’N MÉS</sc-if></span>
 </span>
+<span class="vm2" aria-hidden="true"><span class="vt"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">VER MÁS</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">SEE MORE</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">VER MAIS</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">VEURE’N MÉS</sc-if></span><span class="va"></span></span>
 </a>
 </sc-for>
 
@@ -163,6 +181,30 @@ class Component extends DCLogic {
     return { items, mlabel: mopen ? ML[1] : ML[0], mexp: mopen ? 'true' : 'false', pstyle: mopen ? '' : 'display:none', toggle: () => this.setState({ mopen: !mopen }), t: { ini: T[0], pro: T[1], gui: T[2], con: T[3] }, s, langs: ['ES', 'EN', 'PT', 'CA'].map(code => ({ code, set: () => this.setLang(code), style: code === L ? 'border-bottom-color:currentColor' : '' })) };
   }
   lgFlags() { const L = this.getLang(); return { ES: L === 'ES', EN: L === 'EN', PT: L === 'PT', CA: L === 'CA' }; }
+  deskArrows() {
+    if (this._da) return; this._da = true;
+    try {
+      const W = st => Math.max(1, st.clientWidth);
+      const go = (st, d) => {
+        const n = st.children.length, N = n >= 6 ? n / 3 : 0;
+        if (!N) return;
+        let k = Math.round(st.scrollLeft / W(st));
+        if (k < N || k >= 2 * N) { k = ((k % N) + N) % N + N; st.scrollLeft = k * W(st); }
+        st.scrollTo({ left: (k + d) * W(st), behavior: 'smooth' });
+        clearTimeout(st._dw); st._dw = setTimeout(() => { let j = Math.round(st.scrollLeft / W(st)); if (j < N) st.scrollLeft = (j + N) * W(st); else if (j >= 2 * N) st.scrollLeft = (j - N) * W(st); }, 650);
+      };
+      document.addEventListener('click', e => {
+        const a = e.target && e.target.closest && e.target.closest('.arr');
+        if (!a) return;
+        e.preventDefault(); e.stopPropagation();
+        const card = a.closest('.still-link'); const st = card && card.querySelector('.strip');
+        if (st) go(st, Number(a.getAttribute('data-d')) || 1);
+      }, true);
+      const init = () => document.querySelectorAll('.strip').forEach(st => { const n = st.children.length; if (n >= 6 && st.scrollLeft < 1) st.scrollLeft = (n / 3) * W(st); });
+      setTimeout(init, 80); setTimeout(init, 500);
+      window.addEventListener('resize', () => document.querySelectorAll('.strip').forEach(st => { const n = st.children.length; if (n >= 6) { const N = n / 3; const k = Math.round(st.scrollLeft / W(st)); st.scrollLeft = (((k % N) + N) % N + N) * W(st); } }), { passive: true });
+    } catch (e) {}
+  }
   scrollColor() {
     if (this._sc) return;
     this._sc = true;
@@ -179,7 +221,7 @@ class Component extends DCLogic {
           const d = Math.abs((r.top + r.bottom) / 2 - mid);
           if (d < bd) { bd = d; best = Number(el.getAttribute('data-k')); }
         });
-        if (best !== this._cand) { this._cand = best; clearTimeout(this._ct); if (this.state && this.state.act != null) this.setState({ act: null }); this._ct = setTimeout(() => { if (this._cand === best) this.setState({ act: best }); }, 1200); }
+        if (best !== this._cand) { this._cand = best; clearTimeout(this._ct); if (this.state && this.state.act != null) this.setState({ act: null }); this._ct = setTimeout(() => { if (this._cand === best) this.setState({ act: best }); }, 2200); }
       };
       const on = () => { if (!raf) raf = requestAnimationFrame(pick); };
       document.addEventListener('scroll', on, { passive: true, capture: true });
@@ -232,7 +274,7 @@ class Component extends DCLogic {
         CA: ['22 min. | 2021 | Arxiu VHS 4:3 | Estèreo | Colòmbia', 'En Miguel examina amb en Fábio, un brasiler coquet, els VHS de la seva infància i, amb ells, estructura un relat de la seva vivència com a nen colombià i de les primeres manifestacions de Satanàs a la seva vida.'] }
     };
     const LNG = this.getLang();
-    this.scrollColor();
+    this.scrollColor(); this.deskArrows();
     const act = this.state && this.state.act;
     const filmsT = films.map((f, k) => ({ ...f, k: String(k), on: act === k ? '1' : '0' })).map(f => { const t = (TRL[f.href] || {})[LNG]; return t ? { ...f, meta: t[0], synopsis: t[1] } : f; });
     return {
