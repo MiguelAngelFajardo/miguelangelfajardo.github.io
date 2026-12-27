@@ -169,12 +169,12 @@ class Component extends DCLogic {
     if (!this._go) { const o = [...Array(64).keys()]; for (let a = o.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [o[a], o[b]] = [o[b], o[a]]; } this._go = o; } const gord = (n) => this._go.filter(x => x < n); const gloop = (arr) => { const o = gord(arr.length).map(i => arr[i]); return o.length > 1 ? [...o.map(x => ({ ...x, cls: 'gcl' })), ...o.map(x => ({ ...x, cls: '' })), ...o.map(x => ({ ...x, cls: 'gcl' }))] : o; };
     const imgs = [
       { src: 'media/4a35d6574ab060f6298424430b79714e.jpg', alt: 'Póster de Las Costras' },
-      { src: 'media/aac82754fb3274755bdec0bd61069eec.jpg', vid: 'media/249879dc5b20ed4c117980e637dda94d.mp4', alt: 'Fragmento 1 de Las Costras', flex: '1 1 320px' },
-      { src: 'media/c6ced3324fe04581ae728dcb3f51add3.jpg', vid: 'media/b69804050e9b050bc7ed854c518bbdd0.mp4', alt: 'Fragmento 2 de Las Costras', flex: '1 1 320px' },
-      { src: 'media/70206f1bac1f62f1e27cc3c4ff3aca5d.jpg', vid: 'media/bc0a607350551b38c8c0c0dc67014a6b.mp4', alt: 'Fragmento 3 de Las Costras', flex: '1 1 320px' },
-      { src: 'media/3520f621483e9922c750d94d2ac3364d.jpg', vid: 'media/a94d5507cbd271d910c91531c82003fb.mp4', alt: 'Fragmento 4 de Las Costras', flex: '1 1 320px' },
-      { src: 'media/70f3924bf1a2911cfb29fe3f7276e7c7.jpg', vid: 'media/85622ba4cf7009d3a94d29c60dbaf31e.mp4', alt: 'Fragmento 5 de Las Costras', flex: '1 1 320px' },
-      { src: 'media/9a7dd1ab6973977837e4ffeeb3d20f02.jpg', vid: 'media/7fe7ddb6014d465598a4017998982b27.mp4', alt: 'Fragmento 6 de Las Costras', flex: '1 1 320px' }
+      { src: 'media/aac82754fb3274755bdec0bd61069eec.jpg', vid: 'media/249879dc5b20ed4c117980e637dda94d.mp4', alt: 'Fragmento 1 de Las Costras', flex: '1 1 260px' },
+      { src: 'media/c6ced3324fe04581ae728dcb3f51add3.jpg', vid: 'media/b69804050e9b050bc7ed854c518bbdd0.mp4', alt: 'Fragmento 2 de Las Costras', flex: '1 1 260px' },
+      { src: 'media/70206f1bac1f62f1e27cc3c4ff3aca5d.jpg', vid: 'media/bc0a607350551b38c8c0c0dc67014a6b.mp4', alt: 'Fragmento 3 de Las Costras', flex: '1 1 260px' },
+      { src: 'media/3520f621483e9922c750d94d2ac3364d.jpg', vid: 'media/a94d5507cbd271d910c91531c82003fb.mp4', alt: 'Fragmento 4 de Las Costras', flex: '1 1 260px' },
+      { src: 'media/70f3924bf1a2911cfb29fe3f7276e7c7.jpg', vid: 'media/85622ba4cf7009d3a94d29c60dbaf31e.mp4', alt: 'Fragmento 5 de Las Costras', flex: '1 1 260px' },
+      { src: 'media/9a7dd1ab6973977837e4ffeeb3d20f02.jpg', vid: 'media/7fe7ddb6014d465598a4017998982b27.mp4', alt: 'Fragmento 6 de Las Costras', flex: '1 1 260px' }
     ];
     const n = imgs.length;
     const lb = this.state.lb;

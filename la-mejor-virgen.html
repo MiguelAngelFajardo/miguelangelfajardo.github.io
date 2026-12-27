@@ -175,12 +175,12 @@ class Component extends DCLogic {
     if (!this._go) { const o = [...Array(64).keys()]; for (let a = o.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [o[a], o[b]] = [o[b], o[a]]; } this._go = o; } const gord = (n) => this._go.filter(x => x < n); const gloop = (arr) => { const o = gord(arr.length).map(i => arr[i]); return o.length > 1 ? [...o.map(x => ({ ...x, cls: 'gcl' })), ...o.map(x => ({ ...x, cls: '' })), ...o.map(x => ({ ...x, cls: 'gcl' }))] : o; };
     const imgs = [
       { src: 'media/7de03b9926af872831598007e7625a4a.jpg', vid: 'media/d53d12f74577f48e412b07b1ab3a357c.mp4', alt: 'Perfiles de las hermanas con velos contra el cielo azul' },
-      { src: 'media/57bae9724714b117d09cf8bcd9a5c398.jpg', vid: 'media/82c7bf93124374b8380fc66b6604237c.mp4', alt: 'Las cinco hermanas con velos blancos frente a la laguna', flex: '1 1 320px' },
-      { src: 'media/0b15a9953b8e40139e5e396840061cb1.jpg', vid: 'media/f6a94b948d8f65153dcd8ca1fd01cd5c.mp4', alt: 'Una de las hermanas con velo blanco y gafas de sol frente a la laguna', flex: '1 1 320px' },
-      { src: 'media/060fc6e3c86dd8f20a9c770fbec0bad5.jpg', vid: 'media/51db5ccdaff0ac7dc2c2023e2d741282.mp4', alt: 'Una de las hermanas con velo de satén blanco', flex: '1 1 320px' },
-      { src: 'media/35ee9deb1d9158cd9170a544096e1ba9.jpg', vid: 'media/d83f13d3328d8aec846daf8e0be1a9d7.mp4', alt: 'Una de las hermanas con velo blanco frente a la laguna', flex: '1 1 320px' },
-      { src: 'media/55ad39c8069656e6214b26c2f66a7114.jpg', vid: 'media/eaa0f30b2a004bf80fc7da3f8d490c20.mp4', alt: 'Una de las hermanas con pañuelo turquesa y las manos juntas', flex: '1 1 320px' },
-      { src: 'media/dbe5a6746a6a7a35e9a276ba07729fad.jpg', vid: 'media/629d8a7fba86d86eec89c553aa8a9fea.mp4', alt: 'Una de las hermanas con velo de satén y gafas de sol', flex: '1 1 320px' }
+      { src: 'media/57bae9724714b117d09cf8bcd9a5c398.jpg', vid: 'media/82c7bf93124374b8380fc66b6604237c.mp4', alt: 'Las cinco hermanas con velos blancos frente a la laguna', flex: '1 1 260px' },
+      { src: 'media/0b15a9953b8e40139e5e396840061cb1.jpg', vid: 'media/f6a94b948d8f65153dcd8ca1fd01cd5c.mp4', alt: 'Una de las hermanas con velo blanco y gafas de sol frente a la laguna', flex: '1 1 260px' },
+      { src: 'media/060fc6e3c86dd8f20a9c770fbec0bad5.jpg', vid: 'media/51db5ccdaff0ac7dc2c2023e2d741282.mp4', alt: 'Una de las hermanas con velo de satén blanco', flex: '1 1 260px' },
+      { src: 'media/35ee9deb1d9158cd9170a544096e1ba9.jpg', vid: 'media/d83f13d3328d8aec846daf8e0be1a9d7.mp4', alt: 'Una de las hermanas con velo blanco frente a la laguna', flex: '1 1 260px' },
+      { src: 'media/55ad39c8069656e6214b26c2f66a7114.jpg', vid: 'media/eaa0f30b2a004bf80fc7da3f8d490c20.mp4', alt: 'Una de las hermanas con pañuelo turquesa y las manos juntas', flex: '1 1 260px' },
+      { src: 'media/dbe5a6746a6a7a35e9a276ba07729fad.jpg', vid: 'media/629d8a7fba86d86eec89c553aa8a9fea.mp4', alt: 'Una de las hermanas con velo de satén y gafas de sol', flex: '1 1 260px' }
     ];
     const n = imgs.length;
     const lb = this.state.lb;
