@@ -30,7 +30,7 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-unde
 .lng{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;border-bottom:1px solid transparent}
 @media (max-width:760px){.hdr{grid-template-columns:1fr;padding-top:28px}.hdr nav,.hdr .lang{justify-content:center}.hdr .nm{order:-1}}
 @media (min-width:761px){.mbtn,.mpanel{display:none!important}}
-@media (max-width:760px){.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:18px 0 14px}.hdr nav,.hdr .lang{display:none}.hdr .nm{order:0;text-align:left;font-size:14px}.mbtn{display:block;margin:0;padding:12px 0 12px 16px;min-height:44px;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.hdrwrap{position:relative;z-index:60}.hdr{position:relative}.mpanel{display:flex;flex-direction:column;gap:4px;position:absolute;top:100%;left:-24px;right:-24px;padding:18px 24px 22px;margin:0;background:#E8E6E1;border-top:1px solid currentColor;box-shadow:0 14px 28px rgba(0,0,0,.28);text-shadow:none;z-index:60}.mpanel .mlink{display:block;padding:10px 0;font-size:22px;letter-spacing:.06em}.mpanel .mlang{display:flex;gap:18px;padding-top:14px}.mpanel .lng{min-height:44px}}
+@media (max-width:760px){.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:18px 0 14px}.hdr nav,.hdr .lang{display:none}.hdr .nm{order:0;text-align:left;font-size:14px}.mbtn{display:block;margin:0;padding:12px 0 12px 16px;min-height:44px;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}.hdrwrap{position:relative;z-index:60}.hdr{position:relative}.mbtn{position:relative;z-index:80}.mbtn svg{display:block}.mbtn .ix,.mbtn[aria-expanded="true"] .ib{display:none}.mbtn[aria-expanded="true"] .ix{display:block}html:has(.mbtn[aria-expanded="true"]){overflow:hidden}.mpanel{display:flex;flex-direction:column;position:fixed;inset:0;height:100vh;height:100dvh;box-sizing:border-box;padding:78px 24px calc(env(safe-area-inset-bottom,0px) + 40px);margin:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;text-transform:none;background:#E8E6E1;text-shadow:none;z-index:70}.mpanel::before{content:"";margin-top:auto}.mpanel .mlink{display:block;padding:0;font-size:40px;line-height:1.16;letter-spacing:-.01em}.mpanel .mlang{display:flex;gap:24px;margin-top:auto;padding-top:28px;font-size:14px;letter-spacing:.06em}.mpanel .lng{position:relative;padding-bottom:2px}.mpanel .lng::after{content:"";position:absolute;inset:-14px -12px}}
 .gdots,.gplay{display:none}
 @media (max-width:760px){.gal{flex-wrap:nowrap!important;gap:0!important;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}.gal::-webkit-scrollbar{display:none}.gal>button{flex:0 0 100%!important;scroll-snap-align:start;scroll-snap-stop:always;position:relative}
 .gplay{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#E8E6E1;pointer-events:none;filter:drop-shadow(0 1px 6px rgba(0,0,0,.45))}
@@ -58,10 +58,10 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-unde
 <button type="button" class="lng" onClick="{{l.set}}" style="{{l.style}}">{{l.code}}</button>
 </sc-for>
 </div>
-<button type="button" class="mbtn" onClick="{{H.toggle}}" aria-expanded="{{H.mexp}}" aria-controls="mpanel">{{H.mlabel}}</button>
+<button type="button" class="mbtn" onClick="{{H.toggle}}" aria-expanded="{{H.mexp}}" aria-controls="mpanel" aria-label="{{H.mlabel}}"><svg class="ib" width="28" height="26" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 5H26M2 13H26M2 21H26"></path></svg><svg class="ix" width="28" height="26" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 3 24 23M24 3 4 23"></path></svg></button>
 <div class="mpanel" id="mpanel" style="{{H.pstyle}}">
-<sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
-<a href="{{it.href}}" class="mlink">{{it.t}}</a>
+<sc-for list="{{H.mitems}}" as="it" hint-placeholder-count="5">
+<a href="{{it.href}}" class="mlink" aria-current="{{it.cur}}" onClick="{{H.shut}}">{{it.t}}</a>
 </sc-for>
 <div class="mlang">
 <sc-for list="{{H.langs}}" as="l" hint-placeholder-count="4">
@@ -165,9 +165,10 @@ class Component extends DCLogic {
     const H = ['./', 'proyectos', 'guionista', 'contacto'];
     const items = ['ini', 'pro', 'gui', 'con'].map((k, i) => ({ k, href: H[i], t: T[i] })).filter(x => x.k !== active).map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '' }));
     const mopen = !!(this.state && this.state.mopen);
+    const mitems = [['ini', H[0], T[0]], ['pro', H[1], T[1]], ['gui', H[2], T[2]], ['bio', 'biografia', { ES: 'Biografía', EN: 'Biography' }[L] || 'Biografia'], ['con', H[3], T[3]]].map(([k, href, t]) => ({ href, t, cur: k === active ? 'page' : 'false' }));
     const ML = { ES: ['Menú', 'Cerrar'], EN: ['Menu', 'Close'], PT: ['Menu', 'Fechar'], CA: ['Menú', 'Tancar'] }[L] || ['Menú', 'Cerrar'];
     const ditems = items.filter(x => x.k !== 'pro').map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '' }));
-    return { items, ditems, hpro: H[1], mlabel: mopen ? ML[1] : ML[0], mexp: mopen ? 'true' : 'false', pstyle: mopen ? '' : 'display:none', toggle: () => this.setState({ mopen: !mopen }), t: { ini: T[0], pro: T[1], gui: T[2], con: T[3] }, s, langs: ['ES', 'EN', 'PT', 'CA'].map(code => ({ code, set: () => this.setLang(code), style: code === L ? 'border-bottom-color:currentColor' : '' })) };
+    return { items, mitems, shut: () => this.setState({ mopen: false }), ditems, hpro: H[1], mlabel: mopen ? ML[1] : ML[0], mexp: mopen ? 'true' : 'false', pstyle: mopen ? '' : 'display:none', toggle: () => this.setState({ mopen: !mopen }), t: { ini: T[0], pro: T[1], gui: T[2], con: T[3] }, s, langs: ['ES', 'EN', 'PT', 'CA'].map(code => ({ code, set: () => this.setLang(code), style: code === L ? 'border-bottom-color:currentColor' : '' })) };
   }
   lgFlags() { const L = this.getLang(); return { ES: L === 'ES', EN: L === 'EN', PT: L === 'PT', CA: L === 'CA' }; }
   renderVals() {
