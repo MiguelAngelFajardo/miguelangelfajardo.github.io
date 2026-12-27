@@ -182,28 +182,32 @@ class Component extends DCLogic {
     if (this._pg) return; this._pg = true;
     try {
       if (!window.matchMedia('(hover: hover)').matches) return;
-      let lock = false, t0 = 0, last = 0, iv = 0;
+      let busy = 0, lastEv = 0; const hist = [];
       const cards = () => [...document.querySelectorAll('.still-link')];
       const go = d => {
         const cs = cards(); if (!cs.length) return;
         const y = window.scrollY; let i = 0, bd = Infinity;
         cs.forEach((c, k) => { const dd = Math.abs(c.offsetTop - y); if (dd < bd) { bd = dd; i = k; } });
         const j = Math.max(0, Math.min(cs.length - 1, i + d));
-        lock = true; t0 = last = Date.now();
-        window.scrollTo({ top: cs[j].offsetTop, behavior: 'smooth' });
-        clearInterval(iv); iv = setInterval(() => { const n = Date.now(); if (n - t0 > 650 && n - last > 180) { lock = false; clearInterval(iv); } }, 60);
+        busy = Date.now();
+        if (j !== i || bd > 2) window.scrollTo({ top: cs[j].offsetTop, behavior: 'smooth' });
       };
+      const mean = a => a.reduce((x, y) => x + y, 0) / Math.max(1, a.length);
       window.addEventListener('wheel', e => {
         if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
         e.preventDefault();
-        if (lock) { last = Date.now(); return; }
-        if (Math.abs(e.deltaY) < 2) return;
-        go(e.deltaY > 0 ? 1 : -1);
+        const now = Date.now(), v = Math.abs(e.deltaY), gap = now - lastEv; lastEv = now;
+        if (gap > 220) hist.length = 0;
+        hist.push(v); if (hist.length > 120) hist.shift();
+        if (v < 1 || now - busy < 650) return;
+        const fresh = hist.length <= 3;
+        const accel = hist.length > 12 && mean(hist.slice(-6)) > mean(hist.slice(-40, -6)) * 1.4;
+        if (fresh || accel) go(e.deltaY > 0 ? 1 : -1);
       }, { passive: false });
       window.addEventListener('keydown', e => {
         const k = e.key; if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
         const d = (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) ? 1 : (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) ? -1 : 0;
-        if (!d) return; e.preventDefault(); if (!lock) go(d);
+        if (!d) return; e.preventDefault(); if (Date.now() - busy > 450) go(d);
       });
     } catch (e) {}
   }
