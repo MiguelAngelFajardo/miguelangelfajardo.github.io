@@ -75,7 +75,6 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-unde
 </div>
 </div>
 </header>
-<a href="{{H.hpro}}" class="back" style="display:inline-block;margin:0 0 12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:inherit;text-decoration:none">← {{H.t.pro}}</a>
 <h1 style="margin:0;padding:16px 0;border-top:1px solid currentColor;border-bottom:1px solid {{ink}};font-size:17px;font-weight:400"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">LAS COSTRAS</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">LAS COSTRAS <span style="font-style:italic;opacity:.8">(THE SCABS)</span></sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">LAS COSTRAS <span style="font-style:italic;opacity:.8">(AS CROSTAS)</span></sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">LAS COSTRAS <span style="font-style:italic;opacity:.8">(LES CROSTES)</span></sc-if></h1>
 <div style="display:flex;flex-wrap:wrap;gap:32px 40px;padding-top:24px">
 <aside style="flex:1 1 280px;max-width:340px;min-width:0;display:flex;flex-direction:column;gap:20px;font-size:13px;line-height:1.5">
@@ -168,7 +167,7 @@ class Component extends DCLogic {
     const mopen = !!(this.state && this.state.mopen);
     const mitems = [['ini', H[0], T[0]], ['pro', H[1], T[1]], ['gui', H[2], T[2]], ['bio', 'biografia', { ES: 'Biografía', EN: 'Biography' }[L] || 'Biografia'], ['con', H[3], T[3]]].map(([k, href, t]) => ({ href, t, cur: k === active ? 'page' : 'false' }));
     const ML = { ES: ['Menú', 'Cerrar'], EN: ['Menu', 'Close'], PT: ['Menu', 'Fechar'], CA: ['Menú', 'Tancar'] }[L] || ['Menú', 'Cerrar'];
-    const ditems = items.filter(x => x.k !== 'pro').map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '' }));
+    const ditems = items.filter(x => x.k !== 'ini').map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '' }));
     return { items, mitems, shut: () => this.setState({ mopen: false }), ditems, hpro: H[1], mlabel: mopen ? ML[1] : ML[0], mexp: mopen ? 'true' : 'false', pstyle: mopen ? '' : 'display:none', toggle: () => this.setState({ mopen: !mopen }), t: { ini: T[0], pro: T[1], gui: T[2], con: T[3] }, s, langs: ['ES', 'EN', 'PT', 'CA'].map(code => ({ code, set: () => this.setLang(code), style: code === L ? 'border-bottom-color:currentColor' : '' })) };
   }
   lgFlags() { const L = this.getLang(); return { ES: L === 'ES', EN: L === 'EN', PT: L === 'PT', CA: L === 'CA' }; }
