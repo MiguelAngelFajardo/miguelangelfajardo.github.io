@@ -18,6 +18,7 @@
 <style>
 /*.hdrfit*/@media (min-width:761px){.hdr nav{flex-wrap:nowrap!important;white-space:nowrap}}@media (min-width:1101px){.hdr{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}.hdr nav{letter-spacing:.05em;gap:6px 9px}.hdr nav .it{gap:9px}}@media (min-width:761px) and (max-width:1100px){.hdr{grid-template-columns:auto 1fr auto!important}.hdr .nm{text-align:center}}
 @media (hover:hover) and (pointer:fine){html,body,body *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='24' viewBox='0 0 18.68 23.75'%3E%3Cpath d='M2.80 2.80 L4.09 20.95 L8.29 14.58 L15.88 15.46 Z' fill='none' stroke='%23000' stroke-opacity='.3' stroke-width='2.8' stroke-linejoin='round'/%3E%3Cpath d='M2.80 2.80 L4.09 20.95 L8.29 14.58 L15.88 15.46 Z' fill='none' stroke='%23FFFFFF' stroke-width='1.47' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3,auto!important}a,a *,button,button *,[role=button],[role=button] *,label,summary,select{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='24' viewBox='0 0 18.68 23.75'%3E%3Cpath d='M2.80 2.80 L4.09 20.95 L8.29 14.58 L15.88 15.46 Z' fill='%23000' stroke='%23000' stroke-opacity='.3' stroke-width='2.8' stroke-linejoin='round' fill-opacity='.3'/%3E%3Cpath d='M2.80 2.80 L4.09 20.95 L8.29 14.58 L15.88 15.46 Z' fill='%23FFFFFF' stroke='%23FFFFFF' stroke-width='1.47' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3,pointer!important}input[type=text],input[type=email],textarea{cursor:text!important}}
+@media (hover:hover) and (pointer:fine){.groot.ink,.groot.ink *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='24' viewBox='0 0 18.68 23.75'%3E%3Cpath d='M2.80 2.80 L4.09 20.95 L8.29 14.58 L15.88 15.46 Z' fill='none' stroke='%23FFF' stroke-opacity='.3' stroke-width='2.8' stroke-linejoin='round'/%3E%3Cpath d='M2.80 2.80 L4.09 20.95 L8.29 14.58 L15.88 15.46 Z' fill='none' stroke='%23000000' stroke-width='1.47' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3,auto!important}.groot.ink a,.groot.ink a *,.groot.ink button,.groot.ink button *,.groot.ink [role=button],.groot.ink [role=button] *,.groot.ink label,.groot.ink summary,.groot.ink select{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='24' viewBox='0 0 18.68 23.75'%3E%3Cpath d='M2.80 2.80 L4.09 20.95 L8.29 14.58 L15.88 15.46 Z' fill='%23FFF' stroke='%23FFF' stroke-opacity='.3' stroke-width='2.8' stroke-linejoin='round' fill-opacity='.3'/%3E%3Cpath d='M2.80 2.80 L4.09 20.95 L8.29 14.58 L15.88 15.46 Z' fill='%23000000' stroke='%23000000' stroke-width='1.47' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3,pointer!important}}
 body{margin:0}
 a{color:inherit;text-decoration:none}a:hover{opacity:.6}
 
@@ -42,7 +43,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.6}
 <div id="app"></div>
 <template id="tpl">
 
-<div class="groot" style="--pbg:{{bg2}};min-height:100vh;background:{{bg2}};color:{{fg}};font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:300">
+<div class="groot {{gk}}" style="--pbg:{{bg2}};min-height:100vh;background:{{bg2}};color:{{fg}};font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:300">
 
 <div class="hdrwrap">
 <header class="hdr">
@@ -205,7 +206,7 @@ class Component extends DCLogic {
           F['d' + i] = o ? 'display:block' : 'display:none';
         }
         const bg2 = op >= 0 ? C[op] : (this.props.bg ?? '#E50914');
-        return { F, bg2, fg: (bg2 === '#F5C518' || bg2 === '#FFFFFF') ? '#141210' : '#FFFFFF' };
+        return { F, bg2, gk: (bg2 === '#F5C518' || bg2 === '#FFFFFF') ? 'ink' : '', fg: (bg2 === '#F5C518' || bg2 === '#FFFFFF') ? '#141210' : '#FFFFFF' };
       })(),
       series: (() => { const R = { ES: ['Investigación y guion', 'Investigación'], EN: ['Research and screenwriting', 'Research'], PT: ['Investigação e argumento', 'Investigação'], CA: ['Recerca i guió', 'Recerca'] }[this.getLang()] || ['Investigación y guion', 'Investigación']; return [
         { title: 'Secuestro del vuelo 601', year: '2024', role: R[0] },
