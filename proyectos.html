@@ -33,7 +33,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.6}
 .fx-trama .fx{display:block;background-image:radial-gradient(circle,rgba(0,0,0,.55) 0 1.1px,transparent 1.6px);background-size:5px 5px;mix-blend-mode:multiply}
 .fx-vineta .fx{display:block;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.7) 100%)}
 .fx-vhs .still-link:hover .still,.fx-contraste .still-link:hover .still{filter:none}
-.still-link:hover .txt,.still-link:focus-visible .txt{color:#F4F1EA}
+.still-link:hover .txt,.still-link:focus-visible .txt{color:#F5C518}
 
 
 .hdrwrap{width:100%;max-width:966px;margin:0 auto;padding:0 24px;box-sizing:border-box}
@@ -50,8 +50,8 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.6}
 .still-link[data-on="1"] .still{filter:none!important}
 @media (max-width:760px){.still{object-position:var(--op,50% 50%);transform:var(--tf,none);clip-path:var(--cp,none)}}@media (hover:none){.still{transition:filter .75s ease}}
 @media (min-width:761px){.still{object-position:var(--opd,50% 50%)}}
-.still-link[data-on="1"] .txt{color:#F4F1EA}
-.ttl{color:var(--tc,#F4F1EA);transition:color .5s ease}.still-link .txt,.still-link .txt *{color:var(--tc,#F4F1EA)!important;border-color:var(--tc,#F4F1EA)!important;transition:color .5s ease,border-color .5s ease}.still-link:hover .txt,.still-link:hover .txt *,.still-link:focus-visible .txt,.still-link:focus-visible .txt *,.still-link[data-on="1"] .txt,.still-link[data-on="1"] .txt *{color:#F4F1EA!important;border-color:#F4F1EA!important}.still-link:hover .ttl,.still-link:focus-visible .ttl,.still-link[data-on="1"] .ttl{color:#F4F1EA}
+.still-link[data-on="1"] .txt{color:#F5C518}
+.ttl{color:var(--tc,#F4F1EA);transition:color .5s ease}.still-link .txt,.still-link .txt *{color:var(--tc,#F4F1EA)!important;border-color:var(--tc,#F4F1EA)!important;transition:color .5s ease,border-color .5s ease}.still-link:hover .txt,.still-link:hover .txt *,.still-link:focus-visible .txt,.still-link:focus-visible .txt *,.still-link[data-on="1"] .txt,.still-link[data-on="1"] .txt *{color:#F5C518!important;border-color:#F5C518!important}.still-link:hover .ttl,.still-link:focus-visible .ttl,.still-link[data-on="1"] .ttl{color:#F5C518}
 .strip{position:absolute;inset:0;display:flex;overflow:hidden}
 .strip .still{position:relative;flex:0 0 100%;width:100%;height:100%;object-fit:cover}
 .dots{display:none}
@@ -72,10 +72,11 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.6}
 .vm2{cursor:pointer;display:flex;align-items:center;gap:16px;position:absolute;z-index:4;right:max(24px,calc((100% - 918px)/2));bottom:calc(10vh - 2px);padding:13px 20px;border:1px solid currentColor;color:var(--tc,#F4F1EA);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:400;letter-spacing:.08em;transition:color .5s ease,background-color .3s ease}
 .vm2 .vt{transition:color .3s ease}.vm2 .va{display:block;width:80px;height:1px;background:currentColor;position:relative}.vm2 .va::after{content:'';position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
 .vm2:hover{background:currentColor}.vm2:hover .vt,.vm2:hover .va{color:#141210}.vm2:hover .va{background:#141210}
-.still-link:hover .arr,.still-link:hover .vm2{color:#F4F1EA;transition-delay:.5s}
+.still-link:hover .arr,.still-link:hover .vm2{color:#F5C518;transition-delay:.5s}
 .still-link:hover .still{transition:filter .6s ease .5s}
 .still-link:hover .txt,.still-link:hover .txt *,.still-link:hover .ttl{transition-delay:.5s!important}
 .still-link:hover .vm2:hover{transition-delay:0s}
+.vm2:hover,.vm2:hover *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='22' viewBox='0 0 18.68 23.75'%3E%3Cpath d='M2.80 2.80 L4.09 20.95 L8.29 14.58 L15.88 15.46 Z' fill='none' stroke='%23FFF' stroke-opacity='.3' stroke-width='2.8' stroke-linejoin='round'/%3E%3Cpath d='M2.80 2.80 L4.09 20.95 L8.29 14.58 L15.88 15.46 Z' fill='none' stroke='%23141210' stroke-width='1.65' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3,pointer!important}
 }
 @media (hover:none) and (max-width:760px){html,body{height:100%;overflow:hidden}.pscroll{height:100vh;height:100dvh;min-height:0!important;overflow-y:auto;overscroll-behavior-y:none;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch}.pscroll .still-link{height:100%!important;box-sizing:border-box;scroll-snap-stop:always}}
 </style>
