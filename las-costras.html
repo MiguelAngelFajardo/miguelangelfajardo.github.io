@@ -116,7 +116,6 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-unde
 <button type="button" onClick="{{prev}}" aria-label="Imagen anterior" style="position:absolute;left:12px;top:50%;margin-top:-24px;width:48px;height:48px;border:0;background:none;color:#F2E9DA;cursor:pointer"><svg width="20" height="32" viewBox="0 0 20 32" aria-hidden="true"><path d="M16 2L3 16l13 14" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></button>
 <sc-if value="{{curIsVid}}" hint-placeholder-val="{{ false }}"><video src="{{cur.vid}}" poster="{{cur.src}}" autoplay muted loop playsinline aria-label="{{cur.alt}}" style="display:block;max-width:100%;max-height:calc(100vh - 140px);aspect-ratio:4/3;object-fit:contain"></video></sc-if>
 <sc-if value="{{curIsImg}}" hint-placeholder-val="{{ true }}"><img src="{{cur.src}}" alt="{{cur.alt}}" style="display:block;max-width:100%;max-height:calc(100vh - 140px);object-fit:contain"></sc-if>
-<p style="margin:0;font-size:13px;letter-spacing:.06em">{{counter}}</p>
 <button type="button" onClick="{{next}}" aria-label="Imagen siguiente" style="position:absolute;right:12px;top:50%;margin-top:-24px;width:48px;height:48px;border:0;background:none;color:#F2E9DA;cursor:pointer"><svg width="20" height="32" viewBox="0 0 20 32" aria-hidden="true"><path d="M4 2l13 14L4 30" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></button>
 </div>
 </sc-if>
