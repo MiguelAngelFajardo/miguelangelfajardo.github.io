@@ -45,6 +45,7 @@ html,body{overscroll-behavior:none}
 html.sent .msg button:hover{background:#1C3FAA;color:#FFFFFF}
 html.sent .mpanel{background:#FFFFFF!important}
 @media (min-width:761px){.hdr nav,.hdr .lang{font-size:11px!important;letter-spacing:.08em!important}.hdr nav{gap:6px 9px!important}.hdr nav .it{gap:9px!important}}
+@media (max-width:760px){.cside{order:2;max-width:none!important;flex-basis:100%!important;border-top:1px solid currentColor;padding-top:22px}.cform{order:1}}
 </style>
 </head>
 <body>
@@ -79,10 +80,11 @@ html.sent .mpanel{background:#FFFFFF!important}
 </header>
 <h1 style="margin:0;padding:16px 0;border-top:1px solid currentColor;border-bottom:1px solid currentColor;font-size:17px;font-weight:400"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">CONTACTO</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">CONTACT</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">CONTACTO</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">CONTACTE</sc-if></h1>
 <div style="display:flex;flex-wrap:wrap;gap:32px 40px;padding-top:24px">
-<aside style="flex:1 1 280px;max-width:340px;min-width:0;display:flex;flex-direction:column;gap:20px;font-size:13px;line-height:1.5">
+<aside class="cside" style="flex:1 1 280px;max-width:340px;min-width:0;display:flex;flex-direction:column;gap:20px;font-size:13px;line-height:1.5">
 <div><p style="margin:0 0 6px;font-weight:500"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">ENLACES</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">LINKS</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">LIGAÇÕES</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">ENLLAÇOS</sc-if></p><p style="margin:0"><a href="https://vimeo.com/miguelangelfajardo" target="_blank" rel="noopener">Vimeo</a><br><a href="https://www.instagram.com/casiobsceno/" target="_blank" rel="noopener">Instagram</a><br><a href="mailto:miguelangel.fajardogarnica@gmail.com"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">Correo</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">Email</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">E-mail</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">Correu</sc-if></a></p></div>
+<div><p style="margin:0 0 6px;font-weight:500"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">REPRESENTANTES</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">REPRESENTATION</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">REPRESENTAÇÃO</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">REPRESENTACIÓ</sc-if></p><p style="margin:0"><a href="https://rivieratalents.com/talents/miguel-angel-fajardo-garnica-5" target="_blank" rel="noopener">Riviera Talents</a></p></div>
 </aside>
-<div style="flex:999 1 520px;min-width:0">
+<div class="cform" style="flex:999 1 520px;min-width:0">
 <p style="margin:0 0 14px;font-size:13px;font-weight:500"><sc-if value="{{lg.ES}}" hint-placeholder-val="{{ true }}">ESCRÍBEME</sc-if><sc-if value="{{lg.EN}}" hint-placeholder-val="{{ false }}">WRITE TO ME</sc-if><sc-if value="{{lg.PT}}" hint-placeholder-val="{{ false }}">ESCREVE-ME</sc-if><sc-if value="{{lg.CA}}" hint-placeholder-val="{{ false }}">ESCRIU-ME</sc-if></p>
 <form class="msg" action="https://api.web3forms.com/submit" method="POST" onSubmit="{{send}}" style="display:flex;flex-direction:column;gap:14px;max-width:640px">
 <input type="hidden" name="access_key" value="840f6797-e4b9-4361-8be9-ad22271f6241">
