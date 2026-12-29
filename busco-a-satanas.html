@@ -179,7 +179,7 @@ class Component extends DCLogic {
     if (!this._go) { const o = [...Array(64).keys()]; for (let a = o.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [o[a], o[b]] = [o[b], o[a]]; } this._go = o; } const gord = (n) => this._go.filter(x => x < n); const gloop = (arr) => { const o = gord(arr.length).map(i => arr[i]); return o.length > 1 ? [...o.map(x => ({ ...x, cls: 'gcl' })), ...o.map(x => ({ ...x, cls: '' })), ...o.map(x => ({ ...x, cls: 'gcl' }))] : o; };
     const imgs = [
       { src: 'media/59d022df5c77fe55ecec799cc89c14eb.jpg', alt: 'Póster de Buscó a Satanás, encontró la familia' },
-      { src: 'media/9c68884291cc1749f9e14ffe16a0f0a1.jpg', vid: 'media/0680df61f1d66eb5d3d042b81b334563.mp4', alt: 'Fragmento 1: cintas VHS rotuladas a mano con el título de la película' },
+      { src: 'media/9c68884291cc1749f9e14ffe16a0f0a1.jpg', vid: 'media/18096e2844d405e37f7a380352fa5651.mp4', alt: 'Fragmento 1: cintas VHS rotuladas a mano con el título de la película' },
       { src: 'media/60588657a470f34bc00506752c3b0bb0.jpg', vid: 'media/1dad1e4d7ea6de589a65ad3703d9a80a.mp4', alt: 'Fragmento 2: manos ancianas con un rosario' },
       { src: 'media/b869bbb453bce9c96c12e967654c26c1.jpg', vid: 'media/d89401da84b0e80a402eed016ebff820.mp4', alt: 'Fragmento 3: retrato infantil enmarcado, con subtítulos' },
       { src: 'media/48d3b4aa7a2b742133d090812855abc6.jpg', vid: 'media/c88ab66a67882a9c3761d96dba1ecbd0.mp4', alt: 'Fragmento 4: una Virgen de yeso con estrellas doradas' },
