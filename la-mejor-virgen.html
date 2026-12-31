@@ -164,7 +164,7 @@ class Component extends DCLogic {
   }
   hdr(active) {
     const L = this.getLang();
-    const T = { ES: ['Inicio', 'Proyectos', 'Guionista', 'Contacto'], EN: ['Home', 'Projects', 'Screenwriter', 'Contact'], PT: ['Início', 'Projetos', 'Argumentista', 'Contacto'], CA: ['Inici', 'Projectes', 'Guionista', 'Contacte'] }[L] || [];
+    const T = { ES: ['Inicio', 'Proyectos', 'Guion', 'Contacto'], EN: ['Home', 'Projects', 'Screenwriting', 'Contact'], PT: ['Início', 'Projetos', 'Argumento', 'Contacto'], CA: ['Inici', 'Projectes', 'Guió', 'Contacte'] }[L] || [];
     const U = 'border-bottom:1px solid currentColor;padding-bottom:1px';
     const s = {}; ['ini', 'pro', 'gui', 'con', 'bio'].forEach(k => { s[k] = k === active ? (k === 'bio' ? U : 'display:none') : ''; });
     const H = ['./', 'proyectos', 'guionista', 'contacto'];

@@ -143,7 +143,7 @@ class Component extends DCLogic {
   }
   hdr(active) {
     const L = this.getLang();
-    const T = { ES: ['Inicio', 'Proyectos', 'Guionista', 'Contacto'], EN: ['Home', 'Projects', 'Screenwriter', 'Contact'], PT: ['Início', 'Projetos', 'Argumentista', 'Contacto'], CA: ['Inici', 'Projectes', 'Guionista', 'Contacte'] }[L] || [];
+    const T = { ES: ['Inicio', 'Proyectos', 'Guion', 'Contacto'], EN: ['Home', 'Projects', 'Screenwriting', 'Contact'], PT: ['Início', 'Projetos', 'Argumento', 'Contacto'], CA: ['Inici', 'Projectes', 'Guió', 'Contacte'] }[L] || [];
     const U = 'border-bottom:1px solid currentColor;padding-bottom:1px';
     const s = {}; ['ini', 'pro', 'gui', 'con', 'bio'].forEach(k => { s[k] = k === active ? (k === 'bio' ? U : 'display:none') : ''; });
     const H = ['./', 'proyectos', 'guionista', 'contacto'];
@@ -156,7 +156,7 @@ class Component extends DCLogic {
   renderVals() {
     const T = {
       ES: {
-        nav: { p: 'Proyectos', g: 'Guionista', b: 'Biografía', c: 'Contacto' },
+        nav: { p: 'Proyectos', g: 'Guion', b: 'Biografía', c: 'Contacto' },
         p1: 'Guionista, investigador y director de cine. Es doctor en Comunicación por la Universitat Pompeu Fabra (Barcelona), donde también cursó el Máster en Estudios de Cine y Audiovisual Contemporáneos. Se formó como guionista en la EICTV (Cuba) y trabaja como investigador y guionista de series históricas para Netflix en Colombia. Paralelamente, ha desarrollado biblias, pilotos y guiones de proyectos de comedia y género histórico.',
         p2: 'Su obra transita entre lo místico y lo absurdo. Le interesa preguntarse dónde están los límites de la risa.',
         lineasT: 'Líneas de investigación',
@@ -166,7 +166,7 @@ class Component extends DCLogic {
         alt: 'Retrato de Miguel Ángel Fajardo'
       },
       EN: {
-        nav: { p: 'Projects', g: 'Screenwriter', b: 'Biography', c: 'Contact' },
+        nav: { p: 'Projects', g: 'Screenwriting', b: 'Biography', c: 'Contact' },
         p1: 'Screenwriter, researcher and film director. He holds a PhD in Communication from Universitat Pompeu Fabra (Barcelona), where he also completed the Master’s in Contemporary Film and Audiovisual Studies. He trained as a screenwriter at EICTV (Cuba) and works as a researcher and screenwriter on historical series for Netflix in Colombia. In parallel, he has developed bibles, pilots and scripts for comedy projects and historical dramas.',
         p2: 'His work moves between the mystical and the absurd. He is interested in asking where the limits of laughter lie.',
         lineasT: 'Research interests',
@@ -176,7 +176,7 @@ class Component extends DCLogic {
         alt: 'Portrait of Miguel Ángel Fajardo'
       },
       PT: {
-        nav: { p: 'Projetos', g: 'Argumentista', b: 'Biografia', c: 'Contacto' },
+        nav: { p: 'Projetos', g: 'Argumento', b: 'Biografia', c: 'Contacto' },
         p1: 'Argumentista, investigador e realizador de cinema. É doutor em Comunicação pela Universitat Pompeu Fabra (Barcelona), onde também concluiu o Mestrado em Estudos de Cinema e Audiovisual Contemporâneos. Formou-se como argumentista na EICTV (Cuba) e trabalha como investigador e argumentista de séries históricas para a Netflix na Colômbia. Paralelamente, desenvolveu bíblias, pilotos e argumentos de projetos de comédia e género histórico.',
         p2: 'A sua obra transita entre o místico e o absurdo. Interessa-lhe perguntar onde estão os limites do riso.',
         lineasT: 'Linhas de investigação',
@@ -186,7 +186,7 @@ class Component extends DCLogic {
         alt: 'Retrato de Miguel Ángel Fajardo'
       },
       CA: {
-        nav: { p: 'Projectes', g: 'Guionista', b: 'Biografia', c: 'Contacte' },
+        nav: { p: 'Projectes', g: 'Guió', b: 'Biografia', c: 'Contacte' },
         p1: 'Guionista, investigador i director de cinema. És doctor en Comunicació per la Universitat Pompeu Fabra (Barcelona), on també va cursar el Màster en Estudis de Cinema i Audiovisual Contemporanis. Es va formar com a guionista a l’EICTV (Cuba) i treballa com a investigador i guionista de sèries històriques per a Netflix a Colòmbia. Paral·lelament, ha desenvolupat bíblies, pilots i guions de projectes de comèdia i gènere històric.',
         p2: 'La seva obra transita entre el místic i l’absurd. Li interessa preguntar-se on són els límits del riure.',
         lineasT: 'Línies de recerca',
