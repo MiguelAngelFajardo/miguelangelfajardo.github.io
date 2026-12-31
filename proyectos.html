@@ -94,7 +94,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.6}
 <header class="hdr">
 <nav>
 <sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
-<span class="it"><span class="sep" aria-hidden="true" style="{{it.sep}}">•</span><a href="{{it.href}}">{{it.t}}</a></span>
+<span class="it"><span class="sep" aria-hidden="true" style="{{it.sep}}">•</span><a href="{{it.href}}" aria-label="{{it.t}}"><sc-if value="{{it.home}}" hint-placeholder-val="{{ false }}"><svg class="hico" width="1.1em" height="1em" viewBox="0 0 13 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-0.12em;overflow:visible"><path vector-effect="non-scaling-stroke" d="M1 6 6.5 1 12 6"></path><path vector-effect="non-scaling-stroke" d="M2.6 4.6V11h7.8V4.6"></path></svg></sc-if>{{it.tx}}</a></span>
 </sc-for>
 </nav>
 <a href="biografia" class="nm"><span style="{{H.s.bio}}">Miguel Ángel Fajardo</span></a>
@@ -106,7 +106,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.6}
 <button type="button" class="mbtn" onClick="{{H.toggle}}" aria-expanded="{{H.mexp}}" aria-controls="mpanel" aria-label="{{H.mlabel}}"><svg class="ib" width="28" height="26" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 5H26M2 13H26M2 21H26"></path></svg><svg class="ix" width="28" height="26" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 3 24 23M24 3 4 23"></path></svg></button>
 <div class="mpanel" id="mpanel" style="{{H.pstyle}}">
 <sc-for list="{{H.mitems}}" as="it" hint-placeholder-count="5">
-<a href="{{it.href}}" class="mlink" aria-current="{{it.cur}}" onClick="{{H.shut}}">{{it.t}}</a>
+<a href="{{it.href}}" class="mlink" aria-current="{{it.cur}}" aria-label="{{it.t}}" onClick="{{H.shut}}"><sc-if value="{{it.home}}" hint-placeholder-val="{{ false }}"><svg class="hico" width="0.9em" height="0.82em" viewBox="0 0 13 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-0.02em;overflow:visible"><path d="M1 6 6.5 1 12 6"></path><path d="M2.6 4.6V11h7.8V4.6"></path></svg></sc-if>{{it.tx}}</a>
 </sc-for>
 <div class="mlang">
 <sc-for list="{{H.langs}}" as="l" hint-placeholder-count="4">
@@ -179,9 +179,9 @@ class Component extends DCLogic {
     const U = 'border-bottom:1px solid currentColor;padding-bottom:1px';
     const s = {}; ['ini', 'pro', 'gui', 'con', 'bio'].forEach(k => { s[k] = k === active ? (k === 'bio' ? U : 'display:none') : ''; });
     const H = ['./', 'proyectos', 'guionista', 'contacto'];
-    const items = ['ini', 'pro', 'gui', 'con'].map((k, i) => ({ k, href: H[i], t: T[i] })).filter(x => x.k !== active).map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '' }));
+    const items = ['ini', 'pro', 'gui', 'con'].map((k, i) => ({ k, href: H[i], t: T[i], home: k === 'ini', tx: k === 'ini' ? '' : T[i] })).filter(x => x.k !== active).map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '' }));
     const mopen = !!(this.state && this.state.mopen);
-    const mitems = [['ini', H[0], T[0]], ['pro', H[1], T[1]], ['gui', H[2], T[2]], ['bio', 'biografia', { ES: 'Biografía', EN: 'Biography' }[L] || 'Biografia'], ['con', H[3], T[3]]].map(([k, href, t]) => ({ href, t, cur: k === active ? 'page' : 'false' }));
+    const mitems = [['ini', H[0], T[0]], ['pro', H[1], T[1]], ['gui', H[2], T[2]], ['bio', 'biografia', { ES: 'Biografía', EN: 'Biography' }[L] || 'Biografia'], ['con', H[3], T[3]]].map(([k, href, t]) => ({ href, t, home: k === 'ini', tx: k === 'ini' ? '' : t, cur: k === active ? 'page' : 'false' }));
     const ML = { ES: ['Menú', 'Cerrar'], EN: ['Menu', 'Close'], PT: ['Menu', 'Fechar'], CA: ['Menú', 'Tancar'] }[L] || ['Menú', 'Cerrar'];
     return { items, mitems, shut: () => this.setState({ mopen: false }), mlabel: mopen ? ML[1] : ML[0], mexp: mopen ? 'true' : 'false', pstyle: mopen ? '' : 'display:none', toggle: () => this.setState({ mopen: !mopen }), t: { ini: T[0], pro: T[1], gui: T[2], con: T[3] }, s, langs: ['ES', 'EN', 'PT', 'CA'].map(code => ({ code, set: () => this.setLang(code), style: code === L ? 'border-bottom-color:currentColor' : '' })) };
   }
