@@ -194,7 +194,7 @@ class Component extends DCLogic {
       lg: this.lgFlags(),
       H: this.hdr('ficha'),
       bg: this.props.bg ?? '#006B49',
-      openPoster: open(0),
+      openPoster: () => this.setState({ lb: 0 }),
       stills: gloop(imgs.slice(1).map((im, i) => ({ ...im, isVid: !!im.vid, isImg: !im.vid, open: open(i + 1) }))), gdl: gord(imgs.length - 1),
       lbOpen: lb !== null,
       cur: lb !== null ? imgs[lb] : imgs[0],
