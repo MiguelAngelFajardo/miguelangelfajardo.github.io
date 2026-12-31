@@ -125,7 +125,7 @@ a{color:#FDDE9D;text-decoration:none}a:hover{text-decoration:underline;text-unde
 </footer>
 </div>
 <sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}">
-<div class="lbx" style="position:fixed;inset:0;z-index:50;background:{{bg}};color:#FDDE9D;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:56px 72px;box-sizing:border-box">
+<div class="lbx" style="position:fixed;inset:0;z-index:50;background:rgba(20,18,16,.95);color:#FDDE9D;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:56px 72px;box-sizing:border-box">
 <button type="button" onClick="{{close}}" aria-label="Cerrar" style="position:absolute;top:16px;right:16px;width:48px;height:48px;border:0;background:none;color:#FDDE9D;cursor:pointer"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 3l16 16M19 3L3 19" stroke="currentColor" stroke-width="1.8"></path></svg></button>
 <sc-if value="{{curIsVid}}" hint-placeholder-val="{{ false }}"><video src="{{cur.vid}}" poster="{{cur.src}}" autoplay muted loop playsinline aria-label="{{cur.alt}}" style="display:block;max-width:100%;max-height:calc(100vh - 140px);aspect-ratio:4/3;object-fit:contain"></video></sc-if>
 <sc-if value="{{curIsImg}}" hint-placeholder-val="{{ true }}"><img src="{{cur.src}}" alt="{{cur.alt}}" style="display:block;max-width:100%;max-height:calc(100vh - 140px);object-fit:contain"></sc-if>
