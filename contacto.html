@@ -58,7 +58,7 @@ html.sent .mpanel{background:#FFFFFF!important}
 <header class="hdr">
 <nav>
 <sc-for list="{{H.items}}" as="it" hint-placeholder-count="3">
-<span class="it"><span class="sep" aria-hidden="true" style="{{it.sep}}">•</span><a href="{{it.href}}" aria-label="{{it.t}}"><sc-if value="{{it.home}}" hint-placeholder-val="{{ false }}"><svg class="hico" width="1.1em" height="1em" viewBox="0 0 13 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-0.12em;overflow:visible"><path vector-effect="non-scaling-stroke" d="M1 6 6.5 1 12 6"></path><path vector-effect="non-scaling-stroke" d="M2.6 4.6V11h7.8V4.6"></path></svg></sc-if>{{it.tx}}</a></span>
+<span class="it"><span class="sep" aria-hidden="true" style="{{it.sep}}">•</span><a href="{{it.href}}" aria-label="{{it.t}}" style="{{it.ast}}" aria-current="{{it.ac}}" tabindex="{{it.ti}}"><sc-if value="{{it.home}}" hint-placeholder-val="{{ false }}"><svg class="hico" width="1.1em" height="1em" viewBox="0 0 13 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-0.12em;overflow:visible"><path vector-effect="non-scaling-stroke" d="M1 6 6.5 1 12 6"></path><path vector-effect="non-scaling-stroke" d="M2.6 4.6V11h7.8V4.6"></path></svg></sc-if>{{it.tx}}</a></span>
 </sc-for>
 </nav>
 <a href="biografia" class="nm"><span style="{{H.s.bio}}">Miguel Ángel Fajardo</span></a>
@@ -144,7 +144,7 @@ class Component extends DCLogic {
     const U = 'border-bottom:1px solid currentColor;padding-bottom:1px';
     const s = {}; ['ini', 'pro', 'gui', 'con', 'bio'].forEach(k => { s[k] = k === active ? (k === 'bio' ? U : 'display:none') : ''; });
     const H = ['./', 'proyectos', 'guionista', 'contacto'];
-    const items = ['ini', 'pro', 'gui', 'con'].map((k, i) => ({ k, href: H[i], t: T[i], home: k === 'ini', tx: k === 'ini' ? '' : T[i] })).filter(x => x.k !== active).map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '' }));
+    const items = ['ini', 'pro', 'gui', 'con'].map((k, i) => ({ k, href: H[i], t: T[i], home: k === 'ini', tx: k === 'ini' ? '' : T[i] })).map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '', ast: x.k === active ? 'border-bottom:1px solid currentColor;padding-bottom:1px;pointer-events:none;cursor:default' : '', ac: x.k === active ? 'page' : 'false', ti: x.k === active ? '-1' : '0' }));
     const mopen = !!(this.state && this.state.mopen);
     const mitems = [['ini', H[0], T[0]], ['pro', H[1], T[1]], ['gui', H[2], T[2]], ['bio', 'biografia', { ES: 'Biografía', EN: 'Biography' }[L] || 'Biografia'], ['con', H[3], T[3]]].map(([k, href, t]) => ({ href, t, home: false, tx: t, cur: k === active ? 'page' : 'false' }));
     const ML = { ES: ['Menú', 'Cerrar'], EN: ['Menu', 'Close'], PT: ['Menu', 'Fechar'], CA: ['Menú', 'Tancar'] }[L] || ['Menú', 'Cerrar'];
