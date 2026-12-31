@@ -179,7 +179,7 @@ class Component extends DCLogic {
     const H = ['./', 'proyectos', 'guionista', 'contacto'];
     const items = ['ini', 'pro', 'gui', 'con'].map((k, i) => ({ k, href: H[i], t: T[i], home: k === 'ini', tx: k === 'ini' ? '' : T[i] })).filter(x => x.k !== active).map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '' }));
     const mopen = !!(this.state && this.state.mopen);
-    const mitems = [['ini', H[0], T[0]], ['pro', H[1], T[1]], ['gui', H[2], T[2]], ['bio', 'biografia', { ES: 'Biografía', EN: 'Biography' }[L] || 'Biografia'], ['con', H[3], T[3]]].map(([k, href, t]) => ({ href, t, home: k === 'ini', tx: k === 'ini' ? '' : t, cur: k === active ? 'page' : 'false' }));
+    const mitems = [['ini', H[0], T[0]], ['pro', H[1], T[1]], ['gui', H[2], T[2]], ['bio', 'biografia', { ES: 'Biografía', EN: 'Biography' }[L] || 'Biografia'], ['con', H[3], T[3]]].map(([k, href, t]) => ({ href, t, home: false, tx: t, cur: k === active ? 'page' : 'false' }));
     const ML = { ES: ['Menú', 'Cerrar'], EN: ['Menu', 'Close'], PT: ['Menu', 'Fechar'], CA: ['Menú', 'Tancar'] }[L] || ['Menú', 'Cerrar'];
     const ditems = items.map((x, i) => ({ ...x, sep: i === 0 ? 'display:none' : '' }));
     return { items, mitems, shut: () => this.setState({ mopen: false }), ditems, hpro: H[1], mlabel: mopen ? ML[1] : ML[0], mexp: mopen ? 'true' : 'false', pstyle: mopen ? '' : 'display:none', toggle: () => this.setState({ mopen: !mopen }), t: { ini: T[0], pro: T[1], gui: T[2], con: T[3] }, s, langs: ['ES', 'EN', 'PT', 'CA'].map(code => ({ code, set: () => this.setLang(code), style: code === L ? 'border-bottom-color:currentColor' : '' })) };
