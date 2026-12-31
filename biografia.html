@@ -77,7 +77,8 @@ a{color:#141210;text-decoration:none}a:hover{text-decoration:underline;text-unde
 </header>
 
 <div style="display:flex;flex-wrap:wrap;gap:32px 48px;padding-top:32px">
-<img src="media/c65604e0985bced029a6fb21a061ffd8.jpg" alt="{{t.alt}}" style="flex:1 1 300px;max-width:420px;min-width:0;width:100%;height:auto;align-self:flex-start;aspect-ratio:851/901;object-fit:cover;object-position:44% 50%;display:block">
+<button type="button" onClick="{{openPz}}" aria-label="{{t.alt}}" style="flex:1 1 300px;max-width:420px;min-width:0;width:100%;align-self:flex-start;padding:0;margin:0;border:0;background:none;cursor:pointer;display:block"><img src="media/c65604e0985bced029a6fb21a061ffd8.jpg" alt="{{t.alt}}" style="width:100%;height:auto;aspect-ratio:851/901;object-fit:cover;object-position:44% 50%;display:block"></button>
+<sc-if value="{{pz}}" hint-placeholder-val="{{ false }}"><div class="pzx" role="dialog" aria-modal="true" onClick="{{closePz}}" style="position:fixed;inset:0;z-index:90;background:rgba(20,18,16,.95);display:flex;align-items:center;justify-content:center;padding:4vh 4vw;box-sizing:border-box;cursor:pointer"><img src="media/c65604e0985bced029a6fb21a061ffd8.jpg" alt="{{t.alt}}" style="max-width:100%;max-height:92vh;width:auto;height:auto;display:block"><button type="button" aria-label="Cerrar" onClick="{{closePz}}" style="position:absolute;top:16px;right:16px;width:48px;height:48px;border:0;background:none;color:#FFFFFF;cursor:pointer"><svg width="22" height="22" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 3 24 23M24 3 4 23"></path></svg></button></div></sc-if>
 
 <div style="flex:999 1 420px;min-width:0">
 <div style="font-size:15px;line-height:1.6;display:flex;flex-direction:column;gap:16px;padding-bottom:28px">
@@ -156,7 +157,7 @@ class Component extends DCLogic {
     const T = {
       ES: {
         nav: { p: 'Proyectos', g: 'Guionista', b: 'Biografía', c: 'Contacto' },
-        p1: 'Guionista, investigador y director de cine. Es doctor en Comunicación por la Universitat Pompeu Fabra (Barcelona), donde también cursó un máster en estudios de cine. Se formó como guionista en la EICTV (Cuba) y trabaja como investigador y guionista de series históricas para Netflix en Colombia.',
+        p1: 'Guionista, investigador y director de cine. Es doctor en Comunicación por la Universitat Pompeu Fabra (Barcelona), donde también cursó el Máster en Estudios de Cine y Audiovisual Contemporáneos. Se formó como guionista en la EICTV (Cuba) y trabaja como investigador y guionista de series históricas para Netflix en Colombia. Paralelamente, ha desarrollado biblias, pilotos y guiones de proyectos de comedia, género histórico e historias LGBT+.',
         p2: 'En su obra explora los límites de lo místico, la belleza de lo absurdo y el origen de la risa.',
         lineasT: 'Líneas de investigación',
         lineas: 'Cine documental\nObras de archivo\nEscritura de guion\nHistoria del cine\nCine queer',
@@ -166,7 +167,7 @@ class Component extends DCLogic {
       },
       EN: {
         nav: { p: 'Projects', g: 'Screenwriter', b: 'Biography', c: 'Contact' },
-        p1: 'Screenwriter, researcher and film director. He holds a PhD in Communication from Universitat Pompeu Fabra (Barcelona), where he also completed a master’s in film studies. He trained as a screenwriter at EICTV (Cuba) and works as a researcher and screenwriter on historical series for Netflix in Colombia.',
+        p1: 'Screenwriter, researcher and film director. He holds a PhD in Communication from Universitat Pompeu Fabra (Barcelona), where he also completed the Master’s in Contemporary Film and Audiovisual Studies. He trained as a screenwriter at EICTV (Cuba) and works as a researcher and screenwriter on historical series for Netflix in Colombia. In parallel, he has developed bibles, pilots and scripts for comedy projects, historical dramas and LGBT+ stories.',
         p2: 'His work explores the limits of the mystical, the beauty of the absurd and the origin of laughter.',
         lineasT: 'Research interests',
         lineas: 'Documentary film\nArchival works\nScreenwriting\nFilm history\nQueer cinema',
@@ -176,7 +177,7 @@ class Component extends DCLogic {
       },
       PT: {
         nav: { p: 'Projetos', g: 'Argumentista', b: 'Biografia', c: 'Contacto' },
-        p1: 'Argumentista, investigador e realizador de cinema. É doutor em Comunicação pela Universitat Pompeu Fabra (Barcelona), onde também concluiu um mestrado em estudos de cinema. Formou-se como argumentista na EICTV (Cuba) e trabalha como investigador e argumentista de séries históricas para a Netflix na Colômbia.',
+        p1: 'Argumentista, investigador e realizador de cinema. É doutor em Comunicação pela Universitat Pompeu Fabra (Barcelona), onde também concluiu o Mestrado em Estudos de Cinema e Audiovisual Contemporâneos. Formou-se como argumentista na EICTV (Cuba) e trabalha como investigador e argumentista de séries históricas para a Netflix na Colômbia. Paralelamente, desenvolveu bíblias, pilotos e argumentos de projetos de comédia, género histórico e histórias LGBT+.',
         p2: 'Na sua obra explora os limites do místico, a beleza do absurdo e a origem do riso.',
         lineasT: 'Linhas de investigação',
         lineas: 'Cinema documental\nObras de arquivo\nEscrita de argumento\nHistória do cinema\nCinema queer',
@@ -186,7 +187,7 @@ class Component extends DCLogic {
       },
       CA: {
         nav: { p: 'Projectes', g: 'Guionista', b: 'Biografia', c: 'Contacte' },
-        p1: 'Guionista, investigador i director de cinema. És doctor en Comunicació per la Universitat Pompeu Fabra (Barcelona), on també va cursar un màster en estudis de cinema. Es va formar com a guionista a l’EICTV (Cuba) i treballa com a investigador i guionista de sèries històriques per a Netflix a Colòmbia.',
+        p1: 'Guionista, investigador i director de cinema. És doctor en Comunicació per la Universitat Pompeu Fabra (Barcelona), on també va cursar el Màster en Estudis de Cinema i Audiovisual Contemporanis. Es va formar com a guionista a l’EICTV (Cuba) i treballa com a investigador i guionista de sèries històriques per a Netflix a Colòmbia. Paral·lelament, ha desenvolupat bíblies, pilots i guions de projectes de comèdia, gènere històric i històries LGBT+.',
         p2: 'En la seva obra explora els límits del místic, la bellesa de l’absurd i l’origen del riure.',
         lineasT: 'Línies de recerca',
         lineas: 'Cinema documental\nObres d’arxiu\nEscriptura de guió\nHistòria del cinema\nCinema queer',
@@ -200,6 +201,9 @@ class Component extends DCLogic {
       H: this.hdr('bio'),
       bg: this.props.bg ?? '#F5C518',
       t: T[lang],
+      pz: !!(this.state && this.state.pz),
+      openPz: () => { this.setState({ pz: true }); if (!window.__pzk) { window.__pzk = 1; window.addEventListener('keydown', e => { if (e.key === 'Escape') this.setState({ pz: false }); }); } },
+      closePz: () => this.setState({ pz: false }),
     };
   }
 }
