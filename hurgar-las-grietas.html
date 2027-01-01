@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head>
+<head><script>(function(){var c;Object.defineProperty(window,'__mv',{configurable:true,get:function(){if(c===undefined){try{c=matchMedia('(max-width: 760px)').matches||Math.min(screen.width,screen.height)<=600}catch(e){c=false}}return c}})})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hurgar las Grietas — Miguel Ángel Fajardo</title>
@@ -190,12 +190,12 @@ class Component extends DCLogic {
     if (!this._go) { const o = [...Array(64).keys()]; for (let a = o.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [o[a], o[b]] = [o[b], o[a]]; } this._go = o; } const gord = (n) => { const o = this._go.filter(x => x < n); const F = 1; if (F < n) { const m = Math.floor((n - 1) / 2), p = o.indexOf(F); [o[p], o[m]] = [o[m], o[p]]; } return o; }; const gloop = (arr) => { const o = gord(arr.length).map(i => arr[i]); return o.length > 1 ? [...o.map(x => ({ ...x, cls: 'gcl' })), ...o.map(x => ({ ...x, cls: '' })), ...o.map(x => ({ ...x, cls: 'gcl' }))] : o; };
     const imgs = [
       { src: 'media/6bfc5fe81664af6ce5d06ae178361c96.jpg', alt: 'Póster de Hurgar las Grietas' },
-      { src: 'media/a1a6611050e820f3da5b0bc61c624dbf.jpg', vid: 'media/b7675ecd803da29e2c0c23d88b157b8b.mp4', alt: 'Fragmento 1 de Hurgar las Grietas' },
-      { src: 'media/49bd1dba65f8d453c362c6a6e28c21e5.jpg', vid: 'media/a7356513ad3a13dd0b484fc33ece5853.mp4', alt: 'Fragmento 2 de Hurgar las Grietas' },
-      { src: 'media/8a02cccb874b2318990a73d7904ba568.jpg', vid: 'media/14812e40c542a3f5f50906d35d13bc9e.mp4', alt: 'Fragmento 3 de Hurgar las Grietas' },
-      { src: 'media/95f09b6751a09b3982ab091fa275bd8b.jpg', vid: 'media/174406a65d805f2aa57d8e4bf09473f3.mp4', alt: 'Fragmento 4 de Hurgar las Grietas' },
-      { src: 'media/3c44f7fb1dedc8116a3f63c4fc8e4071.jpg', vid: 'media/d7aacde341cd7ab2ad60074317b091bf.mp4', alt: 'Fragmento 5 de Hurgar las Grietas' },
-      { src: 'media/e6e64d9aee1f95c4159d9a2c3be9d1f3.jpg', vid: 'media/78e742a3da6e732c839f606c652ef3b6.mp4', alt: 'Fragmento 6 de Hurgar las Grietas' }
+      { src: 'media/a1a6611050e820f3da5b0bc61c624dbf.jpg', vid: (window.__mv ? 'media/b7675ecd803da29e2c0c23d88b157b8b-m.mp4' : 'media/b7675ecd803da29e2c0c23d88b157b8b.mp4'), alt: 'Fragmento 1 de Hurgar las Grietas' },
+      { src: 'media/49bd1dba65f8d453c362c6a6e28c21e5.jpg', vid: (window.__mv ? 'media/a7356513ad3a13dd0b484fc33ece5853-m.mp4' : 'media/a7356513ad3a13dd0b484fc33ece5853.mp4'), alt: 'Fragmento 2 de Hurgar las Grietas' },
+      { src: 'media/8a02cccb874b2318990a73d7904ba568.jpg', vid: (window.__mv ? 'media/14812e40c542a3f5f50906d35d13bc9e-m.mp4' : 'media/14812e40c542a3f5f50906d35d13bc9e.mp4'), alt: 'Fragmento 3 de Hurgar las Grietas' },
+      { src: 'media/95f09b6751a09b3982ab091fa275bd8b.jpg', vid: (window.__mv ? 'media/174406a65d805f2aa57d8e4bf09473f3-m.mp4' : 'media/174406a65d805f2aa57d8e4bf09473f3.mp4'), alt: 'Fragmento 4 de Hurgar las Grietas' },
+      { src: 'media/3c44f7fb1dedc8116a3f63c4fc8e4071.jpg', vid: (window.__mv ? 'media/d7aacde341cd7ab2ad60074317b091bf-m.mp4' : 'media/d7aacde341cd7ab2ad60074317b091bf.mp4'), alt: 'Fragmento 5 de Hurgar las Grietas' },
+      { src: 'media/e6e64d9aee1f95c4159d9a2c3be9d1f3.jpg', vid: (window.__mv ? 'media/78e742a3da6e732c839f606c652ef3b6-m.mp4' : 'media/78e742a3da6e732c839f606c652ef3b6.mp4'), alt: 'Fragmento 6 de Hurgar las Grietas' }
     ];
     const n = imgs.length;
     const lb = this.state.lb;
@@ -221,5 +221,5 @@ class Component extends DCLogic {
 }
 mountDC(Component, {"bg": "#B11D6B"});
 </script>
-</body>
+<script>(function(){if(!window.__mv||!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting&&v.readyState===0&&v.preload!=='auto'){v.preload='auto';try{v.load()}catch(x){}}})},{rootMargin:'300px 100% 300px 100%'});var seen=new WeakSet();function scan(){document.querySelectorAll('video').forEach(function(v){if(seen.has(v)||v.closest('.lbx'))return;seen.add(v);var r=v.getBoundingClientRect();if(!(r.bottom>-300&&r.top<innerHeight+300&&r.right>-innerWidth&&r.left<2*innerWidth))v.preload='none';io.observe(v)})}scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})})();</script></body>
 </html>

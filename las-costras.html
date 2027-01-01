@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head>
+<head><script>(function(){var c;Object.defineProperty(window,'__mv',{configurable:true,get:function(){if(c===undefined){try{c=matchMedia('(max-width: 760px)').matches||Math.min(screen.width,screen.height)<=600}catch(e){c=false}}return c}})})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Las Costras — Miguel Ángel Fajardo</title>
@@ -183,12 +183,12 @@ class Component extends DCLogic {
     if (!this._go) { const o = [...Array(64).keys()]; for (let a = o.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [o[a], o[b]] = [o[b], o[a]]; } this._go = o; } const gord = (n) => { const o = this._go.filter(x => x < n); const F = 3; if (F < n) { const m = Math.floor((n - 1) / 2), p = o.indexOf(F); [o[p], o[m]] = [o[m], o[p]]; } return o; }; const gloop = (arr) => { const o = gord(arr.length).map(i => arr[i]); return o.length > 1 ? [...o.map(x => ({ ...x, cls: 'gcl' })), ...o.map(x => ({ ...x, cls: '' })), ...o.map(x => ({ ...x, cls: 'gcl' }))] : o; };
     const imgs = [
       { src: 'media/4a35d6574ab060f6298424430b79714e.jpg', alt: 'Póster de Las Costras' },
-      { src: 'media/aac82754fb3274755bdec0bd61069eec.jpg', vid: 'media/249879dc5b20ed4c117980e637dda94d.mp4', alt: 'Fragmento 1 de Las Costras', flex: '1 1 260px' },
-      { src: 'media/c6ced3324fe04581ae728dcb3f51add3.jpg', vid: 'media/b69804050e9b050bc7ed854c518bbdd0.mp4', alt: 'Fragmento 2 de Las Costras', flex: '1 1 260px' },
-      { src: 'media/70206f1bac1f62f1e27cc3c4ff3aca5d.jpg', vid: 'media/bc0a607350551b38c8c0c0dc67014a6b.mp4', alt: 'Fragmento 3 de Las Costras', flex: '1 1 260px' },
-      { src: 'media/3520f621483e9922c750d94d2ac3364d.jpg', vid: 'media/a94d5507cbd271d910c91531c82003fb.mp4', alt: 'Fragmento 4 de Las Costras', flex: '1 1 260px' },
-      { src: 'media/70f3924bf1a2911cfb29fe3f7276e7c7.jpg', vid: 'media/85622ba4cf7009d3a94d29c60dbaf31e.mp4', alt: 'Fragmento 5 de Las Costras', flex: '1 1 260px' },
-      { src: 'media/9a7dd1ab6973977837e4ffeeb3d20f02.jpg', vid: 'media/7fe7ddb6014d465598a4017998982b27.mp4', alt: 'Fragmento 6 de Las Costras', flex: '1 1 260px' }
+      { src: 'media/aac82754fb3274755bdec0bd61069eec.jpg', vid: (window.__mv ? 'media/249879dc5b20ed4c117980e637dda94d-m.mp4' : 'media/249879dc5b20ed4c117980e637dda94d.mp4'), alt: 'Fragmento 1 de Las Costras', flex: '1 1 260px' },
+      { src: 'media/c6ced3324fe04581ae728dcb3f51add3.jpg', vid: (window.__mv ? 'media/b69804050e9b050bc7ed854c518bbdd0-m.mp4' : 'media/b69804050e9b050bc7ed854c518bbdd0.mp4'), alt: 'Fragmento 2 de Las Costras', flex: '1 1 260px' },
+      { src: 'media/70206f1bac1f62f1e27cc3c4ff3aca5d.jpg', vid: (window.__mv ? 'media/bc0a607350551b38c8c0c0dc67014a6b-m.mp4' : 'media/bc0a607350551b38c8c0c0dc67014a6b.mp4'), alt: 'Fragmento 3 de Las Costras', flex: '1 1 260px' },
+      { src: 'media/3520f621483e9922c750d94d2ac3364d.jpg', vid: (window.__mv ? 'media/a94d5507cbd271d910c91531c82003fb-m.mp4' : 'media/a94d5507cbd271d910c91531c82003fb.mp4'), alt: 'Fragmento 4 de Las Costras', flex: '1 1 260px' },
+      { src: 'media/70f3924bf1a2911cfb29fe3f7276e7c7.jpg', vid: (window.__mv ? 'media/85622ba4cf7009d3a94d29c60dbaf31e-m.mp4' : 'media/85622ba4cf7009d3a94d29c60dbaf31e.mp4'), alt: 'Fragmento 5 de Las Costras', flex: '1 1 260px' },
+      { src: 'media/9a7dd1ab6973977837e4ffeeb3d20f02.jpg', vid: (window.__mv ? 'media/7fe7ddb6014d465598a4017998982b27-m.mp4' : 'media/7fe7ddb6014d465598a4017998982b27.mp4'), alt: 'Fragmento 6 de Las Costras', flex: '1 1 260px' }
     ];
     const n = imgs.length;
     const lb = this.state.lb;
@@ -215,5 +215,5 @@ class Component extends DCLogic {
 }
 mountDC(Component, {"bg": "#D4B407", "ink": "#2A1A05"});
 </script>
-</body>
+<script>(function(){if(!window.__mv||!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting&&v.readyState===0&&v.preload!=='auto'){v.preload='auto';try{v.load()}catch(x){}}})},{rootMargin:'300px 100% 300px 100%'});var seen=new WeakSet();function scan(){document.querySelectorAll('video').forEach(function(v){if(seen.has(v)||v.closest('.lbx'))return;seen.add(v);var r=v.getBoundingClientRect();if(!(r.bottom>-300&&r.top<innerHeight+300&&r.right>-innerWidth&&r.left<2*innerWidth))v.preload='none';io.observe(v)})}scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})})();</script></body>
 </html>
